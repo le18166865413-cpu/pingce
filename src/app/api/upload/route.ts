@@ -68,10 +68,17 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(arrayBuffer);
     console.log('文件转换完成，大小:', buffer.length);
 
-    // 生成文件名：questions/原始文件名_时间戳.扩展名
+    // 清理文件名：移除空格和特殊字符，只保留字母、数字、点、下划线、短横线
+    const originalName = file.name;
+    const fileExt = originalName.split('.').pop() || 'jpg';
+    const cleanName = originalName.replace(/\.[^/.]+$/, '') // 移除扩展名
+      .replace(/[^a-zA-Z0-9._-]/g, '_') // 替换非法字符为下划线
+      .replace(/_+/g, '_') // 多个连续下划线替换为单个
+      .replace(/^_|_$/g, ''); // 移除开头和结尾的下划线
+
     const timestamp = Date.now();
-    const fileName = `questions/${file.name}_${timestamp}`;
-    console.log('准备上传文件:', fileName);
+    const fileName = `questions/${cleanName}_${timestamp}.${fileExt}`;
+    console.log('准备上传文件:', fileName, '原始文件名:', originalName);
 
     // 上传到对象存储
     const fileKey = await storage.uploadFile({
