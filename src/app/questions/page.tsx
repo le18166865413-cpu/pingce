@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, Filter, ChevronRight, BookOpen, Clock } from 'lucide-react';
+import { Search, Filter, ChevronRight, BookOpen, Clock, Upload } from 'lucide-react';
+import UploadDialog from '@/components/UploadDialog';
 
 interface Question {
   id: number;
@@ -91,6 +92,13 @@ export default function QuestionsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('全部');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('全部');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
+
+  const handleUploadSuccess = (imageUrl: string, fileKey: string) => {
+    console.log('上传成功:', { imageUrl, fileKey });
+    // 这里可以将上传的题目信息保存到数据库或添加到题库
+    // 暂时仅打印到控制台
+  };
 
   const filteredQuestions = allQuestions.filter((question) => {
     const matchCategory = selectedCategory === '全部' || question.category === selectedCategory;
@@ -132,6 +140,13 @@ export default function QuestionsPage() {
                 <p className="text-sm text-gray-500">共 {allQuestions.length} 道题目</p>
               </div>
             </div>
+            <button
+              onClick={() => setIsUploadDialogOpen(true)}
+              className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              <Upload className="h-4 w-4" />
+              上传题目
+            </button>
           </div>
         </div>
       </header>
@@ -247,6 +262,13 @@ export default function QuestionsPage() {
           </div>
         )}
       </div>
+
+      {/* Upload Dialog */}
+      <UploadDialog
+        isOpen={isUploadDialogOpen}
+        onClose={() => setIsUploadDialogOpen(false)}
+        onUploadSuccess={handleUploadSuccess}
+      />
     </div>
   );
 }
