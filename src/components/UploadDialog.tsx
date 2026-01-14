@@ -174,12 +174,18 @@ export default function UploadDialog({ isOpen, onClose, onUploadSuccess }: Uploa
             // Preview Area
             <div className="space-y-4">
               <div className="relative">
-                <img
-                  src={preview}
-                  alt="预览"
-                  className="w-full rounded-xl border object-contain"
-                  style={{ maxHeight: '300px' }}
-                />
+                {preview ? (
+                  <img
+                    src={preview}
+                    alt="预览"
+                    className="w-full rounded-xl border object-contain"
+                    style={{ maxHeight: '300px' }}
+                  />
+                ) : (
+                  <div className="flex h-64 items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50">
+                    <p className="text-sm text-gray-500">加载预览中...</p>
+                  </div>
+                )}
                 {uploadSuccess && (
                   <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/70">
                     <div className="text-center">
