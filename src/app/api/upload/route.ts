@@ -258,7 +258,7 @@ export async function POST(request: NextRequest) {
       options: q.options,
       difficulty: q.difficulty || 'medium',
       category: q.category || '未分类',
-      score: q.score || 2.5,
+      score: q.score || 2.5, // score 会在 questionManager 中自动转换为字符串
       correctAnswer: q.correctAnswer,
       imageUrl: imageUrl,
     }));

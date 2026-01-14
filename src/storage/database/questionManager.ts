@@ -6,14 +6,26 @@ import type { Question, InsertQuestion, UpdateQuestion } from "./shared/schema";
 export class QuestionManager {
   async createQuestion(data: InsertQuestion): Promise<Question> {
     const db = await getDb();
-    const validated = insertQuestionSchema.parse(data);
+    // 确保 score 是字符串类型（numeric 类型在 Drizzle 中是 string）
+    const dataWithCoercedScore = {
+      ...data,
+      score: typeof data.score === 'number' ? String(data.score) : data.score,
+    };
+    const validated = insertQuestionSchema.parse(dataWithCoercedScore);
     const [question] = await db.insert(questions).values(validated).returning();
     return question;
   }
 
   async createBatchQuestions(dataArray: InsertQuestion[]): Promise<Question[]> {
     const db = await getDb();
-    const validatedArray = dataArray.map(data => insertQuestionSchema.parse(data));
+    // 确保 score 是字符串类型（numeric 类型在 Drizzle 中是 string）
+    const validatedArray = dataArray.map(data => {
+      const dataWithCoercedScore = {
+        ...data,
+        score: typeof data.score === 'number' ? String(data.score) : data.score,
+      };
+      return insertQuestionSchema.parse(dataWithCoercedScore);
+    });
     const result = await db.insert(questions).values(validatedArray).returning();
     return result;
   }
