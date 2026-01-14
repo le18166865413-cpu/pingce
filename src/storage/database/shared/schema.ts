@@ -6,6 +6,7 @@ import {
   timestamp,
   jsonb,
   integer,
+  numeric,
   index,
 } from "drizzle-orm/pg-core";
 import { createSchemaFactory } from "drizzle-zod";
@@ -22,7 +23,7 @@ export const questions = pgTable(
     options: jsonb("options").notNull(),
     difficulty: varchar("difficulty", { length: 10 }).notNull(),
     category: varchar("category", { length: 100 }).notNull(),
-    score: integer("score").notNull(),
+    score: numeric("score", { precision: 4, scale: 1 }).notNull(),
     correctAnswer: varchar("correct_answer", { length: 10 }),
     imageUrl: text("image_url"),
     createdAt: timestamp("created_at", { withTimezone: true })
