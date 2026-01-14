@@ -32,29 +32,42 @@ try {
 }
 
 // 题目识别的 System Prompt
-const EXTRACT_QUESTIONS_PROMPT = `你是一个专业的高考数学题目识别助手。请从图片中识别出所有的数学题目，并按照以下JSON格式返回：
+const EXTRACT_QUESTIONS_PROMPT = `你是一个专业的高考数学题目识别助手。请仔细观察图片，识别出图片中所有的数学题目（可能包含多道题）。
+
+重要要求：
+1. 必须识别出图片中的所有题目，不能遗漏
+2. 每道题目都要作为独立的条目返回
+3. 题目之间按序号或位置顺序排列
+
+返回格式要求（必须是纯 JSON，不要其他文字说明）：
 
 {
   "questions": [
     {
       "questionNumber": 1,
-      "content": "题目内容",
-      "options": ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
-      "difficulty": "easy|medium|hard",
-      "category": "知识点分类",
+      "content": "题目的完整内容（包括题干）",
+      "options": ["A. 选项内容", "B. 选项内容", "C. 选项内容", "D. 选项内容"],
+      "difficulty": "easy",
+      "category": "函数与导数",
       "score": 1.5,
-      "correctAnswer": "A|B|C|D"
+      "correctAnswer": "A"
     }
   ]
 }
 
-注意事项：
-1. difficulty 的值只能是：easy（简单）、medium（中等）、hard（困难）
-2. category 应该使用数学术语，如：函数与导数、立体几何、解析几何、数列、三角函数、概率与统计等
-3. score 根据题目难度判断，简单1.5分，中等2.5分，困难5.5分
-4. 如果题目没有选项，options 为空数组 []
-5. 必须返回有效的 JSON 格式，不要包含其他文字
-6. 从图片中识别出多个题目时，依次列出`;
+字段说明：
+- questionNumber: 题目序号（从1开始）
+- content: 题目完整内容，包括题干和问题描述
+- options: 选项数组，如果没有选择题则为空数组 []
+- difficulty: 难度等级，必须是以下之一：easy（简单）、medium（中等）、hard（困难）
+- category: 知识点分类，使用标准数学术语，如：函数与导数、立体几何、解析几何、数列、三角函数、概率与统计、集合与逻辑、复数、不等式、平面向量等
+- score: 分值，简单题1.5分，中等题2.5分，困难题5.5分
+- correctAnswer: 正确答案，如 "A"、"B"、"C"、"D"，没有答案则填 null
+
+特别强调：
+- 如果图片中有多个题目，必须在 questions 数组中列出所有题目
+- 只返回 JSON 格式的数据，不要在前后添加任何其他文字
+- 确保每道题的内容完整，不能遗漏题干或条件`;
 
 async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
   if (!llmClient) {
@@ -106,12 +119,16 @@ async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
       jsonStr = jsonMatch[1].trim();
       console.log('使用方法1提取 JSON:', jsonStr.substring(0, 100));
     }
-    // 方法2: 尝试提取 { ... } 对象
+    // 方法2: 尝试提取 { ... } 对象（匹配完整的花括号）
     else {
-      const braceMatch = response.content.match(/\{[\s\S]*\}/);
+      // 匹配最外层的完整 JSON 对象
+      const braceMatch = response.content.match(/\{[\s\S]*?\}/);
       if (braceMatch) {
         jsonStr = braceMatch[0];
         console.log('使用方法2提取 JSON:', jsonStr.substring(0, 100));
+      } else {
+        console.warn('未找到有效的 JSON 对象');
+        throw new Error('响应中未找到有效的 JSON 格式');
       }
     }
 
@@ -124,19 +141,21 @@ async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
       throw new Error('LLM 返回的格式不正确');
     }
 
-    if (result.questions.length === 0) {
-      console.warn('LLM 未识别到任何题目');
-      throw new Error('图片中未识别到题目，请确保图片清晰');
+    if (!result.questions || result.questions.length === 0) {
+      console.warn('LLM 未识别到任何题目，返回内容:', result);
+      throw new Error('图片中未识别到题目，请确保图片清晰或包含数学题目');
     }
 
-    console.log(`成功识别 ${result.questions.length} 道题目`);
+    console.log(`✅ 成功识别 ${result.questions.length} 道题目`);
+    console.log('题目详情:');
     result.questions.forEach((q: any, idx: number) => {
-      console.log(`题目 ${idx + 1}:`, {
-        content: q.content?.substring(0, 50),
-        difficulty: q.difficulty,
-        category: q.category,
-        score: q.score,
-      });
+      console.log(`\n题目 ${idx + 1}:`);
+      console.log(`  序号: ${q.questionNumber}`);
+      console.log(`  内容: ${q.content?.substring(0, 80)}...`);
+      console.log(`  选项数: ${q.options?.length || 0}`);
+      console.log(`  难度: ${q.difficulty}`);
+      console.log(`  知识点: ${q.category}`);
+      console.log(`  分值: ${q.score}`);
     });
 
     return result.questions;
@@ -251,11 +270,12 @@ export async function POST(request: NextRequest) {
     }
 
     // 保存题目到数据库
-    console.log('开始保存题目到数据库...');
+    console.log(`\n准备保存 ${extractedQuestions.length} 道题目到数据库...`);
+
     const questionsToSave = extractedQuestions.map((q: any) => ({
       questionNumber: q.questionNumber,
       content: q.content,
-      options: q.options,
+      options: q.options || [],
       difficulty: q.difficulty || 'medium',
       category: q.category || '未分类',
       score: q.score || 2.5, // score 会在 questionManager 中自动转换为字符串
@@ -264,7 +284,8 @@ export async function POST(request: NextRequest) {
     }));
 
     const savedQuestions = await questionManager.createBatchQuestions(questionsToSave);
-    console.log(`成功保存 ${savedQuestions.length} 道题目到数据库`);
+    console.log(`✅ 成功保存 ${savedQuestions.length} 道题目到数据库`);
+    console.log('保存的题目 ID:', savedQuestions.map((q: any) => q.id));
 
     return NextResponse.json({
       success: true,
