@@ -62,6 +62,7 @@ async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
   }
 
   console.log('开始使用 LLM Vision 识别题目...');
+  console.log('图片 URL:', imageUrl);
 
   const messages = [
     {
@@ -91,22 +92,60 @@ async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
     temperature: 0.3,
   });
 
-  console.log('LLM 响应:', response.content);
+  console.log('LLM 原始响应:', response.content);
+  console.log('响应长度:', response.content.length);
 
   // 解析 JSON 响应
   try {
-    const cleanResponse = response.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    const result = JSON.parse(cleanResponse);
+    // 尝试多种方式提取 JSON
+    let jsonStr = response.content;
+
+    // 方法1: 尝试提取 ```json ... ``` 代码块
+    const jsonMatch = response.content.match(/```json\s*([\s\S]*?)\s*```/);
+    if (jsonMatch && jsonMatch[1]) {
+      jsonStr = jsonMatch[1].trim();
+      console.log('使用方法1提取 JSON:', jsonStr.substring(0, 100));
+    }
+    // 方法2: 尝试提取 { ... } 对象
+    else {
+      const braceMatch = response.content.match(/\{[\s\S]*\}/);
+      if (braceMatch) {
+        jsonStr = braceMatch[0];
+        console.log('使用方法2提取 JSON:', jsonStr.substring(0, 100));
+      }
+    }
+
+    console.log('清理后的 JSON 字符串:', jsonStr.substring(0, 200));
+
+    const result = JSON.parse(jsonStr);
 
     if (!result.questions || !Array.isArray(result.questions)) {
+      console.error('LLM 返回的数据结构不正确:', result);
       throw new Error('LLM 返回的格式不正确');
     }
 
+    if (result.questions.length === 0) {
+      console.warn('LLM 未识别到任何题目');
+      throw new Error('图片中未识别到题目，请确保图片清晰');
+    }
+
     console.log(`成功识别 ${result.questions.length} 道题目`);
+    result.questions.forEach((q: any, idx: number) => {
+      console.log(`题目 ${idx + 1}:`, {
+        content: q.content?.substring(0, 50),
+        difficulty: q.difficulty,
+        category: q.category,
+        score: q.score,
+      });
+    });
+
     return result.questions;
   } catch (error) {
-    console.error('解析 LLM 响应失败:', error);
-    throw new Error('解析题目信息失败，请重试');
+    console.error('解析 LLM 响应失败:');
+    console.error('错误类型:', error instanceof Error ? error.name : typeof error);
+    console.error('错误消息:', error instanceof Error ? error.message : String(error));
+    console.error('原始响应内容:', response.content);
+    throw new Error(`解析题目信息失败: ${error instanceof Error ? error.message : '未知错误'}`);
   }
 }
 
@@ -190,7 +229,26 @@ export async function POST(request: NextRequest) {
 
     // 使用 LLM Vision 识别题目
     console.log('开始识别图片中的题目...');
-    const extractedQuestions = await extractQuestionsFromImage(imageUrl);
+    let extractedQuestions: any[] = [];
+
+    try {
+      extractedQuestions = await extractQuestionsFromImage(imageUrl);
+    } catch (llmError) {
+      console.error('LLM 识别失败，将创建一个待编辑的题目:', llmError);
+
+      // 降级处理：即使识别失败，也创建一个基础题目记录
+      extractedQuestions = [{
+        questionNumber: 1,
+        content: '待编辑题目 - 请从下方的图片中查看完整内容',
+        options: [],
+        difficulty: 'medium',
+        category: '未分类',
+        score: 2.5,
+        correctAnswer: null,
+      }];
+
+      // 继续执行，不要抛出错误
+    }
 
     // 保存题目到数据库
     console.log('开始保存题目到数据库...');
@@ -200,7 +258,7 @@ export async function POST(request: NextRequest) {
       options: q.options,
       difficulty: q.difficulty || 'medium',
       category: q.category || '未分类',
-      score: q.score || 1.5,
+      score: q.score || 2.5,
       correctAnswer: q.correctAnswer,
       imageUrl: imageUrl,
     }));
