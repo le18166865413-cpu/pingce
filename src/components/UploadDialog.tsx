@@ -6,7 +6,7 @@ import { X, Upload, Image as ImageIcon, Loader2, CheckCircle, AlertCircle } from
 interface UploadDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onUploadSuccess: (imageUrl: string, fileKey: string) => void;
+  onUploadSuccess: (imageUrl: string, fileKey: string, extractedCount?: number) => void;
 }
 
 export default function UploadDialog({ isOpen, onClose, onUploadSuccess }: UploadDialogProps) {
@@ -77,12 +77,12 @@ export default function UploadDialog({ isOpen, onClose, onUploadSuccess }: Uploa
       }
 
       setUploadSuccess(true);
-      onUploadSuccess(result.imageUrl, result.fileKey);
+      onUploadSuccess(result.imageUrl, result.fileKey, result.extractedCount);
 
       // 3秒后自动关闭
       setTimeout(() => {
         handleClose();
-      }, 2000);
+      }, 3000);
     } catch (err) {
       console.error('上传错误:', err);
       setError(err instanceof Error ? err.message : '上传失败，请稍后重试');
@@ -181,8 +181,12 @@ export default function UploadDialog({ isOpen, onClose, onUploadSuccess }: Uploa
                   style={{ maxHeight: '300px' }}
                 />
                 {uploadSuccess && (
-                  <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/50">
-                    <CheckCircle className="h-16 w-16 text-green-500" />
+                  <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/70">
+                    <div className="text-center">
+                      <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
+                      <p className="mt-3 text-lg font-semibold text-white">上传成功</p>
+                      <p className="text-sm text-gray-200">AI 正在识别题目...</p>
+                    </div>
                   </div>
                 )}
               </div>

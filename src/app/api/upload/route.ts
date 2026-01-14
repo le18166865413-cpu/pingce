@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { S3Storage } from 'coze-coding-dev-sdk';
+import { LLMClient, Config } from 'coze-coding-dev-sdk';
+import { questionManager } from '@/storage/database';
 
-// 初始化 S3Storage - 使用默认配置
+// 初始化 S3Storage
 let storage: S3Storage | null = null;
 
-// 打印环境变量信息（调试用）
+// 初始化 LLM
+let llmClient: LLMClient | null = null;
+
 console.log('环境变量检查:');
 console.log('COZE_BUCKET_ENDPOINT_URL:', process.env.COZE_BUCKET_ENDPOINT_URL ? '已设置' : '未设置');
 console.log('COZE_BUCKET_NAME:', process.env.COZE_BUCKET_NAME || '使用默认值 questions');
@@ -19,14 +23,101 @@ try {
   console.error('S3Storage 初始化失败:', error);
 }
 
+try {
+  const config = new Config();
+  llmClient = new LLMClient(config);
+  console.log('LLMClient 初始化成功');
+} catch (error) {
+  console.error('LLMClient 初始化失败:', error);
+}
+
+// 题目识别的 System Prompt
+const EXTRACT_QUESTIONS_PROMPT = `你是一个专业的高考数学题目识别助手。请从图片中识别出所有的数学题目，并按照以下JSON格式返回：
+
+{
+  "questions": [
+    {
+      "questionNumber": 1,
+      "content": "题目内容",
+      "options": ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+      "difficulty": "easy|medium|hard",
+      "category": "知识点分类",
+      "score": 1.5,
+      "correctAnswer": "A|B|C|D"
+    }
+  ]
+}
+
+注意事项：
+1. difficulty 的值只能是：easy（简单）、medium（中等）、hard（困难）
+2. category 应该使用数学术语，如：函数与导数、立体几何、解析几何、数列、三角函数、概率与统计等
+3. score 根据题目难度判断，简单1.5分，中等2.5分，困难5.5分
+4. 如果题目没有选项，options 为空数组 []
+5. 必须返回有效的 JSON 格式，不要包含其他文字
+6. 从图片中识别出多个题目时，依次列出`;
+
+async function extractQuestionsFromImage(imageUrl: string): Promise<any[]> {
+  if (!llmClient) {
+    throw new Error('LLM 服务未初始化');
+  }
+
+  console.log('开始使用 LLM Vision 识别题目...');
+
+  const messages = [
+    {
+      role: 'system' as const,
+      content: EXTRACT_QUESTIONS_PROMPT,
+    },
+    {
+      role: 'user' as const,
+      content: [
+        {
+          type: 'text' as const,
+          text: '请识别图片中的所有数学题目，并按照指定的JSON格式返回。',
+        },
+        {
+          type: 'image_url' as const,
+          image_url: {
+            url: imageUrl,
+            detail: 'high' as const,
+          },
+        },
+      ],
+    },
+  ];
+
+  const response = await llmClient.invoke(messages, {
+    model: 'doubao-seed-1-6-vision-250815',
+    temperature: 0.3,
+  });
+
+  console.log('LLM 响应:', response.content);
+
+  // 解析 JSON 响应
+  try {
+    const cleanResponse = response.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const result = JSON.parse(cleanResponse);
+
+    if (!result.questions || !Array.isArray(result.questions)) {
+      throw new Error('LLM 返回的格式不正确');
+    }
+
+    console.log(`成功识别 ${result.questions.length} 道题目`);
+    return result.questions;
+  } catch (error) {
+    console.error('解析 LLM 响应失败:', error);
+    throw new Error('解析题目信息失败，请重试');
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     console.log('开始处理上传请求...');
 
-    if (!storage) {
-      console.error('对象存储未初始化');
+    if (!storage || !llmClient) {
+      console.error('服务未初始化');
       return NextResponse.json(
-        { error: '对象存储服务未就绪，请联系管理员' },
+        { error: '服务未就绪，请联系管理员' },
         { status: 500 }
       );
     }
@@ -95,7 +186,27 @@ export async function POST(request: NextRequest) {
       expireTime: 7 * 24 * 60 * 60, // 7 天
     });
 
-    console.log('访问 URL 生成成功');
+    console.log('访问 URL 生成成功:', imageUrl);
+
+    // 使用 LLM Vision 识别题目
+    console.log('开始识别图片中的题目...');
+    const extractedQuestions = await extractQuestionsFromImage(imageUrl);
+
+    // 保存题目到数据库
+    console.log('开始保存题目到数据库...');
+    const questionsToSave = extractedQuestions.map((q: any) => ({
+      questionNumber: q.questionNumber,
+      content: q.content,
+      options: q.options,
+      difficulty: q.difficulty || 'medium',
+      category: q.category || '未分类',
+      score: q.score || 1.5,
+      correctAnswer: q.correctAnswer,
+      imageUrl: imageUrl,
+    }));
+
+    const savedQuestions = await questionManager.createBatchQuestions(questionsToSave);
+    console.log(`成功保存 ${savedQuestions.length} 道题目到数据库`);
 
     return NextResponse.json({
       success: true,
@@ -103,12 +214,13 @@ export async function POST(request: NextRequest) {
       imageUrl,
       fileName: file.name,
       fileSize: file.size,
+      extractedCount: extractedQuestions.length,
+      questions: savedQuestions,
     });
   } catch (error) {
     console.error('上传失败详细错误:', error);
     console.error('错误堆栈:', error instanceof Error ? error.stack : 'No stack trace');
 
-    // 返回更详细的错误信息
     return NextResponse.json(
       {
         error: '上传失败，请稍后重试',
