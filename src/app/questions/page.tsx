@@ -233,7 +233,8 @@ export default function QuestionsPage() {
             {questions.map((question) => (
               <div
                 key={question.id}
-                className="overflow-hidden rounded-xl border bg-white shadow-sm transition-shadow hover:shadow-md"
+                onClick={() => router.push(`/questions/${question.id}`)}
+                className="overflow-hidden rounded-xl border bg-white shadow-sm transition-shadow hover:shadow-md cursor-pointer"
               >
                 <div className="border-b border-gray-100 px-6 py-3">
                   <div className="flex items-center justify-between">
@@ -296,10 +297,10 @@ export default function QuestionsPage() {
                 </div>
 
                 <div className="border-t border-gray-100 bg-gray-50 px-6 py-2">
-                  <button className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700">
-                    查看详情
+                  <div className="flex items-center gap-1 text-sm text-blue-600">
+                    点击查看详情
                     <ChevronRight className="h-4 w-4" />
-                  </button>
+                  </div>
                 </div>
               </div>
             ))}

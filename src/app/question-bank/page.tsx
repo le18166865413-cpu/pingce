@@ -490,7 +490,8 @@ export default function QuestionBankPage() {
             {getFilteredQuestions().slice(0, 10).map((question, idx) => (
               <div
                 key={question.id}
-                className="flex items-center justify-between rounded-lg border p-4 hover:bg-gray-50"
+                onClick={() => router.push('/questions')}
+                className="flex items-center justify-between rounded-lg border p-4 hover:bg-gray-50 cursor-pointer"
               >
                 <div className="flex items-center gap-4">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
