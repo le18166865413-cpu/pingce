@@ -8,53 +8,75 @@ export async function GET() {
     // 查询数据库中的所有题目
     const allQuestions = await db.select().from(questions);
     
-    // 按难度分类统计
-    const difficultyStats = {
-      easy: 0,
-      medium: 0,
-      hard: 0
-    };
+    // 按科目分组统计
+    const subjectGroups: Record<string, typeof allQuestions> = {};
+    allQuestions.forEach(q => {
+      const subject = q.subject || '其他';
+      if (!subjectGroups[subject]) {
+        subjectGroups[subject] = [];
+      }
+      subjectGroups[subject].push(q);
+    });
 
-    // 按科目分类统计
-    const subjectStats: Record<string, number> = {};
+    // 按科目生成统计
+    const subjectStats: Record<string, {
+      total: number;
+      byDifficulty: { easy: number; medium: number; hard: number };
+      byCategory: Record<string, number>;
+      byYear: Record<string, number>;
+    }> = {};
 
-    // 按知识点分类统计
-    const categoryStats: Record<string, number> = {};
-
-    // 按年份统计
+    // 全局统计
+    const difficultyStats = { easy: 0, medium: 0, hard: 0 };
     const yearStats: Record<string, number> = {};
 
-    allQuestions.forEach(q => {
-      // 统计难度
-      if (difficultyStats[q.difficulty as keyof typeof difficultyStats] !== undefined) {
-        difficultyStats[q.difficulty as keyof typeof difficultyStats]++;
-      }
+    Object.keys(subjectGroups).forEach(subject => {
+      const subjectQuestions = subjectGroups[subject];
+      
+      const subjectDifficultyStats = { easy: 0, medium: 0, hard: 0 };
+      const categoryStats: Record<string, number> = {};
+      const subjectYearStats: Record<string, number> = {};
 
-      // 统计科目
-      const subject = q.subject || '其他';
-      subjectStats[subject] = (subjectStats[subject] || 0) + 1;
+      subjectQuestions.forEach(q => {
+        // 统计难度
+        if (subjectDifficultyStats[q.difficulty as keyof typeof subjectDifficultyStats] !== undefined) {
+          subjectDifficultyStats[q.difficulty as keyof typeof subjectDifficultyStats]++;
+          difficultyStats[q.difficulty as keyof typeof difficultyStats]++;
+        }
+        
+        // 统计知识点
+        const category = q.category || '其他';
+        categoryStats[category] = (categoryStats[category] || 0) + 1;
+        
+        // 统计年份
+        const yearMatch = q.id.match(/gaokao-(\d{4})/);
+        if (yearMatch) {
+          const year = yearMatch[1];
+          subjectYearStats[year] = (subjectYearStats[year] || 0) + 1;
+          yearStats[year] = (yearStats[year] || 0) + 1;
+        }
+      });
 
-      // 统计知识点
-      const category = q.category || '其他';
-      categoryStats[category] = (categoryStats[category] || 0) + 1;
-
-      // 统计年份（从题目ID中提取，格式如 gaokao-2024-1）
-      const yearMatch = q.id.match(/gaokao-(\d{4})/);
-      if (yearMatch) {
-        const year = yearMatch[1];
-        yearStats[year] = (yearStats[year] || 0) + 1;
-      }
+      subjectStats[subject] = {
+        total: subjectQuestions.length,
+        byDifficulty: subjectDifficultyStats,
+        byCategory: categoryStats,
+        byYear: subjectYearStats
+      };
     });
     
     return NextResponse.json({
       success: true,
       summary: {
         total: allQuestions.length,
-        bySubject: subjectStats,
+        bySubject: Object.keys(subjectStats).reduce((acc, subject) => {
+          acc[subject] = subjectStats[subject].total;
+          return acc;
+        }, {} as Record<string, number>),
         byDifficulty: difficultyStats,
-        byCategory: categoryStats,
         byYear: yearStats
       },
+      subjectStats,
       questions: allQuestions.slice(0, 20).map(q => ({
         id: q.id,
         questionNumber: q.questionNumber,

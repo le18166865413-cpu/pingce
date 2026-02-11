@@ -16,6 +16,17 @@ import {
   AlertCircle,
 } from 'lucide-react';
 
+interface SubjectStats {
+  total: number;
+  byDifficulty: {
+    easy: number;
+    medium: number;
+    hard: number;
+  };
+  byCategory: Record<string, number>;
+  byYear: Record<string, number>;
+}
+
 interface QuestionSummary {
   total: number;
   bySubject: Record<string, number>;
@@ -24,7 +35,6 @@ interface QuestionSummary {
     medium: number;
     hard: number;
   };
-  byCategory: Record<string, number>;
   byYear: Record<string, number>;
 }
 
@@ -42,7 +52,9 @@ export default function QuestionBankPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [summary, setSummary] = useState<QuestionSummary | null>(null);
+  const [subjectStats, setSubjectStats] = useState<Record<string, SubjectStats> | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -59,6 +71,7 @@ export default function QuestionBankPage() {
 
       if (result.success) {
         setSummary(result.summary);
+        setSubjectStats(result.subjectStats || {});
         setQuestions(result.questions || []);
       }
     } catch (error) {
@@ -94,6 +107,31 @@ export default function QuestionBankPage() {
     }
   };
 
+  const getSubjectColor = (subject: string) => {
+    switch (subject) {
+      case '数学':
+        return 'bg-blue-100 text-blue-700 border-blue-300';
+      case '物理':
+        return 'bg-green-100 text-green-700 border-green-300';
+      case '化学':
+        return 'bg-purple-100 text-purple-700 border-purple-300';
+      case '英语':
+        return 'bg-orange-100 text-orange-700 border-orange-300';
+      default:
+        return 'bg-gray-100 text-gray-700 border-gray-300';
+    }
+  };
+
+  const getFilteredQuestions = () => {
+    return questions.filter(q => {
+      const matchSubject = selectedSubject === 'all' || q.subject === selectedSubject;
+      const matchCategory = selectedCategory === 'all' || q.category === selectedCategory;
+      const matchDifficulty = selectedDifficulty === 'all' || q.difficulty === selectedDifficulty;
+      const matchSearch = !searchTerm || q.category.includes(searchTerm) || q.subject.includes(searchTerm);
+      return matchSubject && matchCategory && matchDifficulty && matchSearch;
+    });
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -105,7 +143,7 @@ export default function QuestionBankPage() {
     );
   }
 
-  if (!summary) {
+  if (!summary || !subjectStats) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
@@ -121,6 +159,14 @@ export default function QuestionBankPage() {
       </div>
     );
   }
+
+  const currentSubjectStats: { byCategory: Record<string, number>; byYear: Record<string, number>; total: number } = selectedSubject === 'all'
+    ? {
+        byCategory: {},
+        byYear: summary.byYear,
+        total: summary.total
+      }
+    : subjectStats[selectedSubject] || { byCategory: {}, byYear: {}, total: 0 };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -225,18 +271,54 @@ export default function QuestionBankPage() {
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* 按知识点分类 */}
+        {/* 科目筛选器 */}
+        <div className="mb-8 rounded-2xl border bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-2 mb-4">
+            <Filter className="h-5 w-5 text-blue-600" />
+            <h3 className="text-lg font-bold text-gray-900">科目筛选</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setSelectedSubject('all')}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                selectedSubject === 'all'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              }`}
+            >
+              全部 ({summary.total})
+            </button>
+            {Object.entries(summary.bySubject).map(([subject, count]) => (
+              <button
+                key={subject}
+                onClick={() => setSelectedSubject(subject)}
+                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                  selectedSubject === subject
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {subject} ({count})
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 按知识点分类 */}
+        <div className="mb-8 grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Layers className="h-5 w-5 text-blue-600" />
-                <h3 className="text-lg font-bold text-gray-900">按知识点分类</h3>
+                <h3 className="text-lg font-bold text-gray-900">
+                  {selectedSubject === 'all' ? '全部' : selectedSubject} - 按知识点分类
+                </h3>
               </div>
             </div>
             <div className="space-y-3">
-              {Object.entries(summary.byCategory)
-                .sort((a, b) => b[1] - a[1])
+              {Object.entries(currentSubjectStats.byCategory || {})
+                .sort((a, b) => (b[1] as number) - (a[1] as number))
+                .slice(0, 10)
                 .map(([category, count]) => (
                   <div key={category} className="flex items-center gap-3">
                     <div className="flex-1">
@@ -247,12 +329,15 @@ export default function QuestionBankPage() {
                       <div className="h-2 rounded-full bg-gray-200">
                         <div
                           className="h-2 rounded-full bg-blue-500"
-                          style={{ width: `${(count / summary.total) * 100}%` }}
+                          style={{ width: `${((count as number) / (currentSubjectStats.total || summary.total)) * 100}%` }}
                         />
                       </div>
                     </div>
                   </div>
                 ))}
+              {Object.keys(currentSubjectStats.byCategory || {}).length === 0 && (
+                <p className="text-sm text-gray-500 text-center py-4">暂无数据</p>
+              )}
             </div>
           </div>
 
@@ -261,11 +346,13 @@ export default function QuestionBankPage() {
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Calendar className="h-5 w-5 text-blue-600" />
-                <h3 className="text-lg font-bold text-gray-900">按年份分类</h3>
+                <h3 className="text-lg font-bold text-gray-900">
+                  {selectedSubject === 'all' ? '全部' : selectedSubject} - 按年份分类
+                </h3>
               </div>
             </div>
             <div className="space-y-3">
-              {Object.entries(summary.byYear)
+              {Object.entries(currentSubjectStats.byYear || {})
                 .sort((a, b) => parseInt(b[0]) - parseInt(a[0]))
                 .map(([year, count]) => (
                   <div key={year} className="flex items-center gap-3">
@@ -277,12 +364,15 @@ export default function QuestionBankPage() {
                       <div className="h-2 rounded-full bg-gray-200">
                         <div
                           className="h-2 rounded-full bg-indigo-500"
-                          style={{ width: `${(count / summary.total) * 100}%` }}
+                          style={{ width: `${((count as number) / (currentSubjectStats.total || summary.total)) * 100}%` }}
                         />
                       </div>
                     </div>
                   </div>
                 ))}
+              {Object.keys(currentSubjectStats.byYear || {}).length === 0 && (
+                <p className="text-sm text-gray-500 text-center py-4">暂无数据</p>
+              )}
             </div>
           </div>
         </div>
@@ -292,7 +382,9 @@ export default function QuestionBankPage() {
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-blue-600" />
-              <h3 className="text-lg font-bold text-gray-900">题目列表</h3>
+              <h3 className="text-lg font-bold text-gray-900">
+                {selectedSubject === 'all' ? '全部' : selectedSubject} - 题目列表
+              </h3>
             </div>
             <button
               onClick={() => router.push('/questions')}
@@ -303,7 +395,7 @@ export default function QuestionBankPage() {
             </button>
           </div>
           <div className="space-y-3">
-            {questions.slice(0, 5).map((question, idx) => (
+            {getFilteredQuestions().slice(0, 10).map((question, idx) => (
               <div
                 key={question.id}
                 className="flex items-center justify-between rounded-lg border p-4 hover:bg-gray-50"
@@ -324,10 +416,12 @@ export default function QuestionBankPage() {
                       >
                         {getDifficultyText(question.difficulty)}
                       </span>
-                      <span className="rounded-full px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-700 border border-blue-300">
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-medium border ${getSubjectColor(
+                        question.subject
+                      )}`}>
                         {question.subject}
                       </span>
-                      {question.year && (
+                      {question.year && question.year !== '未知' && (
                         <span className="text-xs text-gray-500">{question.year}年</span>
                       )}
                     </div>
@@ -336,6 +430,9 @@ export default function QuestionBankPage() {
                 <div className="text-sm text-gray-600">{question.score}分</div>
               </div>
             ))}
+            {getFilteredQuestions().length === 0 && (
+              <p className="text-sm text-gray-500 text-center py-4">暂无符合条件的题目</p>
+            )}
           </div>
         </div>
 
