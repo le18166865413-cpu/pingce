@@ -10,14 +10,18 @@ export const questions = pgTable("questions", {
 	options: jsonb().notNull(),
 	difficulty: varchar({ length: 10 }).notNull(),
 	category: varchar({ length: 100 }).notNull(),
+	subject: varchar({ length: 20 }).notNull().default("数学"),
 	score: numeric({ precision: 4, scale:  1 }).notNull(),
 	correctAnswer: varchar("correct_answer", { length: 10 }),
 	imageUrl: text("image_url"),
+	year: integer("year"),
+	province: varchar({ length: 50 }),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
 }, (table) => [
 	index("questions_category_idx").using("btree", table.category.asc().nullsLast().op("text_ops")),
 	index("questions_difficulty_idx").using("btree", table.difficulty.asc().nullsLast().op("text_ops")),
+	index("questions_subject_idx").using("btree", table.subject.asc().nullsLast().op("text_ops")),
 ]);
 
 // 学生信息表
