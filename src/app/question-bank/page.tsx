@@ -18,6 +18,7 @@ import {
 
 interface QuestionSummary {
   total: number;
+  bySubject: Record<string, number>;
   byDifficulty: {
     easy: number;
     medium: number;
@@ -31,6 +32,7 @@ interface Question {
   id: string;
   questionNumber: number;
   category: string;
+  subject: string;
   difficulty: string;
   score: string;
   year?: string;
@@ -138,9 +140,9 @@ export default function QuestionBankPage() {
                   <BookOpen className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-lg font-bold text-gray-900">高考数学真题题库</h1>
+                  <h1 className="text-lg font-bold text-gray-900">高考多科题库</h1>
                   <p className="text-xs text-gray-500">
-                    2020-2024年真题
+                    数学、物理、化学、英语
                   </p>
                 </div>
               </div>
@@ -151,7 +153,7 @@ export default function QuestionBankPage() {
 
       <main className="mx-auto max-w-7xl px-4 py-8">
         {/* 总体统计 */}
-        <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
@@ -169,9 +171,23 @@ export default function QuestionBankPage() {
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">基础题</p>
+                <p className="text-sm text-gray-500">数学</p>
+                <p className="mt-2 text-3xl font-bold text-blue-600">
+                  {summary.bySubject['数学'] || 0}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+                <BookOpen className="h-6 w-6 text-blue-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">物理</p>
                 <p className="mt-2 text-3xl font-bold text-green-600">
-                  {summary.byDifficulty.easy}
+                  {summary.bySubject['物理'] || 0}
                 </p>
               </div>
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-100">
@@ -183,13 +199,13 @@ export default function QuestionBankPage() {
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">中等题</p>
-                <p className="mt-2 text-3xl font-bold text-yellow-600">
-                  {summary.byDifficulty.medium}
+                <p className="text-sm text-gray-500">化学</p>
+                <p className="mt-2 text-3xl font-bold text-purple-600">
+                  {summary.bySubject['化学'] || 0}
                 </p>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100">
-                <TrendingUp className="h-6 w-6 text-yellow-600" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100">
+                <TrendingUp className="h-6 w-6 text-purple-600" />
               </div>
             </div>
           </div>
@@ -197,13 +213,13 @@ export default function QuestionBankPage() {
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">困难题</p>
-                <p className="mt-2 text-3xl font-bold text-red-600">
-                  {summary.byDifficulty.hard}
+                <p className="text-sm text-gray-500">英语</p>
+                <p className="mt-2 text-3xl font-bold text-orange-600">
+                  {summary.bySubject['英语'] || 0}
                 </p>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-red-100">
-                <Target className="h-6 w-6 text-red-600" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100">
+                <Target className="h-6 w-6 text-orange-600" />
               </div>
             </div>
           </div>
@@ -307,6 +323,9 @@ export default function QuestionBankPage() {
                         )}`}
                       >
                         {getDifficultyText(question.difficulty)}
+                      </span>
+                      <span className="rounded-full px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-700 border border-blue-300">
+                        {question.subject}
                       </span>
                       {question.year && (
                         <span className="text-xs text-gray-500">{question.year}年</span>
