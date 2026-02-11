@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     const db = await getDb();
     // 批量插入题目
     const insertedQuestions = [];
-    
+
     for (const q of questionList) {
       try {
         const questionData = {
@@ -26,9 +26,12 @@ export async function POST(request: NextRequest) {
           options: q.options,
           difficulty: q.difficulty,
           category: q.category,
+          subject: q.subject || '数学',
           score: String(q.score || 5),
           correctAnswer: q.correctAnswer,
           imageUrl: q.imageUrl || null,
+          year: q.year || null,
+          province: q.province || null,
         };
 
         const inserted = await db.insert(questions).values(questionData).returning();
