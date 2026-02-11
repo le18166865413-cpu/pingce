@@ -61,7 +61,8 @@ export default function QuestionDetailPage({
     }
 
     try {
-      const response = await fetch(`/api/questions/${params.id}`, {
+      const resolvedParams = await params;
+      const response = await fetch(`/api/questions/${resolvedParams.id}`, {
         method: 'DELETE',
       });
       const result = await response.json();
