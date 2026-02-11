@@ -4,20 +4,26 @@ import { questionManager } from '@/storage/database';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { easyCount = 25, mediumCount = 13, hardCount = 2 } = body;
+    const { easyCount = 25, mediumCount = 13, hardCount = 2, subject } = body;
+
+    // 构建筛选条件
+    const filters: { difficulty: string; subject?: string } = { difficulty: 'easy' };
+    if (subject) {
+      filters.subject = subject;
+    }
 
     // 获取各难度的题目
     const [easyQuestions, mediumQuestions, hardQuestions] = await Promise.all([
       questionManager.getQuestions({
-        filters: { difficulty: 'easy' },
+        filters: { ...filters, difficulty: 'easy' },
         limit: easyCount,
       }),
       questionManager.getQuestions({
-        filters: { difficulty: 'medium' },
+        filters: { ...filters, difficulty: 'medium' },
         limit: mediumCount,
       }),
       questionManager.getQuestions({
-        filters: { difficulty: 'hard' },
+        filters: { ...filters, difficulty: 'hard' },
         limit: hardCount,
       }),
     ]);
@@ -37,6 +43,7 @@ export async function POST(request: NextRequest) {
       success: true,
       questions: sortedQuestions,
       total: sortedQuestions.length,
+      subject,
     });
   } catch (error) {
     console.error('获取题目失败:', error);

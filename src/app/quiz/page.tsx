@@ -11,6 +11,7 @@ interface Question {
   options: string[];
   difficulty: 'easy' | 'medium' | 'hard';
   category: string;
+  subject: string;
   score: string;
   correctAnswer: string | null;
 }
@@ -20,6 +21,7 @@ export default function QuizPage() {
   const router = useRouter();
   const mode = searchParams.get('mode') || '60';
   const studentId = searchParams.get('studentId') || undefined;
+  const subject = searchParams.get('subject') || '数学';
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -29,7 +31,7 @@ export default function QuizPage() {
 
   useEffect(() => {
     loadQuestions();
-  }, [mode]);
+  }, [mode, subject]);
 
   const loadQuestions = async () => {
     try {
@@ -39,7 +41,10 @@ export default function QuizPage() {
       const response = await fetch('/api/questions/random', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(config),
+        body: JSON.stringify({
+          ...config,
+          subject,
+        }),
       });
 
       const result = await response.json();
@@ -160,7 +165,7 @@ export default function QuizPage() {
                 <BookOpen className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-lg font-bold text-gray-900">{mode}分模式评测</h1>
+                <h1 className="text-lg font-bold text-gray-900">{mode}分模式评测 - {subject}</h1>
                 <p className="text-xs text-gray-500">
                   已答 {answeredCount}/{questions.length} 题
                 </p>

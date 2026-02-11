@@ -41,8 +41,8 @@ export default function StudentInfoPage() {
       
       const result = await response.json();
       if (result.success) {
-        // 跳转到答题页面，带上学生ID
-        router.push(`/quiz?mode=${mode}&studentId=${result.student.id}`);
+        // 跳转到答题页面，带上学生ID和科目
+        router.push(`/quiz?mode=${mode}&studentId=${result.student.id}&subject=${formData.subject}`);
       }
     } catch (error) {
       console.error('保存学生信息失败:', error);
