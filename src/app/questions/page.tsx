@@ -116,6 +116,45 @@ export default function QuestionsPage() {
     }
   };
 
+  // 从content中提取选项（如果options字段不完整）
+  const extractOptionsFromContent = (content: string, options: string[]): { content: string; options: string[] } => {
+    // 检查options是否只是字母（A, B, C, D）
+    const isOptionsIncomplete = options.length > 0 && options.every(opt => opt.match(/^[A-D]$/));
+
+    if (!isOptionsIncomplete) {
+      return { content, options };
+    }
+
+    // 从content中提取选项
+    const optionRegex = /([A-D])\.\s*([^A-D]+?)(?=\n[A-D]\.|$)/g;
+    const matches = Array.from(content.matchAll(optionRegex));
+
+    if (matches.length >= 2) {
+      // 找到了选项，将content和options分开
+      const extractedOptions: string[] = [];
+      let cleanedContent = content;
+
+      matches.forEach((match, index) => {
+        const letter = match[1];
+        const optionText = match[2].trim();
+        extractedOptions.push(optionText);
+        // 从content中移除选项行
+        cleanedContent = cleanedContent.replace(match[0], '');
+      });
+
+      // 清理content
+      cleanedContent = cleanedContent
+        .split('\n')
+        .filter(line => !line.trim().match(/^[A-D]\./))
+        .join('\n')
+        .trim();
+
+      return { content: cleanedContent, options: extractedOptions };
+    }
+
+    return { content, options };
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -264,26 +303,36 @@ export default function QuestionsPage() {
                 </div>
 
                 <div className="px-6 py-4">
-                  <p className="mb-3 text-sm text-gray-900 leading-relaxed">
-                    {question.content}
-                  </p>
+                  {(() => {
+                    const parsedQuestion = extractOptionsFromContent(
+                      question.content || '',
+                      question.options || []
+                    );
+                    return (
+                      <>
+                        <p className="mb-3 text-sm text-gray-900 leading-relaxed whitespace-pre-wrap">
+                          {parsedQuestion.content}
+                        </p>
 
-                  {question.options && question.options.length > 0 && (
-                    <div className="mt-3 grid grid-cols-2 gap-2">
-                      {question.options.map((option, index) => (
-                        <div
-                          key={index}
-                          className={`rounded-lg border px-3 py-2 text-sm ${
-                            question.correctAnswer?.includes(['A', 'B', 'C', 'D'][index])
-                              ? 'border-green-200 bg-green-50 text-green-800'
-                              : 'border-gray-200 bg-gray-50 text-gray-700'
-                          }`}
-                        >
-                          {option}
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                        {parsedQuestion.options && parsedQuestion.options.length > 0 && (
+                          <div className="mt-3 grid grid-cols-2 gap-2">
+                            {parsedQuestion.options.map((option, index) => (
+                              <div
+                                key={index}
+                                className={`rounded-lg border px-3 py-2 text-sm ${
+                                  question.correctAnswer?.includes(['A', 'B', 'C', 'D'][index])
+                                    ? 'border-green-200 bg-green-50 text-green-800'
+                                    : 'border-gray-200 bg-gray-50 text-gray-700'
+                                }`}
+                              >
+                                {['A', 'B', 'C', 'D'][index]}. {option}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {question.imageUrl && (
                     <div className="mt-4">

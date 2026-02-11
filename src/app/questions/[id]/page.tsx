@@ -108,6 +108,58 @@ export default function QuestionDetailPage({
     });
   };
 
+  // 从content中提取选项（如果options字段不完整）
+  const extractOptionsFromContent = (content: string, options: string[]): { content: string; options: string[] } => {
+    // 检查options是否只是字母（A, B, C, D）
+    const isOptionsIncomplete = options.length > 0 && options.every(opt => opt.match(/^[A-D]$/));
+
+    if (!isOptionsIncomplete) {
+      return { content, options };
+    }
+
+    // 从content中提取选项
+    const optionRegex = /([A-D])\.\s*([^A-D]+?)(?=\n[A-D]\.|$)/g;
+    const matches = Array.from(content.matchAll(optionRegex));
+
+    if (matches.length >= 2) {
+      // 找到了选项，将content和options分开
+      const extractedOptions: string[] = [];
+      let cleanedContent = content;
+
+      matches.forEach((match, index) => {
+        const letter = match[1];
+        const optionText = match[2].trim();
+        extractedOptions.push(optionText);
+        // 从content中移除选项行
+        cleanedContent = cleanedContent.replace(match[0], '');
+      });
+
+      // 清理content
+      cleanedContent = cleanedContent
+        .split('\n')
+        .filter(line => !line.trim().match(/^[A-D]\./))
+        .join('\n')
+        .trim();
+
+      return { content: cleanedContent, options: extractedOptions };
+    }
+
+    return { content, options };
+  };
+
+  // 解析题目内容和选项
+  const parseQuestion = (q: Question) => {
+    const { content: cleanedContent, options: parsedOptions } = extractOptionsFromContent(
+      q.content || '',
+      q.options || []
+    );
+    return {
+      ...q,
+      content: cleanedContent,
+      options: parsedOptions.length > 0 ? parsedOptions : q.options
+    };
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -199,52 +251,60 @@ export default function QuestionDetailPage({
               <span>题目编号：{question.questionNumber}</span>
             </div>
 
-            <div className="prose max-w-none">
-              <p className="text-base leading-relaxed text-gray-900">
-                {question.content}
-              </p>
-            </div>
+            {/* 解析题目和选项 */}
+            {(() => {
+              const parsedQuestion = parseQuestion(question);
+              return (
+                <>
+                  <div className="prose max-w-none">
+                    <p className="text-base leading-relaxed text-gray-900 whitespace-pre-wrap">
+                      {parsedQuestion.content}
+                    </p>
+                  </div>
 
-            {/* 题目图片 */}
-            {question.imageUrl && (
-              <div className="mt-6">
-                <img
-                  src={question.imageUrl}
-                  alt="题目图片"
-                  className="max-h-96 w-full rounded-lg border object-contain"
-                />
-              </div>
-            )}
+                  {/* 题目图片 */}
+                  {question.imageUrl && (
+                    <div className="mt-6">
+                      <img
+                        src={question.imageUrl}
+                        alt="题目图片"
+                        className="max-h-96 w-full rounded-lg border object-contain"
+                      />
+                    </div>
+                  )}
 
-            {/* 选项 */}
-            {question.options && question.options.length > 0 && (
-              <div className="mt-6 space-y-3">
-                <h3 className="text-sm font-medium text-gray-900">选项：</h3>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {question.options.map((option, index) => {
-                    const optionLabel = ['A', 'B', 'C', 'D'][index];
-                    const isCorrect = question.correctAnswer?.includes(optionLabel);
-                    return (
-                      <div
-                        key={index}
-                        className={`rounded-lg border px-4 py-3 ${
-                          isCorrect
-                            ? 'border-green-300 bg-green-50 text-green-900'
-                            : 'border-gray-200 bg-gray-50 text-gray-700'
-                        }`}
-                      >
-                        <span className="font-semibold">{optionLabel}.</span> {option}
-                        {isCorrect && (
-                          <span className="ml-2 text-xs font-medium text-green-600">
-                            ✓ 正确答案
-                          </span>
-                        )}
+                  {/* 选项 */}
+                  {parsedQuestion.options && parsedQuestion.options.length > 0 && (
+                    <div className="mt-6 space-y-3">
+                      <h3 className="text-sm font-medium text-gray-900">选项：</h3>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {parsedQuestion.options.map((option, index) => {
+                          const optionLabel = ['A', 'B', 'C', 'D'][index];
+                          const isCorrect = question.correctAnswer?.includes(optionLabel);
+                          return (
+                            <div
+                              key={index}
+                              className={`rounded-lg border px-4 py-3 ${
+                                isCorrect
+                                  ? 'border-green-300 bg-green-50 text-green-900'
+                                  : 'border-gray-200 bg-gray-50 text-gray-700'
+                              }`}
+                            >
+                              <span className="font-semibold">{optionLabel}.</span> {option}
+                              {isCorrect && (
+                                <span className="ml-2 text-xs font-medium text-green-600">
+                                  ✓ 正确答案
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
 
             {/* 解析 */}
             {question.explanation && (
