@@ -55,7 +55,7 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-3">
             {/* 60分基础模式 */}
             <Link
-              href="/quiz?mode=60"
+              href="/student-info?mode=60"
               className="group relative overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-6 transition-all hover:border-green-400 hover:shadow-lg"
             >
               <div className="mb-4 flex items-center justify-between">
@@ -88,7 +88,7 @@ export default function Home() {
 
             {/* 90分进阶模式 */}
             <Link
-              href="/quiz?mode=90"
+              href="/student-info?mode=90"
               className="group relative overflow-hidden rounded-2xl border-2 border-blue-200 bg-white p-6 transition-all hover:border-blue-400 hover:shadow-lg"
             >
               <div className="mb-4 flex items-center justify-between">
@@ -121,7 +121,7 @@ export default function Home() {
 
             {/* 120分挑战模式 */}
             <Link
-              href="/quiz?mode=120"
+              href="/student-info?mode=120"
               className="group relative overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-6 transition-all hover:border-purple-400 hover:shadow-lg"
             >
               <div className="mb-4 flex items-center justify-between">

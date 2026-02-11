@@ -1,6 +1,7 @@
 import { eq, and, SQL, desc } from 'drizzle-orm';
 import { getDb } from 'coze-coding-dev-sdk';
-import { assessmentRecords, assessmentAnswers, studyPlans, questions } from './shared/schema';
+import { assessmentRecords, assessmentAnswers, studyPlans, questions, studentInfo } from './shared/schema';
+import { studentManager } from './studentManager';
 
 export interface AssessmentRecord {
   id: string;
@@ -45,6 +46,7 @@ export class AssessmentManager {
    * 创建评测记录
    */
   async createAssessment(data: {
+    studentId?: string;
     mode: string;
     totalScore: number;
     earnedScore: number;
@@ -55,7 +57,7 @@ export class AssessmentManager {
     strongCategories: string[];
   }): Promise<AssessmentRecord> {
     const db = await getDb();
-    const [record] = await db.insert(assessmentRecords).values({
+    const insertData: any = {
       mode: data.mode,
       totalScore: data.totalScore,
       earnedScore: data.earnedScore,
@@ -64,7 +66,13 @@ export class AssessmentManager {
       correctRate: data.correctRate,
       weakCategories: data.weakCategories,
       strongCategories: data.strongCategories,
-    }).returning();
+    };
+    
+    if (data.studentId) {
+      insertData.studentId = data.studentId;
+    }
+    
+    const [record] = await db.insert(assessmentRecords).values(insertData).returning();
 
     // 类型转换
     return {
@@ -133,6 +141,27 @@ export class AssessmentManager {
       ...record,
       weakCategories: record.weakCategories as string[],
       strongCategories: record.strongCategories as string[],
+    };
+  }
+
+  /**
+   * 获取包含学生信息的评测详情
+   */
+  async getAssessmentWithStudentInfo(assessmentId: string): Promise<{
+    assessment: AssessmentRecord;
+    student: any;
+  } | null> {
+    const assessment = await this.getAssessmentById(assessmentId);
+    if (!assessment) return null;
+
+    let student = null;
+    if (assessment.studentId) {
+      student = await studentManager.getStudentById(assessment.studentId);
+    }
+
+    return {
+      assessment,
+      student,
     };
   }
 

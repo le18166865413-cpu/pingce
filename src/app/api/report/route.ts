@@ -13,14 +13,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 获取评测记录
-    const assessment = await assessmentManager.getAssessmentById(assessmentId);
-    if (!assessment) {
+    // 获取包含学生信息的评测数据
+    const assessmentWithStudent = await assessmentManager.getAssessmentWithStudentInfo(assessmentId);
+    if (!assessmentWithStudent) {
       return NextResponse.json(
         { error: '评测记录不存在' },
         { status: 404 }
       );
     }
+
+    const { assessment, student } = assessmentWithStudent;
 
     // 获取答题记录
     const answers = await assessmentManager.getAnswersByAssessmentId(assessmentId);
@@ -31,6 +33,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       assessment,
+      student,
       answers,
       studyPlan,
     });

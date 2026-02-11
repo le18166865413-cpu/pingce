@@ -20,9 +20,24 @@ export const questions = pgTable("questions", {
 	index("questions_difficulty_idx").using("btree", table.difficulty.asc().nullsLast().op("text_ops")),
 ]);
 
+// 学生信息表
+export const studentInfo = pgTable("student_info", {
+	id: varchar({ length: 36 }).default(sql`gen_random_uuid()`).primaryKey().notNull(),
+	name: varchar({ length: 50 }), // 姓名
+	grade: varchar({ length: 20 }).notNull(), // 年级（高一、高二、高三）
+	subject: varchar({ length: 50 }), // 科目
+	province: varchar({ length: 50 }), // 省份
+	city: varchar({ length: 50 }), // 城市
+	school: varchar({ length: 100 }), // 学校
+	recentScore: numeric({ precision: 5, scale: 1 }), // 最近一次考试成绩
+	scoreType: varchar({ length: 20 }), // 成绩类型（期中、期末）
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+});
+
 // 评测记录表
 export const assessmentRecords = pgTable("assessment_records", {
 	id: varchar({ length: 36 }).default(sql`gen_random_uuid()`).primaryKey().notNull(),
+	studentId: varchar({ length: 36 }), // 关联学生信息
 	mode: varchar({ length: 10 }).notNull(), // 60, 90, 120
 	totalScore: numeric({ precision: 5, scale: 1 }).notNull(), // 总分
 	earnedScore: numeric({ precision: 5, scale: 1 }).notNull(), // 得分
@@ -34,6 +49,7 @@ export const assessmentRecords = pgTable("assessment_records", {
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 }, (table) => [
 	index("assessment_records_mode_idx").using("btree", table.mode.asc().nullsLast().op("text_ops")),
+	index("assessment_records_student_id_idx").using("btree", table.studentId.asc().nullsLast().op("text_ops")),
 ]);
 
 // 评测答题记录表

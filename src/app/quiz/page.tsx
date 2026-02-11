@@ -19,6 +19,7 @@ export default function QuizPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const mode = searchParams.get('mode') || '60';
+  const studentId = searchParams.get('studentId') || undefined;
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -100,6 +101,7 @@ export default function QuizPage() {
           mode,
           questions,
           answers,
+          studentId,
         }),
       });
 

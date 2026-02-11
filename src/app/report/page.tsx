@@ -11,7 +11,24 @@ import {
   AlertCircle,
   ChevronRight,
   ArrowLeft,
+  User,
+  GraduationCap,
+  MapPin,
+  Building2,
 } from 'lucide-react';
+
+interface Student {
+  id: string;
+  name: string | null;
+  grade: string;
+  subject: string | null;
+  province: string | null;
+  city: string | null;
+  school: string | null;
+  recentScore: number | null;
+  scoreType: string | null;
+  createdAt: string;
+}
 
 interface Answer {
   id: string;
@@ -66,6 +83,7 @@ export default function ReportPage() {
 
   const [loading, setLoading] = useState(true);
   const [assessment, setAssessment] = useState<Assessment | null>(null);
+  const [student, setStudent] = useState<Student | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(null);
 
@@ -83,6 +101,7 @@ export default function ReportPage() {
 
       if (result.success) {
         setAssessment(result.assessment);
+        setStudent(result.student);
         setAnswers(result.answers);
         setStudyPlan(result.studyPlan);
       }
@@ -180,6 +199,63 @@ export default function ReportPage() {
           </div>
         </div>
       </header>
+
+      {/* Student Info */}
+      {student && (
+        <div className="mx-auto max-w-7xl px-4 py-6">
+          <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
+            <div className="border-b border-gray-100 px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50">
+              <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                <User className="h-5 w-5 text-blue-600" />
+                学生信息
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 p-6">
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500 flex items-center gap-1">
+                  <User className="h-3 w-3" />
+                  姓名
+                </div>
+                <div className="text-sm font-medium text-gray-900">{student.name || '未填写'}</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500 flex items-center gap-1">
+                  <GraduationCap className="h-3 w-3" />
+                  年级
+                </div>
+                <div className="text-sm font-medium text-gray-900">{student.grade}</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500">科目</div>
+                <div className="text-sm font-medium text-gray-900">{student.subject || '数学'}</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500 flex items-center gap-1">
+                  <MapPin className="h-3 w-3" />
+                  地区
+                </div>
+                <div className="text-sm font-medium text-gray-900">
+                  {student.province && student.city ? `${student.province} ${student.city}` : '未填写'}
+                </div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500 flex items-center gap-1">
+                  <Building2 className="h-3 w-3" />
+                  学校
+                </div>
+                <div className="text-sm font-medium text-gray-900">{student.school || '未填写'}</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-gray-500">最近成绩</div>
+                <div className="text-sm font-medium text-gray-900">
+                  {student.recentScore ? `${student.recentScore}分` : '未填写'}
+                  <span className="text-xs text-gray-500 ml-1">({student.scoreType})</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto max-w-7xl px-4 py-8">
         <div className="grid gap-8 lg:grid-cols-3">
