@@ -16,6 +16,7 @@ interface Question {
   correctAnswer: string | null;
   imageUrl: string | null;
   explanation: string | null;
+  questionType?: 'single_choice' | 'multiple_choice';
   createdAt: string | Date;
   updatedAt: string | Date | null;
 }
@@ -235,6 +236,12 @@ export default function QuestionDetailPage({
               <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
                 {question.category}
               </span>
+              {/* 题目类型标签 */}
+              {question.questionType === 'multiple_choice' && (
+                <span className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-medium text-indigo-700">
+                  多选题
+                </span>
+              )}
               <span className={`rounded-full border px-3 py-1 text-sm font-medium ${getDifficultyColor(question.difficulty)}`}>
                 {getDifficultyText(question.difficulty)}
               </span>
