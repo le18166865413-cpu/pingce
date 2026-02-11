@@ -1,7 +1,10 @@
 'use client';
 
+'use client';
+
 import { useState, useEffect } from 'react';
-import { Search, Filter, ChevronRight, BookOpen, Clock, Upload, Loader2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft } from 'lucide-react';
 import UploadDialog from '@/components/UploadDialog';
 
 interface Question {
@@ -11,6 +14,7 @@ interface Question {
   options: string[];
   difficulty: 'easy' | 'medium' | 'hard';
   category: string;
+  subject: string;
   score: number;
   correctAnswer: string | null;
   imageUrl: string | null;
@@ -18,12 +22,17 @@ interface Question {
   updatedAt: string | Date | null;
 }
 
-const categories = [
-  '函数与导数', '立体几何', '解析几何', '数列', '三角函数', '概率与统计',
-  '集合与逻辑', '复数', '不等式', '平面向量', '未分类'
-];
+// 各科目的知识点分类
+const subjectCategories: Record<string, string[]> = {
+  数学: ['函数与导数', '立体几何', '解析几何', '数列', '三角函数', '概率与统计', '集合与逻辑', '复数', '不等式', '平面向量', '未分类'],
+  物理: ['运动学', '力学', '圆周运动与万有引力', '机械振动与机械波', '热学', '电磁学', '光学', '原子物理'],
+  化学: ['物质的量与化学计量', '化学反应与能量', '化学反应速率与化学平衡', '电解质溶液', '电化学基础', '元素周期律', '元素化合物', '化学实验基础'],
+  英语: ['词汇与语法', '阅读理解', '完形填空', '书面表达', '听力理解', '短文改错']
+};
 
 export default function QuestionsPage() {
+  const router = useRouter();
+  const [selectedSubject, setSelectedSubject] = useState<string>('全部');
   const [selectedCategory, setSelectedCategory] = useState<string>('全部');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('全部');
   const [searchQuery, setSearchQuery] = useState('');
@@ -32,11 +41,22 @@ export default function QuestionsPage() {
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
 
+  // 根据选中的科目获取对应的知识点列表
+  const getCurrentCategories = () => {
+    if (selectedSubject === '全部') {
+      // 如果选择全部科目，返回所有科目的知识点并去重
+      const allCategories = Object.values(subjectCategories).flat();
+      return [...new Set(allCategories)];
+    }
+    return subjectCategories[selectedSubject] || [];
+  };
+
   // 加载题目列表
   const loadQuestions = async () => {
     try {
       setLoading(true);
       const params = new URLSearchParams();
+      if (selectedSubject !== '全部') params.append('subject', selectedSubject);
       if (selectedCategory !== '全部') params.append('category', selectedCategory);
       if (selectedDifficulty !== '全部') params.append('difficulty', selectedDifficulty);
       if (searchQuery) params.append('search', searchQuery);
@@ -58,7 +78,12 @@ export default function QuestionsPage() {
   // 初始加载和筛选变化时重新加载
   useEffect(() => {
     loadQuestions();
-  }, [selectedCategory, selectedDifficulty, searchQuery]);
+  }, [selectedSubject, selectedCategory, selectedDifficulty, searchQuery]);
+
+  // 当科目改变时，重置知识点选择
+  useEffect(() => {
+    setSelectedCategory('全部');
+  }, [selectedSubject]);
 
   const handleUploadSuccess = async (imageUrl: string, fileKey: string, extractedCount?: number) => {
     console.log('上传成功:', { imageUrl, fileKey, extractedCount });
@@ -100,6 +125,12 @@ export default function QuestionsPage() {
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
+              <button
+                onClick={() => router.back()}
+                className="rounded-lg p-2 hover:bg-gray-100"
+              >
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
+              </button>
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600">
                 <BookOpen className="h-6 w-6 text-white" />
               </div>
@@ -122,7 +153,7 @@ export default function QuestionsPage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         {/* Filters */}
         <div className="mb-6 rounded-xl border bg-white p-4 shadow-sm">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-4">
             {/* Search */}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -135,16 +166,32 @@ export default function QuestionsPage() {
               />
             </div>
 
-            {/* Category Filter */}
+            {/* Subject Filter */}
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-gray-400" />
+              <select
+                value={selectedSubject}
+                onChange={(e) => setSelectedSubject(e.target.value)}
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              >
+                <option value="全部">全部科目</option>
+                <option value="数学">数学</option>
+                <option value="物理">物理</option>
+                <option value="化学">化学</option>
+                <option value="英语">英语</option>
+              </select>
+            </div>
+
+            {/* Category Filter */}
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-gray-400" />
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               >
                 <option value="全部">全部知识点</option>
-                {categories.map((cat) => (
+                {getCurrentCategories().map((cat) => (
                   <option key={cat} value={cat}>{cat}</option>
                 ))}
               </select>
@@ -152,7 +199,7 @@ export default function QuestionsPage() {
 
             {/* Difficulty Filter */}
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-gray-400" />
+              <Target className="h-4 w-4 text-gray-400" />
               <select
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
@@ -198,6 +245,9 @@ export default function QuestionsPage() {
                       </span>
                       <span className="text-sm font-medium text-gray-600">
                         {question.category}
+                      </span>
+                      <span className="rounded-full px-2 py-0.5 text-xs font-medium bg-purple-100 text-purple-700">
+                        {question.subject}
                       </span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${getDifficultyColor(question.difficulty)}`}

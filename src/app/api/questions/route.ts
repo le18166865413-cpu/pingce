@@ -5,6 +5,7 @@ export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
 
+    const subject = searchParams.get('subject');
     const category = searchParams.get('category');
     const difficulty = searchParams.get('difficulty');
     const search = searchParams.get('search');
@@ -12,6 +13,9 @@ export async function GET(request: NextRequest) {
     const skip = parseInt(searchParams.get('skip') || '0');
 
     const filters: any = {};
+    if (subject && subject !== '全部') {
+      filters.subject = subject;
+    }
     if (category && category !== '全部') {
       filters.category = category;
     }
