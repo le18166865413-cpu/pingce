@@ -1,0 +1,477 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+import {
+  BookOpen,
+  TrendingUp,
+  Target,
+  Calendar,
+  CheckCircle,
+  AlertCircle,
+  ChevronRight,
+  ArrowLeft,
+} from 'lucide-react';
+
+interface Answer {
+  id: string;
+  questionId: string;
+  userAnswer: string | null;
+  isCorrect: boolean;
+  category: string;
+  difficulty: string;
+  score: string;
+  earnedScore: string;
+}
+
+interface Assessment {
+  id: string;
+  mode: string;
+  totalScore: string;
+  earnedScore: string;
+  correctCount: number;
+  wrongCount: number;
+  correctRate: string;
+  weakCategories: string[];
+  strongCategories: string[];
+  createdAt: string;
+}
+
+interface StudyStage {
+  stageNumber: number;
+  name: string;
+  days: number;
+  startDate: string;
+  endDate: string;
+  categories: string[];
+  goals: string[];
+  priority: 'high' | 'medium' | 'low';
+  dailyTasks: string[];
+}
+
+interface StudyPlan {
+  id: string;
+  assessmentId: string;
+  daysToGaokao: number;
+  totalStages: number;
+  currentStage: number;
+  plans: StudyStage[];
+  progress: any;
+}
+
+export default function ReportPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const assessmentId = searchParams.get('assessmentId');
+
+  const [loading, setLoading] = useState(true);
+  const [assessment, setAssessment] = useState<Assessment | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(null);
+
+  useEffect(() => {
+    if (assessmentId) {
+      loadReport();
+    }
+  }, [assessmentId]);
+
+  const loadReport = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(`/api/report?assessmentId=${assessmentId}`);
+      const result = await response.json();
+
+      if (result.success) {
+        setAssessment(result.assessment);
+        setAnswers(result.answers);
+        setStudyPlan(result.studyPlan);
+      }
+    } catch (error) {
+      console.error('加载报告失败:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getDifficultyColor = (difficulty: string) => {
+    switch (difficulty) {
+      case 'easy': return 'bg-green-100 text-green-700';
+      case 'medium': return 'bg-yellow-100 text-yellow-700';
+      case 'hard': return 'bg-red-100 text-red-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'bg-red-100 text-red-700 border-red-300';
+      case 'medium': return 'bg-yellow-100 text-yellow-700 border-yellow-300';
+      case 'low': return 'bg-blue-100 text-blue-700 border-blue-300';
+      default: return 'bg-gray-100 text-gray-700 border-gray-300';
+    }
+  };
+
+  const getPriorityText = (priority: string) => {
+    switch (priority) {
+      case 'high': return '高优先级';
+      case 'medium': return '中优先级';
+      case 'low': return '低优先级';
+      default: return '普通';
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">加载报告中...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!assessment) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <AlertCircle className="mx-auto h-12 w-12 text-red-500" />
+          <p className="mt-4 text-gray-600">报告不存在</p>
+          <button
+            onClick={() => router.push('/')}
+            className="mt-4 text-blue-600 hover:text-blue-700"
+          >
+            返回首页
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b bg-white shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => router.push('/')}
+                className="rounded-lg p-2 hover:bg-gray-100"
+              >
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
+              </button>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600">
+                  <BookOpen className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-lg font-bold text-gray-900">评测报告</h1>
+                  <p className="text-xs text-gray-500">
+                    {assessment.mode}分模式评测
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Calendar className="h-4 w-4" />
+              距离高考 {studyPlan?.daysToGaokao || 0} 天
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-8">
+        <div className="grid gap-8 lg:grid-cols-3">
+          {/* Left Column - Score and Analysis */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Score Card */}
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="mb-6 flex items-center justify-between">
+                <h2 className="text-xl font-bold text-gray-900">评测成绩</h2>
+                <div className="flex items-center gap-2 text-sm text-gray-500">
+                  <span>正确率</span>
+                  <span className="font-semibold text-gray-900">
+                    {Math.round(parseFloat(assessment.correctRate) * 100)}%
+                  </span>
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <div className="flex items-end gap-2">
+                  <span className="text-5xl font-bold text-blue-600">
+                    {assessment.earnedScore}
+                  </span>
+                  <span className="mb-2 text-lg text-gray-500">/ {assessment.totalScore} 分</span>
+                </div>
+                <p className="mt-2 text-sm text-gray-600">
+                  答对 {assessment.correctCount} 题，答错 {assessment.wrongCount} 题
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-lg bg-green-50 p-4">
+                  <div className="text-sm text-green-600 font-medium">强项知识点</div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {assessment.strongCategories.length > 0 ? (
+                      assessment.strongCategories.map((cat, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700"
+                        >
+                          {cat}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-xs text-green-600">暂无强项</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="rounded-lg bg-red-50 p-4">
+                  <div className="text-sm text-red-600 font-medium">薄弱知识点</div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {assessment.weakCategories.length > 0 ? (
+                      assessment.weakCategories.map((cat, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-full bg-red-100 px-2 py-1 text-xs text-red-700"
+                        >
+                          {cat}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-xs text-red-600">暂无薄弱项</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Study Plan */}
+            {studyPlan && (
+              <div className="rounded-2xl border bg-white p-6 shadow-sm">
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Target className="h-5 w-5 text-blue-600" />
+                    <h2 className="text-xl font-bold text-gray-900">个性化学习计划</h2>
+                  </div>
+                  <span className="text-sm text-gray-500">
+                    共 {studyPlan.totalStages} 个阶段
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  {studyPlan.plans.map((stage, idx) => (
+                    <div
+                      key={idx}
+                      className="overflow-hidden rounded-lg border-2 transition-all"
+                    >
+                      {/* Stage Header */}
+                      <div
+                        className={`border-b p-4 ${
+                          stage.priority === 'high'
+                            ? 'bg-red-50 border-red-200'
+                            : stage.priority === 'medium'
+                            ? 'bg-yellow-50 border-yellow-200'
+                            : 'bg-blue-50 border-blue-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`rounded-lg px-3 py-1 text-sm font-semibold ${
+                                idx === 0
+                                  ? 'bg-blue-600 text-white'
+                                  : 'bg-white text-gray-700 border'
+                              }`}
+                            >
+                              阶段 {stage.stageNumber}
+                            </span>
+                            <span className="text-lg font-bold text-gray-900">
+                              {stage.name}
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-xs font-medium ${getPriorityColor(
+                                stage.priority
+                              )}`}
+                            >
+                              {getPriorityText(stage.priority)}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                            <div className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              <span>{stage.days} 天</span>
+                            </div>
+                            <div className="text-xs">
+                              {stage.startDate} - {stage.endDate}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Stage Content */}
+                      <div className="p-4">
+                        {/* Categories */}
+                        <div className="mb-4">
+                          <h4 className="text-sm font-semibold text-gray-900 mb-2">
+                            学习知识点
+                          </h4>
+                          <div className="flex flex-wrap gap-2">
+                            {stage.categories.map((cat, catIdx) => (
+                              <span
+                                key={catIdx}
+                                className="rounded-lg bg-blue-100 px-3 py-1 text-sm text-blue-700"
+                              >
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Goals */}
+                        <div className="mb-4">
+                          <h4 className="text-sm font-semibold text-gray-900 mb-2">
+                            学习目标
+                          </h4>
+                          <ul className="space-y-1">
+                            {stage.goals.map((goal, goalIdx) => (
+                              <li key={goalIdx} className="text-sm text-gray-600 flex items-start gap-2">
+                                <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                {goal}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Daily Tasks */}
+                        <div>
+                          <h4 className="text-sm font-semibold text-gray-900 mb-2">
+                            每日任务
+                          </h4>
+                          <div className="space-y-2">
+                            {stage.dailyTasks.map((task, taskIdx) => (
+                              <div
+                                key={taskIdx}
+                                className="flex items-start gap-2 rounded-lg bg-gray-50 p-2"
+                              >
+                                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
+                                  {taskIdx + 1}
+                                </span>
+                                <span className="text-sm text-gray-700">{task}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column - Recommendations */}
+          <div className="space-y-6">
+            {/* Quick Stats */}
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <h3 className="mb-4 text-lg font-bold text-gray-900">学习建议</h3>
+              <div className="space-y-3">
+                <div className="flex items-start gap-2">
+                  <TrendingUp className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">
+                      专攻薄弱知识点
+                    </p>
+                    <p className="text-xs text-gray-600 mt-1">
+                      优先学习答错率高但分值大的知识点，提升效果更明显
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">
+                      巩固已掌握内容
+                    </p>
+                    <p className="text-xs text-gray-600 mt-1">
+                      对答对的知识点，减少投入时间，保持手感即可
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">
+                      避免盲目刷题
+                    </p>
+                    <p className="text-xs text-gray-600 mt-1">
+                      超出能力范围的难题暂时不学，专攻易得分题
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Category Analysis */}
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <h3 className="mb-4 text-lg font-bold text-gray-900">知识点分析</h3>
+              <div className="space-y-3">
+                {Array.from(new Set(answers.map(a => a.category))).map(category => {
+                  const categoryAnswers = answers.filter(a => a.category === category);
+                  const correct = categoryAnswers.filter(a => a.isCorrect).length;
+                  const rate = correct / categoryAnswers.length;
+
+                  return (
+                    <div key={category} className="space-y-2">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="font-medium text-gray-900">{category}</span>
+                        <span
+                          className={`font-semibold ${
+                            rate >= 0.8 ? 'text-green-600' : rate >= 0.6 ? 'text-yellow-600' : 'text-red-600'
+                          }`}
+                        >
+                          {Math.round(rate * 100)}%
+                        </span>
+                      </div>
+                      <div className="h-2 rounded-full bg-gray-200">
+                        <div
+                          className={`h-2 rounded-full ${
+                            rate >= 0.8 ? 'bg-green-500' : rate >= 0.6 ? 'bg-yellow-500' : 'bg-red-500'
+                          }`}
+                          style={{ width: `${rate * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="space-y-3">
+              <button
+                onClick={() => router.push('/questions')}
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                <BookOpen className="h-4 w-4" />
+                开始练习
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => router.push('/')}
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <Target className="h-4 w-4" />
+                重新评测
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
