@@ -1,10 +1,8 @@
 'use client';
 
-'use client';
-
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft } from 'lucide-react';
+import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft, ChevronRight } from 'lucide-react';
 import UploadDialog from '@/components/UploadDialog';
 
 interface Question {
