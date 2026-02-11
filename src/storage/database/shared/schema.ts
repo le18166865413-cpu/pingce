@@ -16,6 +16,7 @@ export const questions = pgTable("questions", {
 	imageUrl: text("image_url"),
 	year: integer(),
 	province: varchar({ length: 50 }),
+	questionType: varchar("question_type", { length: 20 }).default("single_choice").notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
 }, (table) => [

@@ -1,9 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { questionManager } from '@/storage/database';
 
+// 检查是否是多选题
+function detectQuestionType(correctAnswer: string): 'single_choice' | 'multiple_choice' {
+  if (!correctAnswer) return 'single_choice';
+  // 检查是否包含多个选项（用、或分隔）
+  const hasMultiple = /、|,|、|，/.test(correctAnswer) ||
+    correctAnswer.length > 1 && /^[A-D]+$/.test(correctAnswer);
+  return hasMultiple ? 'multiple_choice' : 'single_choice';
+}
+
 // 从content中提取选项
 function extractOptionsFromContent(content: string): { cleanedContent: string; options: string[] } {
-  const optionRegex = /([A-D])\.\s*([^A-D]+?)(?=\n[A-D]\.|$)/g;
+  const optionRegex = /([A-D])[.、,，]\s*([^A-D]+?)(?=\n[A-D][.、,，]|$)/g;
   const matches = Array.from(content.matchAll(optionRegex));
 
   if (matches.length >= 2) {
@@ -17,10 +26,10 @@ function extractOptionsFromContent(content: string): { cleanedContent: string; o
       cleanedContent = cleanedContent.replace(match[0], '');
     });
 
-    // 清理content
+    // 清理content（移除空行和选项标记）
     cleanedContent = cleanedContent
       .split('\n')
-      .filter(line => !line.trim().match(/^[A-D]\./))
+      .filter(line => !line.trim().match(/^[A-D][.、,，]/) && line.trim() !== '')
       .join('\n')
       .trim();
 
@@ -28,6 +37,18 @@ function extractOptionsFromContent(content: string): { cleanedContent: string; o
   }
 
   return { cleanedContent: content, options: [] };
+}
+
+// 清理options数组中的格式问题
+function cleanupOptions(options: string[]): string[] {
+  return options.map(opt => {
+    // 如果选项只是字母标记（A, B, C, D），返回空字符串
+    if (opt.match(/^[A-D]$/)) return '';
+    // 如果选项包含多个选项标记（如"B、C、D"），返回空字符串（需要从content提取）
+    if (/[A-D][、,，][A-D]/.test(opt)) return '';
+    // 清理选项开头的字母标记
+    return opt.replace(/^[A-D][.、,，]\s*/, '').trim();
+  }).filter(opt => opt.length > 0);
 }
 
 export async function POST(request: NextRequest) {
@@ -39,10 +60,16 @@ export async function POST(request: NextRequest) {
     const allQuestions = await questionManager.getQuestions({ limit: 1000 });
 
     const questionsToFix = allQuestions.filter(q => {
-      const isOptionsIncomplete = q.options && q.options.length > 0 &&
-        q.options.every(opt => opt.match(/^[A-D]$/));
-      const hasOptionsInContent = q.content && q.content.match(/[A-D]\./);
-      return isOptionsIncomplete && hasOptionsInContent;
+      if (!q.options || q.options.length === 0) return false;
+
+      // 检查1: options只包含字母标记
+      const isOptionsIncomplete = q.options.every(opt => opt.match(/^[A-D]$/));
+      // 检查2: options包含特殊分隔符（如"B、C、D"）
+      const hasMultipleAnswersInOptions = q.options.some(opt => /[A-D][、,，][A-D]/.test(opt));
+      // 检查3: content中是否有选项
+      const hasOptionsInContent = q.content && q.content.match(/[A-D][.、,，]/);
+
+      return (isOptionsIncomplete || hasMultipleAnswersInOptions) && hasOptionsInContent;
     });
 
     const results: any[] = [];
@@ -53,21 +80,28 @@ export async function POST(request: NextRequest) {
       const { cleanedContent, options } = extractOptionsFromContent(question.content || '');
 
       if (options.length >= 2) {
+        const questionType = detectQuestionType(question.correctAnswer || '');
+
         if (!dryRun) {
           // 实际更新数据库
           await questionManager.updateQuestion(question.id, {
             content: cleanedContent,
             options: options,
+            questionType: questionType,
           });
         }
 
         results.push({
           id: question.id,
           questionNumber: question.questionNumber,
-          oldContent: question.content,
-          newContent: cleanedContent,
+          subject: question.subject,
+          category: question.category,
+          oldContent: question.content?.substring(0, 50) + '...',
+          newContent: cleanedContent.substring(0, 50) + '...',
           oldOptions: question.options,
           newOptions: options,
+          correctAnswer: question.correctAnswer,
+          detectedType: questionType,
           status: 'success'
         });
       }
@@ -78,7 +112,7 @@ export async function POST(request: NextRequest) {
       dryRun,
       processed: results.length,
       total: questionsToFix.length,
-      results: results.slice(0, 10), // 只返回前10个示例
+      results: results.slice(0, 20), // 返回前20个示例
     });
   } catch (error) {
     console.error('修复题目选项失败:', error);
