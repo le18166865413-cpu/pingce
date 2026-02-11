@@ -406,6 +406,69 @@ export default function QuestionBankPage() {
           </div>
         </div>
 
+        {/* 题目筛选区域 */}
+        <div className="mb-6 rounded-xl border bg-white p-4 shadow-sm">
+          <div className="grid gap-4 md:grid-cols-4">
+            {/* 搜索框 */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                placeholder="搜索题目或知识点..."
+                className="w-full rounded-lg border border-gray-200 pl-10 pr-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+
+            {/* 科目筛选 */}
+            <div className="flex items-center gap-2">
+              <Filter className="h-4 w-4 text-gray-400" />
+              <select
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                value={selectedSubject}
+                onChange={(e) => setSelectedSubject(e.target.value)}
+              >
+                <option value="all">全部科目</option>
+                <option value="数学">数学</option>
+                <option value="物理">物理</option>
+                <option value="化学">化学</option>
+                <option value="英语">英语</option>
+              </select>
+            </div>
+
+            {/* 知识点筛选 */}
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-gray-400" />
+              <select
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+              >
+                <option value="all">全部知识点</option>
+                {Object.keys(currentSubjectStats.byCategory || {}).map(cat => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* 难度筛选 */}
+            <div className="flex items-center gap-2">
+              <Target className="h-4 w-4 text-gray-400" />
+              <select
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                value={selectedDifficulty}
+                onChange={(e) => setSelectedDifficulty(e.target.value)}
+              >
+                <option value="all">全部难度</option>
+                <option value="easy">简单</option>
+                <option value="medium">中等</option>
+                <option value="hard">困难</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         {/* 题目列表预览 */}
         <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between">
