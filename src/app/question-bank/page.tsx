@@ -1,0 +1,337 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  BookOpen,
+  Filter,
+  TrendingUp,
+  Calendar,
+  Layers,
+  Target,
+  Search,
+  ChevronRight,
+  ArrowLeft,
+  CheckCircle,
+  AlertCircle,
+} from 'lucide-react';
+
+interface QuestionSummary {
+  total: number;
+  byDifficulty: {
+    easy: number;
+    medium: number;
+    hard: number;
+  };
+  byCategory: Record<string, number>;
+  byYear: Record<string, number>;
+}
+
+interface Question {
+  id: string;
+  questionNumber: number;
+  category: string;
+  difficulty: string;
+  score: string;
+  year?: string;
+}
+
+export default function QuestionBankPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [summary, setSummary] = useState<QuestionSummary | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  useEffect(() => {
+    loadQuestionBank();
+  }, []);
+
+  const loadQuestionBank = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch('/api/questions/count');
+      const result = await response.json();
+
+      if (result.success) {
+        setSummary(result.summary);
+        setQuestions(result.questions || []);
+      }
+    } catch (error) {
+      console.error('加载题库失败:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getDifficultyColor = (difficulty: string) => {
+    switch (difficulty) {
+      case 'easy':
+        return 'bg-green-100 text-green-700 border-green-300';
+      case 'medium':
+        return 'bg-yellow-100 text-yellow-700 border-yellow-300';
+      case 'hard':
+        return 'bg-red-100 text-red-700 border-red-300';
+      default:
+        return 'bg-gray-100 text-gray-700 border-gray-300';
+    }
+  };
+
+  const getDifficultyText = (difficulty: string) => {
+    switch (difficulty) {
+      case 'easy':
+        return '基础';
+      case 'medium':
+        return '中等';
+      case 'hard':
+        return '困难';
+      default:
+        return difficulty;
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">加载题库中...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!summary) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <AlertCircle className="mx-auto h-12 w-12 text-red-500" />
+          <p className="mt-4 text-gray-600">加载题库失败</p>
+          <button
+            onClick={() => router.push('/')}
+            className="mt-4 text-blue-600 hover:text-blue-700"
+          >
+            返回首页
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b bg-white shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => router.push('/')}
+                className="rounded-lg p-2 hover:bg-gray-100"
+              >
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
+              </button>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600">
+                  <BookOpen className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-lg font-bold text-gray-900">高考数学真题题库</h1>
+                  <p className="text-xs text-gray-500">
+                    2020-2024年真题
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-8">
+        {/* 总体统计 */}
+        <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">总题数</p>
+                <p className="mt-2 text-3xl font-bold text-gray-900">
+                  {summary.total}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+                <BookOpen className="h-6 w-6 text-blue-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">基础题</p>
+                <p className="mt-2 text-3xl font-bold text-green-600">
+                  {summary.byDifficulty.easy}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-100">
+                <CheckCircle className="h-6 w-6 text-green-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">中等题</p>
+                <p className="mt-2 text-3xl font-bold text-yellow-600">
+                  {summary.byDifficulty.medium}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100">
+                <TrendingUp className="h-6 w-6 text-yellow-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">困难题</p>
+                <p className="mt-2 text-3xl font-bold text-red-600">
+                  {summary.byDifficulty.hard}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-red-100">
+                <Target className="h-6 w-6 text-red-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          {/* 按知识点分类 */}
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Layers className="h-5 w-5 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900">按知识点分类</h3>
+              </div>
+            </div>
+            <div className="space-y-3">
+              {Object.entries(summary.byCategory)
+                .sort((a, b) => b[1] - a[1])
+                .map(([category, count]) => (
+                  <div key={category} className="flex items-center gap-3">
+                    <div className="flex-1">
+                      <div className="mb-1 flex items-center justify-between">
+                        <span className="text-sm font-medium text-gray-900">{category}</span>
+                        <span className="text-sm text-gray-500">{count}题</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-gray-200">
+                        <div
+                          className="h-2 rounded-full bg-blue-500"
+                          style={{ width: `${(count / summary.total) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* 按年份分类 */}
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900">按年份分类</h3>
+              </div>
+            </div>
+            <div className="space-y-3">
+              {Object.entries(summary.byYear)
+                .sort((a, b) => parseInt(b[0]) - parseInt(a[0]))
+                .map(([year, count]) => (
+                  <div key={year} className="flex items-center gap-3">
+                    <div className="flex-1">
+                      <div className="mb-1 flex items-center justify-between">
+                        <span className="text-sm font-medium text-gray-900">{year}年</span>
+                        <span className="text-sm text-gray-500">{count}题</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-gray-200">
+                        <div
+                          className="h-2 rounded-full bg-indigo-500"
+                          style={{ width: `${(count / summary.total) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 题目列表预览 */}
+        <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
+          <div className="mb-6 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-5 w-5 text-blue-600" />
+              <h3 className="text-lg font-bold text-gray-900">题目列表</h3>
+            </div>
+            <button
+              onClick={() => router.push('/questions')}
+              className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              查看全部
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="space-y-3">
+            {questions.slice(0, 5).map((question, idx) => (
+              <div
+                key={question.id}
+                className="flex items-center justify-between rounded-lg border p-4 hover:bg-gray-50"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
+                    {idx + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">
+                      {question.category}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium border ${getDifficultyColor(
+                          question.difficulty
+                        )}`}
+                      >
+                        {getDifficultyText(question.difficulty)}
+                      </span>
+                      {question.year && (
+                        <span className="text-xs text-gray-500">{question.year}年</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600">{question.score}分</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 开始练习按钮 */}
+        <div className="mt-8 flex justify-center">
+          <button
+            onClick={() => router.push('/quiz')}
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-8 py-4 text-base font-medium text-white hover:bg-blue-700 shadow-lg"
+          >
+            <Target className="h-5 w-5" />
+            开始练习
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}

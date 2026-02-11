@@ -17,8 +17,11 @@ export default function Home() {
               <span className="text-xl font-bold text-gray-900">高考数学评测</span>
             </div>
             <nav className="hidden gap-6 sm:flex">
-              <Link href="/questions" className="text-sm font-medium text-gray-600 hover:text-blue-600">
+              <Link href="/question-bank" className="text-sm font-medium text-gray-600 hover:text-blue-600">
                 题库
+              </Link>
+              <Link href="/questions" className="text-sm font-medium text-gray-600 hover:text-blue-600">
+                练习
               </Link>
               <Link href="#" className="text-sm font-medium text-gray-600 hover:text-blue-600">
                 练习记录

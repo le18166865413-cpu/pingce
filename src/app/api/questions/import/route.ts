@@ -4,35 +4,55 @@ import { questions } from '@/storage/database/shared/schema';
 
 export async function POST(request: NextRequest) {
   try {
-    const questionsData = await request.json();
+    const { questions: questionList } = await request.json();
+
+    if (!Array.isArray(questionList)) {
+      return NextResponse.json(
+        { success: false, error: '题目数据必须是数组' },
+        { status: 400 }
+      );
+    }
+
     const db = await getDb();
+    // 批量插入题目
+    const insertedQuestions = [];
     
-    // 删除所有现有题目
-    await db.execute('DELETE FROM questions');
-    
-    // 准备插入数据
-    const questionsToInsert = questionsData.map((q: any) => ({
-      questionNumber: q.questionNumber,
-      content: q.content,
-      options: q.options,
-      difficulty: q.difficulty,
-      category: q.category,
-      score: q.score,
-      correctAnswer: q.correctAnswer,
-    }));
-    
-    // 批量插入新题目
-    const result = await db.insert(questions).values(questionsToInsert).returning();
-    
-    return NextResponse.json({ 
-      success: true, 
-      count: result.length,
-      message: `成功导入 ${result.length} 道题目`
+    for (const q of questionList) {
+      try {
+        const questionData = {
+          id: q.id || `gaokao-${Date.now()}-${Math.random()}`,
+          questionNumber: q.questionNumber || 1,
+          content: q.content,
+          options: q.options,
+          difficulty: q.difficulty,
+          category: q.category,
+          score: String(q.score || 5),
+          correctAnswer: q.correctAnswer,
+          imageUrl: q.imageUrl || null,
+        };
+
+        const inserted = await db.insert(questions).values(questionData).returning();
+        insertedQuestions.push(inserted[0]);
+      } catch (error: any) {
+        // 如果是重复ID错误，跳过
+        if (error.code === '23505') {
+          console.log(`题目 ${q.id} 已存在，跳过`);
+          continue;
+        }
+        console.error(`插入题目 ${q.id} 失败:`, error);
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: `成功导入 ${insertedQuestions.length} 道题目`,
+      inserted: insertedQuestions.length,
+      total: questionList.length,
     });
-  } catch (error) {
-    console.error('导入题目失败:', error);
+  } catch (error: any) {
+    console.error('批量导入题目失败:', error);
     return NextResponse.json(
-      { success: false, error: String(error) },
+      { success: false, error: error.message },
       { status: 500 }
     );
   }
