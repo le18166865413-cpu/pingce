@@ -17,6 +17,16 @@ export interface StudentInfo {
 
 export class StudentManager {
   /**
+   * 转换数据库记录为 StudentInfo 接口
+   */
+  private transformStudentInfo(record: any): StudentInfo {
+    return {
+      ...record,
+      recentScore: record.recentScore ? parseFloat(record.recentScore) : null,
+    };
+  }
+
+  /**
    * 创建或更新学生信息
    */
   async upsertStudentInfo(data: {
@@ -30,40 +40,46 @@ export class StudentManager {
     scoreType?: string;
   }): Promise<StudentInfo> {
     const db = await getDb();
-    
+
     // 尝试查找最近的学生信息（同年级）
     const [existing] = await db.select()
       .from(studentInfo)
       .where(eq(studentInfo.grade, data.grade))
       .orderBy(desc(studentInfo.createdAt))
       .limit(1);
-    
+
     if (existing && data.name && data.school) {
       // 如果提供了完整的姓名和学校，更新记录
+      const updateData: any = { ...data };
+      if (data.recentScore !== undefined) {
+        updateData.recentScore = data.recentScore.toString();
+      }
       const [updated] = await db.update(studentInfo)
-        .set(data)
+        .set(updateData)
         .where(eq(studentInfo.id, existing.id))
         .returning();
-      return updated;
+      return this.transformStudentInfo(updated);
     } else {
       // 否则创建新记录
-      const [created] = await db.insert(studentInfo).values({
-        ...data,
-        id: crypto.randomUUID(),
-      }).returning();
-      return created;
+      const insertData: any = { ...data };
+      insertData.id = crypto.randomUUID();
+      if (data.recentScore !== undefined) {
+        insertData.recentScore = data.recentScore.toString();
+      }
+      const [created] = await db.insert(studentInfo).values(insertData).returning();
+      return this.transformStudentInfo(created);
     }
   }
-  
+
   /**
    * 根据 ID 获取学生信息
    */
   async getStudentById(id: string): Promise<StudentInfo | null> {
     const db = await getDb();
     const [student] = await db.select().from(studentInfo).where(eq(studentInfo.id, id));
-    return student || null;
+    return student ? this.transformStudentInfo(student) : null;
   }
-  
+
   /**
    * 获取最新的学生信息
    */
@@ -73,7 +89,7 @@ export class StudentManager {
       .from(studentInfo)
       .orderBy(desc(studentInfo.createdAt))
       .limit(1);
-    return student || null;
+    return student ? this.transformStudentInfo(student) : null;
   }
 }
 

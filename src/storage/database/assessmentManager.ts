@@ -5,6 +5,7 @@ import { studentManager } from './studentManager';
 
 export interface AssessmentRecord {
   id: string;
+  studentId: string | null;
   mode: string;
   totalScore: string;
   earnedScore: string;
@@ -141,7 +142,11 @@ export class AssessmentManager {
   async getAnswersByAssessmentId(assessmentId: string): Promise<AssessmentAnswer[]> {
     const db = await getDb();
     const answers = await db.select().from(assessmentAnswers).where(eq(assessmentAnswers.assessmentId, assessmentId));
-    return answers;
+    // 类型转换：处理可能的 null 值
+    return answers.map(r => ({
+      ...r,
+      createdAt: r.createdAt || new Date().toISOString(),
+    }));
   }
 
   /**
@@ -160,6 +165,7 @@ export class AssessmentManager {
       ...record,
       weakCategories: record.weakCategories as string[],
       strongCategories: record.strongCategories as string[],
+      createdAt: record.createdAt || new Date().toISOString(),
     };
   }
 
@@ -199,7 +205,11 @@ export class AssessmentManager {
       ...data,
       id: crypto.randomUUID(),
     }).returning();
-    return plan;
+    // 类型转换：处理可能的 null 值
+    return {
+      ...plan,
+      createdAt: plan.createdAt || new Date().toISOString(),
+    };
   }
 
   /**
@@ -208,7 +218,12 @@ export class AssessmentManager {
   async getStudyPlanByAssessmentId(assessmentId: string): Promise<StudyPlan | null> {
     const db = await getDb();
     const [plan] = await db.select().from(studyPlans).where(eq(studyPlans.assessmentId, assessmentId));
-    return plan || null;
+    if (!plan) return null;
+    // 类型转换：处理可能的 null 值
+    return {
+      ...plan,
+      createdAt: plan.createdAt || new Date().toISOString(),
+    };
   }
 
   /**
@@ -228,7 +243,12 @@ export class AssessmentManager {
       })
       .where(eq(studyPlans.id, id))
       .returning();
-    return plan || null;
+    if (!plan) return null;
+    // 类型转换：处理可能的 null 值
+    return {
+      ...plan,
+      createdAt: plan.createdAt || new Date().toISOString(),
+    };
   }
 }
 
