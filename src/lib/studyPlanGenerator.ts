@@ -48,32 +48,145 @@ export interface StudyPlanData {
 }
 
 export class StudyPlanGenerator {
-  // 知识点难度映射
-  private categoryDifficulty: Record<string, 'easy' | 'medium' | 'hard'> = {
-    '集合与逻辑': 'easy',
-    '复数': 'easy',
-    '不等式': 'medium',
-    '平面向量': 'medium',
-    '三角函数': 'medium',
-    '数列': 'medium',
-    '概率与统计': 'medium',
-    '函数与导数': 'hard',
-    '立体几何': 'hard',
-    '解析几何': 'hard',
-  };
-
-  // 每个知识点的分值权重
-  private categoryWeights: Record<string, number> = {
-    '函数与导数': 25,
-    '立体几何': 20,
-    '解析几何': 20,
-    '数列': 10,
-    '三角函数': 10,
-    '概率与统计': 8,
-    '集合与逻辑': 3,
-    '复数': 2,
-    '不等式': 2,
-    '平面向量': 5,
+  // 各科目知识点难度映射
+  private subjectConfigs: Record<string, {
+    categoryDifficulty: Record<string, 'easy' | 'medium' | 'hard'>;
+    categoryWeights: Record<string, number>;
+    subCategories: Record<string, string[]>;
+    totalPoints: number;
+  }> = {
+    '数学': {
+      categoryDifficulty: {
+        '集合与逻辑': 'easy',
+        '复数': 'easy',
+        '不等式': 'medium',
+        '平面向量': 'medium',
+        '三角函数': 'medium',
+        '数列': 'medium',
+        '概率与统计': 'medium',
+        '函数与导数': 'hard',
+        '立体几何': 'hard',
+        '解析几何': 'hard',
+      },
+      categoryWeights: {
+        '函数与导数': 25,
+        '立体几何': 20,
+        '解析几何': 20,
+        '数列': 10,
+        '三角函数': 10,
+        '概率与统计': 8,
+        '集合与逻辑': 3,
+        '复数': 2,
+        '不等式': 2,
+        '平面向量': 5,
+      },
+      subCategories: {
+        '集合与逻辑': ['集合的含义与表示', '集合间的基本关系', '集合的运算', '韦恩图表示'],
+        '复数': ['复数的概念', '复数的几何意义', '复数的四则运算', '复数方程'],
+        '不等式': ['不等式的性质', '一元二次不等式', '线性规划', '基本不等式'],
+        '平面向量': ['向量的概念与运算', '向量的数量积', '向量的应用'],
+        '三角函数': ['三角函数的概念', '三角函数的图像与性质', '和差角公式', '解三角形'],
+        '数列': ['等差数列', '等比数列', '数列求和', '数列的应用'],
+        '概率与统计': ['概率计算', '随机变量', '统计图表', '回归分析'],
+        '函数与导数': ['函数的概念与性质', '导数的计算', '导数的应用', '函数模型'],
+        '立体几何': ['空间几何体', '点线面位置关系', '空间向量', '立体几何应用'],
+        '解析几何': ['直线与圆', '椭圆', '双曲线', '抛物线'],
+      },
+      totalPoints: 150,
+    },
+    '物理': {
+      categoryDifficulty: {
+        '运动学': 'easy',
+        '热学': 'easy',
+        '机械振动与机械波': 'medium',
+        '光学': 'medium',
+        '原子物理': 'medium',
+        '力学': 'medium',
+        '电磁学': 'hard',
+        '圆周运动与万有引力': 'hard',
+      },
+      categoryWeights: {
+        '力学': 30,
+        '电磁学': 25,
+        '运动学': 15,
+        '圆周运动与万有引力': 15,
+        '机械振动与机械波': 8,
+        '光学': 5,
+        '热学': 4,
+        '原子物理': 3,
+      },
+      subCategories: {
+        '运动学': ['参考系', '位移、速度、加速度', '匀变速直线运动', '运动图像'],
+        '力学': ['力的合成与分解', '牛顿运动定律', '动量守恒', '功和能'],
+        '圆周运动与万有引力': ['圆周运动', '万有引力定律', '天体运动'],
+        '机械振动与机械波': ['简谐运动', '机械波', '波的图像'],
+        '热学': ['分子动理论', '热力学定律', '理想气体状态方程'],
+        '电磁学': ['静电场', '恒定电流', '磁场', '电磁感应'],
+        '光学': ['光的反射与折射', '光的干涉与衍射', '光的波粒二象性'],
+        '原子物理': ['原子结构', '原子核', '核反应', '量子物理基础'],
+      },
+      totalPoints: 110,
+    },
+    '化学': {
+      categoryDifficulty: {
+        '物质的量与化学计量': 'easy',
+        '元素化合物': 'medium',
+        '化学实验基础': 'medium',
+        '化学反应与能量': 'medium',
+        '化学反应速率与化学平衡': 'hard',
+        '电解质溶液': 'hard',
+        '电化学基础': 'hard',
+        '元素周期律': 'medium',
+      },
+      categoryWeights: {
+        '化学反应与能量': 20,
+        '化学反应速率与化学平衡': 18,
+        '电解质溶液': 15,
+        '电化学基础': 12,
+        '元素化合物': 15,
+        '元素周期律': 10,
+        '物质的量与化学计量': 5,
+        '化学实验基础': 5,
+      },
+      subCategories: {
+        '物质的量与化学计量': ['物质的量', '摩尔质量', '气体摩尔体积', '物质的量浓度'],
+        '元素化合物': ['金属及其化合物', '非金属及其化合物', '常见无机物'],
+        '化学反应与能量': ['焓变', '热化学方程式', '盖斯定律'],
+        '化学反应速率与化学平衡': ['反应速率', '化学平衡', '平衡移动'],
+        '电解质溶液': ['弱电解质电离', '水的电离', '盐类水解', '离子浓度比较'],
+        '电化学基础': ['原电池', '电解池', '金属腐蚀与防护'],
+        '元素周期律': ['元素周期表', '元素性质递变规律'],
+        '化学实验基础': ['实验基本操作', '物质的分离提纯', '实验设计与评价'],
+      },
+      totalPoints: 100,
+    },
+    '英语': {
+      categoryDifficulty: {
+        '词汇与语法': 'easy',
+        '听力理解': 'medium',
+        '完形填空': 'medium',
+        '阅读理解': 'medium',
+        '书面表达': 'hard',
+        '短文改错': 'medium',
+      },
+      categoryWeights: {
+        '阅读理解': 30,
+        '书面表达': 25,
+        '听力理解': 20,
+        '完形填空': 15,
+        '词汇与语法': 5,
+        '短文改错': 5,
+      },
+      subCategories: {
+        '词汇与语法': ['词汇积累', '时态语态', '从句', '非谓语动词'],
+        '听力理解': ['短对话', '长对话', '独白'],
+        '完形填空': ['词汇辨析', '上下文理解', '逻辑推理'],
+        '阅读理解': ['细节理解', '推理判断', '主旨大意', '词义猜测'],
+        '书面表达': ['应用文写作', '读后续写', '概要写作'],
+        '短文改错': ['词法错误', '句法错误', '逻辑错误'],
+      },
+      totalPoints: 150,
+    },
   };
 
   /**
@@ -82,8 +195,12 @@ export class StudyPlanGenerator {
   generate(
     assessmentResult: AssessmentResult,
     assessmentId: string,
-    daysToGaokao: number
+    daysToGaokao: number,
+    subject: string = '数学'
   ): StudyPlanData {
+    // 获取科目配置
+    const config = this.subjectConfigs[subject] || this.subjectConfigs['数学'];
+
     // 1. 分析学生水平
     const studentLevel = this.analyzeStudentLevel(assessmentResult.correctRate, assessmentResult.earnedScore);
 
@@ -92,21 +209,24 @@ export class StudyPlanGenerator {
       assessmentResult.answers,
       assessmentResult.weakCategories,
       assessmentResult.strongCategories,
-      studentLevel
+      studentLevel,
+      config
     );
 
     // 3. 划分学习阶段
     const stages = this.createStages(
       daysToGaokao,
       learningPriorities,
-      studentLevel
+      studentLevel,
+      config
     );
 
     // 4. 生成总结和建议
     const summary = this.generateSummary(
       assessmentResult,
       studentLevel,
-      stages
+      stages,
+      config
     );
 
     return {
@@ -116,6 +236,7 @@ export class StudyPlanGenerator {
       currentStage: 1,
       stages,
       summary,
+      subject,
     };
   }
 
@@ -137,7 +258,8 @@ export class StudyPlanGenerator {
     answers: QuestionAnswer[],
     weakCategories: string[],
     strongCategories: string[],
-    studentLevel: string
+    studentLevel: string,
+    config: any
   ): Array<{ category: string; priority: number; reason: string }> {
     const priorities: Array<{ category: string; priority: number; reason: string }> = [];
 
@@ -155,8 +277,8 @@ export class StudyPlanGenerator {
     // 为每个知识点计算优先级
     categoryStats.forEach((stats, category) => {
       const correctRate = stats.correct / stats.total;
-      const difficulty = this.categoryDifficulty[category] || 'medium';
-      const weight = this.categoryWeights[category] || 5;
+      const difficulty = config.categoryDifficulty[category] || 'medium';
+      const weight = config.categoryWeights[category] || 5;
 
       let priority = 0;
       let reason = '';
@@ -223,7 +345,8 @@ export class StudyPlanGenerator {
   private createStages(
     daysToGaokao: number,
     priorities: Array<{ category: string; priority: number; reason: string }>,
-    studentLevel: string
+    studentLevel: string,
+    config: any
   ): StudyStage[] {
     const stages: StudyStage[] = [];
 
@@ -327,12 +450,13 @@ export class StudyPlanGenerator {
   private generateSummary(
     assessmentResult: AssessmentResult,
     studentLevel: string,
-    stages: StudyStage[]
+    stages: StudyStage[],
+    config: any
   ): StudyPlanData['summary'] {
-    const totalPoints = 150; // 高考数学总分
+    const totalPoints = config.totalPoints;
     const currentLevel = studentLevel;
     const targetLevel = this.getTargetLevel(studentLevel);
-    const estimatedImprovement = this.estimateImprovement(studentLevel, stages.length);
+    const estimatedImprovement = this.estimateImprovement(studentLevel, stages.length, totalPoints);
 
     const keyRecommendations: string[] = [];
 
@@ -380,15 +504,16 @@ export class StudyPlanGenerator {
   /**
    * 估算提升分数
    */
-  private estimateImprovement(studentLevel: string, stages: number): number {
-    const improvements: Record<string, number> = {
-      '薄弱': 30 + stages * 5,
-      '及格': 20 + stages * 4,
-      '中等': 15 + stages * 3,
-      '良好': 10 + stages * 2,
-      '优秀': 5 + stages * 1,
+  private estimateImprovement(studentLevel: string, stages: number, totalPoints: number): number {
+    const baseImprovements: Record<string, number> = {
+      '薄弱': 0.2,
+      '及格': 0.15,
+      '中等': 0.12,
+      '良好': 0.08,
+      '优秀': 0.05,
     };
-    return improvements[studentLevel] || 20;
+    const stageBonus = stages * 0.02;
+    return Math.round(totalPoints * (baseImprovements[studentLevel] || 0.15 + stageBonus));
   }
 }
 

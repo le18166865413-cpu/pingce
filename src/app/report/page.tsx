@@ -81,6 +81,7 @@ export default function ReportPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const assessmentId = searchParams.get('assessmentId');
+  const subject = searchParams.get('subject') || '数学';
 
   const [loading, setLoading] = useState(true);
   const [assessment, setAssessment] = useState<Assessment | null>(null);
@@ -608,7 +609,7 @@ export default function ReportPage() {
             </div>
 
             {/* Detailed Knowledge Analysis */}
-            <DetailedKnowledge answers={answers} />
+            <DetailedKnowledge answers={answers} subject={subject} />
 
             {/* Action Buttons */}
             <div className="space-y-3">

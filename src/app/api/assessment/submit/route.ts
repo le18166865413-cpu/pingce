@@ -5,14 +5,14 @@ import { studyPlanGenerator } from '@/lib/studyPlanGenerator';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { mode, questions = [], answers = {}, studentId } = body;
+    const { mode, questions = [], answers = {}, studentId, subject = '数学' } = body;
 
     // 验证必要参数
     if (!questions || !Array.isArray(questions)) {
       throw new Error('questions 参数缺失或格式错误');
     }
 
-    console.log('收到提交请求:', { mode, questionCount: questions.length, answerCount: Object.keys(answers).length, studentId });
+    console.log('收到提交请求:', { mode, subject, questionCount: questions.length, answerCount: Object.keys(answers).length, studentId });
 
     // 计算评测结果
     let totalScore = 0;
@@ -111,7 +111,8 @@ export async function POST(request: NextRequest) {
         answers: answerDetails,
       },
       assessment.id,
-      daysToGaokao
+      daysToGaokao,
+      subject
     );
 
     // 保存学习计划

@@ -2,14 +2,19 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, CheckCircle, XCircle } from 'lucide-react';
-import { KNOWLEDGE_POINTS } from '@/data/knowledgePoints';
+import { getKnowledgePointsBySubject, getSubjectInfo } from '@/data/knowledgePoints';
 
 interface DetailedKnowledgeProps {
   answers: any[];
+  subject?: string;
 }
 
-export default function DetailedKnowledge({ answers }: DetailedKnowledgeProps) {
+export default function DetailedKnowledge({ answers, subject = '数学' }: DetailedKnowledgeProps) {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+
+  // 根据科目获取知识点
+  const knowledgePoints = getKnowledgePointsBySubject(subject);
+  const subjectInfo = getSubjectInfo(subject);
 
   // 计算每个知识点的掌握情况
   const calculateCategoryStats = () => {
@@ -86,12 +91,12 @@ export default function DetailedKnowledge({ answers }: DetailedKnowledgeProps) {
       <div className="border-b border-gray-100 p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
         <h2 className="text-xl font-bold text-gray-900">详细知识点分析</h2>
         <p className="mt-2 text-sm text-gray-600">
-          共10大模块，约250个核心考点
+          共{subjectInfo.modules}大模块，约{subjectInfo.points}个核心考点
         </p>
       </div>
 
       <div className="p-6 space-y-4 max-h-[600px] overflow-y-auto">
-        {Object.entries(KNOWLEDGE_POINTS).map(([category, subPoints]) => {
+        {Object.entries(knowledgePoints).map(([category, subPoints]) => {
           const categoryStat = getCategoryStats(category);
           const isExpanded = expandedCategory === category;
 

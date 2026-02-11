@@ -107,12 +107,13 @@ export default function QuizPage() {
           questions,
           answers,
           studentId,
+          subject,
         }),
       });
 
       const result = await response.json();
       if (result.success) {
-        router.push(`/report?assessmentId=${result.assessmentId}`);
+        router.push(`/report?assessmentId=${result.assessmentId}&subject=${subject}`);
       }
     } catch (error) {
       console.error('提交失败:', error);
