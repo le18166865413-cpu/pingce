@@ -116,6 +116,12 @@ export default function QuestionsPage() {
     }
   };
 
+  // 清理选项文本，移除已存在的字母前缀
+  const cleanOptionText = (option: string): string => {
+    // 移除开头的 A.、B.、C.、D. 或 A、B、C、D 或 A、B、C、D
+    return option.replace(/^[A-D][.、,，]\s*/, '');
+  };
+
   // 从content中提取选项（如果options字段不完整）
   const extractOptionsFromContent = (content: string, options: string[]): { content: string; options: string[] } => {
     // 检查options是否只是字母（A, B, C, D）
@@ -325,7 +331,7 @@ export default function QuestionsPage() {
                                     : 'border-gray-200 bg-gray-50 text-gray-700'
                                 }`}
                               >
-                                {['A', 'B', 'C', 'D'][index]}. {option}
+                                {['A', 'B', 'C', 'D'][index]}. {cleanOptionText(option)}
                               </div>
                             ))}
                           </div>

@@ -141,6 +141,12 @@ export default function QuizPage() {
     }
   };
 
+  // 清理选项文本，移除已存在的字母前缀
+  const cleanOptionText = (option: string): string => {
+    // 移除开头的 A.、B.、C.、D. 或 A、B、C、D 或 A、B、C、D
+    return option.replace(/^[A-D][.、,，]\s*/, '');
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -237,6 +243,7 @@ export default function QuizPage() {
                     {question.options.map((option, optIndex) => {
                       const optionLetter = ['A', 'B', 'C', 'D'][optIndex];
                       const isSelected = answers[question.id] === optionLetter;
+                      const cleanedOption = cleanOptionText(option);
 
                       return (
                         <button
@@ -248,7 +255,7 @@ export default function QuizPage() {
                               : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
                           }`}
                         >
-                          {option}
+                          {optionLetter}. {cleanedOption}
                         </button>
                       );
                     })}

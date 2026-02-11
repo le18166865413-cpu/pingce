@@ -98,6 +98,12 @@ export default function QuestionDetailPage({
     }
   };
 
+  // 清理选项文本，移除已存在的字母前缀
+  const cleanOptionText = (option: string): string => {
+    // 移除开头的 A.、B.、C.、D. 或 A、B、C、D 或 A、B、C、D
+    return option.replace(/^[A-D][.、,，]\s*/, '');
+  };
+
   const formatDate = (date: Date | string) => {
     const d = date instanceof Date ? date : new Date(date);
     return d.toLocaleDateString('zh-CN', {
@@ -288,6 +294,7 @@ export default function QuestionDetailPage({
                         {parsedQuestion.options.map((option, index) => {
                           const optionLabel = ['A', 'B', 'C', 'D'][index];
                           const isCorrect = question.correctAnswer?.includes(optionLabel);
+                          const cleanedOption = cleanOptionText(option);
                           return (
                             <div
                               key={index}
@@ -297,7 +304,7 @@ export default function QuestionDetailPage({
                                   : 'border-gray-200 bg-gray-50 text-gray-700'
                               }`}
                             >
-                              <span className="font-semibold">{optionLabel}.</span> {option}
+                              <span className="font-semibold">{optionLabel}.</span> {cleanedOption}
                               {isCorrect && (
                                 <span className="ml-2 text-xs font-medium text-green-600">
                                   ✓ 正确答案
