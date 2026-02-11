@@ -5,7 +5,14 @@ import { studyPlanGenerator } from '@/lib/studyPlanGenerator';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { mode, questions, answers } = body;
+    const { mode, questions = [], answers = {} } = body;
+
+    // 验证必要参数
+    if (!questions || !Array.isArray(questions)) {
+      throw new Error('questions 参数缺失或格式错误');
+    }
+
+    console.log('收到提交请求:', { mode, questionCount: questions.length, answerCount: Object.keys(answers).length });
 
     // 计算评测结果
     let totalScore = 0;

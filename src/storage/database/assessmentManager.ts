@@ -56,10 +56,12 @@ export class AssessmentManager {
   }): Promise<AssessmentRecord> {
     const db = await getDb();
     const [record] = await db.insert(assessmentRecords).values({
-      ...data,
-      totalScore: String(data.totalScore),
-      earnedScore: String(data.earnedScore),
-      correctRate: String(data.correctRate),
+      mode: data.mode,
+      totalScore: data.totalScore,
+      earnedScore: data.earnedScore,
+      correctCount: data.correctCount,
+      wrongCount: data.wrongCount,
+      correctRate: data.correctRate,
       weakCategories: data.weakCategories,
       strongCategories: data.strongCategories,
     }).returning();
@@ -86,13 +88,7 @@ export class AssessmentManager {
     earnedScore: number;
   }>): Promise<AssessmentAnswer[]> {
     const db = await getDb();
-    const result = await db.insert(assessmentAnswers).values(
-      answers.map(a => ({
-        ...a,
-        score: String(a.score),
-        earnedScore: String(a.earnedScore),
-      }))
-    ).returning();
+    const result = await db.insert(assessmentAnswers).values(answers).returning();
     return result;
   }
 
