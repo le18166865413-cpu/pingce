@@ -274,6 +274,7 @@ export default function ReportPage() {
                 </div>
               </div>
 
+              {/* 总分展示 */}
               <div className="mb-6">
                 <div className="flex items-end gap-2">
                   <span className="text-5xl font-bold text-blue-600">
@@ -284,8 +285,121 @@ export default function ReportPage() {
                 <p className="mt-2 text-sm text-gray-600">
                   答对 {assessment.correctCount} 题，答错 {assessment.wrongCount} 题
                 </p>
+                {/* 得分进度条 */}
+                <div className="mt-3">
+                  <div className="h-2 rounded-full bg-gray-200">
+                    <div
+                      className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                      style={{ width: `${Math.round(parseFloat(assessment.correctRate) * 100)}%` }}
+                    />
+                  </div>
+                  <div className="mt-1 flex justify-between text-xs text-gray-500">
+                    <span>得分率: {Math.round(parseFloat(assessment.correctRate) * 100)}%</span>
+                    <span>目标: 75%</span>
+                  </div>
+                </div>
               </div>
 
+              {/* 难度分析 */}
+              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+                <h4 className="mb-3 text-sm font-semibold text-gray-900">难度得分分析</h4>
+                <div className="grid grid-cols-3 gap-4">
+                  {(['easy', 'medium', 'hard'] as const).map((diff) => {
+                    const diffAnswers = answers.filter(a => a.difficulty === diff);
+                    const correct = diffAnswers.filter(a => a.isCorrect).length;
+                    const rate = diffAnswers.length > 0 ? Math.round((correct / diffAnswers.length) * 100) : 0;
+                    
+                    const diffLabels = { easy: '基础题', medium: '中等题', hard: '难题' };
+                    const diffColors = {
+                      easy: 'bg-green-500',
+                      medium: 'bg-yellow-500',
+                      hard: 'bg-red-500'
+                    };
+                    
+                    return (
+                      <div key={diff} className="rounded-lg bg-white p-3 border">
+                        <div className="text-xs text-gray-500 mb-2">{diffLabels[diff]}</div>
+                        <div className="text-2xl font-bold text-gray-900">{correct}/{diffAnswers.length}</div>
+                        <div className="mt-2 h-1.5 rounded-full bg-gray-200">
+                          <div
+                            className={`h-1.5 rounded-full ${diffColors[diff]}`}
+                            style={{ width: `${rate}%` }}
+                          />
+                        </div>
+                        <div className="mt-1 text-xs text-gray-600">{rate}% 正确率</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 模块得分详情 */}
+              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+                <h4 className="mb-3 text-sm font-semibold text-gray-900">各模块得分详情</h4>
+                <div className="space-y-3">
+                  {Array.from(new Set(answers.map(a => a.category))).slice(0, 6).map(category => {
+                    const categoryAnswers = answers.filter(a => a.category === category);
+                    const correct = categoryAnswers.filter(a => a.isCorrect).length;
+                    const rate = correct / categoryAnswers.length;
+                    const earned = categoryAnswers.reduce((sum, a) => sum + parseFloat(a.earnedScore), 0);
+                    const total = categoryAnswers.reduce((sum, a) => sum + parseFloat(a.score), 0);
+                    
+                    let barColor = 'bg-red-500';
+                    if (rate >= 0.8) barColor = 'bg-green-500';
+                    else if (rate >= 0.6) barColor = 'bg-yellow-500';
+                    
+                    return (
+                      <div key={category} className="flex items-center gap-3">
+                        <div className="flex-shrink-0 w-20 text-sm text-gray-700 truncate">{category}</div>
+                        <div className="flex-1">
+                          <div className="h-2 rounded-full bg-gray-200">
+                            <div
+                              className={`h-2 rounded-full ${barColor}`}
+                              style={{ width: `${rate * 100}%` }}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex-shrink-0 text-sm">
+                          <span className={`font-medium ${rate >= 0.6 ? 'text-gray-900' : 'text-red-600'}`}>
+                            {earned.toFixed(1)}/{total.toFixed(1)}
+                          </span>
+                          <span className="ml-1 text-xs text-gray-500">({Math.round(rate * 100)}%)</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 掌握度分布 */}
+              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+                <h4 className="mb-3 text-sm font-semibold text-gray-900">掌握度分布</h4>
+                <div className="grid grid-cols-4 gap-3">
+                  {[
+                    { label: '掌握', color: 'bg-green-500', condition: (r: number) => r >= 0.8 },
+                    { label: '良好', color: 'bg-blue-500', condition: (r: number) => r >= 0.6 && r < 0.8 },
+                    { label: '待提升', color: 'bg-yellow-500', condition: (r: number) => r >= 0.4 && r < 0.6 },
+                    { label: '薄弱', color: 'bg-red-500', condition: (r: number) => r < 0.4 }
+                  ].map((level) => {
+                    const count = Array.from(new Set(answers.map(a => a.category))).filter(cat => {
+                      const catAnswers = answers.filter(a => a.category === cat);
+                      const correct = catAnswers.filter(a => a.isCorrect).length;
+                      const rate = correct / catAnswers.length;
+                      return level.condition(rate);
+                    }).length;
+                    
+                    return (
+                      <div key={level.label} className="rounded-lg bg-white p-3 border text-center">
+                        <div className={`h-2 w-2 rounded-full ${level.color} mx-auto mb-2`} />
+                        <div className="text-lg font-bold text-gray-900">{count}</div>
+                        <div className="text-xs text-gray-500">{level.label}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 强项和薄弱知识点 */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-lg bg-green-50 p-4">
                   <div className="text-sm text-green-600 font-medium">强项知识点</div>
