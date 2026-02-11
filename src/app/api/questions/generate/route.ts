@@ -49,7 +49,7 @@ const subjectKnowledgePoints = {
   },
 };
 
-// 生成题目的 Prompt 模板
+// 生成题目的 Prompt 模板（简化版，降低复杂度）
 function generatePrompt(
   subject: string,
   count: number,
@@ -60,44 +60,27 @@ function generatePrompt(
   const hasOptions = isMultipleChoice;
   const points = knowledgePoint
     ? `知识点：${knowledgePoint}`
-    : '知识点：请从以下知识点中随机选择：' + subjectKnowledgePoints[subject as keyof typeof subjectKnowledgePoints]?.primary.join('、');
+    : `知识点：从${subjectKnowledgePoints[subject as keyof typeof subjectKnowledgePoints]?.primary.join('、')}中随机选择`;
 
-  return `你是一位资深的高考${subject}教师。请生成 ${count} 道符合以下要求的${subject}题目：
+  return `生成${count}道${subject}${difficulty}难度选择题。
 
 **要求：**
-1. 科目：${subject}
-2. 难度：${difficulty}
-3. ${points}
-4. 题目类型：${isMultipleChoice ? '选择题（单选）' : '解答题'}
-5. 题目难度分布：基础题占40%，中等题占40%，困难题占20%
+- ${points}
+- 答案必须准确
+- 选项内容清晰
 
-**选择题格式要求：**
-- options 数组只包含选项内容，不要包含 A、B、C、D 等字母前缀
-- correctAnswer 填选项字母（A、B、C、D）
-- 例如："options": ["选项A内容", "选项B内容", "选项C内容", "选项D内容"]
-
-**输出格式（严格遵循纯JSON数组格式，不要包含任何其他文字）：**
+**返回纯JSON数组，不要其他文字：**
 \`\`\`json
 [
   {
-    "content": "题目内容",
-    "options": ["选项1内容", "选项2内容", "选项3内容", "选项4内容"],
+    "content": "题目",
+    "options": ["选项1", "选项2", "选项3", "选项4"],
     "correctAnswer": "A",
-    "difficulty": "基础",
-    "category": "具体知识点",
-    "analysis": "详细解析"
+    "difficulty": "${difficulty}",
+    "category": "具体知识点"
   }
 ]
-\`\`\`
-
-**注意事项：**
-1. 题目内容要符合高考标准，难度适中
-2. 知识点要准确，表述要清晰
-3. 答案要准确，解析要详细
-4. 只返回JSON数组，不要包含任何解释性文字、代码块标记或其他内容
-5. options 数组中的每个选项必须是纯字符串，不要包含 A. B. C. D. 等前缀
-6. JSON 格式必须完全正确，所有字符串必须使用双引号
-7. analysis 字段可以是简短解析，不要过长，避免包含特殊字符`;
+\`\`\``;
 }
 
 export async function POST(request: NextRequest) {
@@ -153,12 +136,31 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // 使用快速模型生成题目
-    const response = await client.invoke(messages, {
-      model: 'doubao-seed-1-6-flash-250615', // 使用快速模型
-      thinking: 'disabled',
-      temperature: 0.7,
-    });
+    // 使用快速模型生成题目（带重试机制）
+    let response;
+    let maxRetries = 3;
+    let lastError;
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        response = await client.invoke(messages, {
+          model: 'doubao-seed-1-6-flash-250615',
+          thinking: 'disabled',
+          temperature: 0.7,
+        });
+        break; // 成功则跳出重试循环
+      } catch (error: any) {
+        lastError = error;
+        console.log(`第${attempt}次尝试失败，准备重试...`);
+        if (attempt < maxRetries) {
+          await new Promise(resolve => setTimeout(resolve, 1000)); // 等待1秒后重试
+        }
+      }
+    }
+
+    if (!response) {
+      throw new Error(`生成失败，已重试${maxRetries}次: ${lastError?.message}`);
+    }
 
     // 提取 JSON 数据
     const content = response.content.trim();

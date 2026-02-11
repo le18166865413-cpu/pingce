@@ -21,7 +21,7 @@ interface Question {
 
 export default function GenerateQuestionsPage() {
   const [subject, setSubject] = useState('物理');
-  const [count, setCount] = useState(20);
+  const [count, setCount] = useState(3); // 改为3题，提高成功率
   const [difficulty, setDifficulty] = useState('中等');
   const [isMultipleChoice, setIsMultipleChoice] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
