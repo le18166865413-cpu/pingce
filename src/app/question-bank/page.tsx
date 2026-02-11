@@ -67,12 +67,28 @@ export default function QuestionBankPage() {
   const loadQuestionBank = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/questions/count');
+      const params = new URLSearchParams();
+      if (selectedSubject !== 'all') params.append('subject', selectedSubject);
+      if (selectedCategory !== 'all') params.append('category', selectedCategory);
+      if (selectedDifficulty !== 'all') params.append('difficulty', selectedDifficulty);
+      params.append('limit', '100'); // 最多返回100道题目
+
+      const response = await fetch(`/api/questions/count?${params.toString()}`);
       const result = await response.json();
 
       if (result.success) {
-        setSummary(result.summary);
-        setSubjectStats(result.subjectStats || {});
+        // 如果有筛选，重新加载统计数据（不带筛选条件）
+        if (selectedSubject !== 'all' || selectedCategory !== 'all' || selectedDifficulty !== 'all') {
+          const statsResponse = await fetch('/api/questions/count');
+          const statsResult = await statsResponse.json();
+          if (statsResult.success) {
+            setSummary(statsResult.summary);
+            setSubjectStats(statsResult.subjectStats || {});
+          }
+        } else {
+          setSummary(result.summary);
+          setSubjectStats(result.subjectStats || {});
+        }
         setQuestions(result.questions || []);
       }
     } catch (error) {
@@ -81,6 +97,11 @@ export default function QuestionBankPage() {
       setLoading(false);
     }
   };
+
+  // 当筛选条件改变时重新加载
+  useEffect(() => {
+    loadQuestionBank();
+  }, [selectedSubject, selectedCategory, selectedDifficulty]);
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {

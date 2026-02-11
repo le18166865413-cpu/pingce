@@ -2,20 +2,38 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from 'coze-coding-dev-sdk';
 import { questions } from '@/storage/database/shared/schema';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const { searchParams } = new URL(request.url);
+    const subject = searchParams.get('subject');
+    const category = searchParams.get('category');
+    const difficulty = searchParams.get('difficulty');
+    const limit = parseInt(searchParams.get('limit') || '100');
+
     const db = await getDb();
     // 查询数据库中的所有题目
-    const allQuestions = await db.select().from(questions);
-    
+    let allQuestions = await db.select().from(questions);
+
+    // 应用筛选
+    if (subject) {
+      allQuestions = allQuestions.filter(q => q.subject === subject);
+    }
+    if (category) {
+      allQuestions = allQuestions.filter(q => q.category === category);
+    }
+    if (difficulty) {
+      allQuestions = allQuestions.filter(q => q.difficulty === difficulty);
+    }
+
     // 按科目分组统计
     const subjectGroups: Record<string, typeof allQuestions> = {};
-    allQuestions.forEach(q => {
-      const subject = q.subject || '其他';
-      if (!subjectGroups[subject]) {
-        subjectGroups[subject] = [];
+    const dbAllQuestions = await db.select().from(questions); // 获取所有题目用于统计
+    dbAllQuestions.forEach(q => {
+      const subj = q.subject || '其他';
+      if (!subjectGroups[subj]) {
+        subjectGroups[subj] = [];
       }
-      subjectGroups[subject].push(q);
+      subjectGroups[subj].push(q);
     });
 
     // 按科目生成统计
@@ -77,7 +95,7 @@ export async function GET() {
         byYear: yearStats
       },
       subjectStats,
-      questions: allQuestions.slice(0, 20).map(q => ({
+      questions: allQuestions.slice(0, limit).map(q => ({
         id: q.id,
         questionNumber: q.questionNumber,
         category: q.category,

@@ -1,0 +1,344 @@
+{
+  "subject": "物理",
+  "modules": [
+    {
+      "id": "kinematics",
+      "name": "运动学",
+      "order": 1,
+      "chapters": [
+        {
+          "id": "kinematics-description",
+          "name": "运动的描述",
+          "order": 1,
+          "topics": [
+            "参考系与质点",
+            "位移与路程",
+            "速度与速率",
+            "加速度",
+            "运动图像"
+          ]
+        },
+        {
+          "id": "uniform-acceleration",
+          "name": "匀变速直线运动",
+          "order": 2,
+          "topics": [
+            "匀变速直线运动公式",
+            "自由落体运动",
+            "竖直上抛运动",
+            "追及相遇问题"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "name": "力学",
+      "order": 2,
+      "chapters": [
+        {
+          "id": "interaction",
+          "name": "相互作用",
+          "order": 1,
+          "topics": [
+            "重力与弹力",
+            "摩擦力",
+            "力的合成与分解",
+            "受力分析"
+          ]
+        },
+        {
+          "id": "newton-laws",
+          "name": "牛顿运动定律",
+          "order": 2,
+          "topics": [
+            "牛顿第一定律",
+            "牛顿第二定律",
+            "牛顿第三定律",
+            "超重与失重",
+            "连接体问题"
+          ]
+        },
+        {
+          "id": "work-energy",
+          "name": "功和能",
+          "order": 3,
+          "topics": [
+            "功与功率",
+            "动能定理",
+            "重力势能与弹性势能",
+            "机械能守恒定律",
+            "功能关系"
+          ]
+        },
+        {
+          "id": "momentum",
+          "name": "动量",
+          "order": 4,
+          "topics": [
+            "动量定理",
+            "动量守恒定律",
+            "碰撞",
+            "反冲与火箭",
+            "人船模型"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular-gravity",
+      "name": "圆周运动与万有引力",
+      "order": 3,
+      "chapters": [
+        {
+          "id": "circular-motion",
+          "name": "圆周运动",
+          "order": 1,
+          "topics": [
+            "描述圆周运动的物理量",
+            "向心力与向心加速度",
+            "匀速圆周运动",
+            "变速圆周运动",
+            "生活中的圆周运动"
+          ]
+        },
+        {
+          "id": "gravitation",
+          "name": "天体运动与万有引力",
+          "order": 2,
+          "topics": [
+            "万有引力定律",
+            "行星运动",
+            "卫星运动",
+            "宇宙速度",
+            "双星问题"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oscillation-wave",
+      "name": "机械振动与机械波",
+      "order": 4,
+      "chapters": [
+        {
+          "id": "oscillation",
+          "name": "简谐运动",
+          "order": 1,
+          "topics": [
+            "简谐运动特征",
+            "简谐运动图像",
+            "单摆",
+            "受迫振动与共振"
+          ]
+        },
+        {
+          "id": "wave",
+          "name": "波的传播",
+          "order": 2,
+          "topics": [
+            "机械波的形成",
+            "波的图像",
+            "波的传播速度",
+            "多普勒效应"
+          ]
+        },
+        {
+          "id": "wave-phenomena",
+          "name": "波的干涉与衍射",
+          "order": 3,
+          "topics": [
+            "波的干涉",
+            "波的衍射",
+            "驻波"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "name": "热学",
+      "order": 5,
+      "chapters": [
+        {
+          "id": "molecular-theory",
+          "name": "分子动理论",
+          "order": 1,
+          "topics": [
+            "分子动理论基本观点",
+            "分子动能与分子势能",
+            "温度与内能",
+            "物态变化"
+          ]
+        },
+        {
+          "id": "gas-equation",
+          "name": "气体状态方程",
+          "order": 2,
+          "topics": [
+            "气体状态参量",
+            "理想气体状态方程",
+            "气体实验定律",
+            "气体图像"
+          ]
+        },
+        {
+          "id": "thermo-laws",
+          "name": "热力学定律",
+          "order": 3,
+          "topics": [
+            "热力学第一定律",
+            "能量守恒定律",
+            "热力学第二定律",
+            "热机与制冷机"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electromagnetics",
+      "name": "电磁学",
+      "order": 6,
+      "chapters": [
+        {
+          "id": "electrostatics",
+          "name": "静电场",
+          "order": 1,
+          "topics": [
+            "电荷与电荷守恒",
+            "库仑定律",
+            "电场强度",
+            "电势与电势差",
+            "电容器与电容",
+            "带电粒子在电场中的运动"
+          ]
+        },
+        {
+          "id": "current",
+          "name": "恒定电流",
+          "order": 2,
+          "topics": [
+            "电流与电阻",
+            "欧姆定律",
+            "电功与电功率",
+            "闭合电路欧姆定律",
+            "电路分析"
+          ]
+        },
+        {
+          "id": "magnetic-field",
+          "name": "磁场",
+          "order": 3,
+          "topics": [
+            "磁感应强度",
+            "安培力",
+            "洛伦兹力",
+            "带电粒子在磁场中的运动"
+          ]
+        },
+        {
+          "id": "electromagnetic-induction",
+          "name": "电磁感应",
+          "order": 4,
+          "topics": [
+            "电磁感应现象",
+            "法拉第电磁感应定律",
+            "楞次定律",
+            "自感与互感"
+          ]
+        },
+        {
+          "id": "alternating-current",
+          "name": "交流电",
+          "order": 5,
+          "topics": [
+            "交流电的产生",
+            "交流电的描述",
+            "理想变压器",
+            "电能输送"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "name": "光学",
+      "order": 7,
+      "chapters": [
+        {
+          "id": "geometrical-optics",
+          "name": "几何光学",
+          "order": 1,
+          "topics": [
+            "光的直线传播",
+            "光的反射",
+            "光的折射",
+            "全反射",
+            "透镜成像"
+          ]
+        },
+        {
+          "id": "physical-optics",
+          "name": "物理光学",
+          "order": 2,
+          "topics": [
+            "光的干涉",
+            "光的衍射",
+            "光的偏振",
+            "光的色散"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atomic-physics",
+      "name": "原子物理",
+      "order": 8,
+      "chapters": [
+        {
+          "id": "atom-structure",
+          "name": "原子结构",
+          "order": 1,
+          "topics": [
+            "原子核式结构",
+            "玻尔原子模型",
+            "能级跃迁",
+            "光谱"
+          ]
+        },
+        {
+          "id": "radioactivity",
+          "name": "天然放射现象",
+          "order": 2,
+          "topics": [
+            "放射性元素的衰变",
+            "三种射线",
+            "半衰期",
+            "放射性同位素"
+          ]
+        },
+        {
+          "id": "nuclear-reaction",
+          "name": "核反应",
+          "order": 3,
+          "topics": [
+            "核反应",
+            "核裂变",
+            "核聚变",
+            "核能利用"
+          ]
+        },
+        {
+          "id": "mass-energy",
+          "name": "质能方程",
+          "order": 4,
+          "topics": [
+            "质能方程",
+            "核能与质量亏损",
+            "核反应能量计算"
+          ]
+        }
+      ]
+    }
+  ]
+}
