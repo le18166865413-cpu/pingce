@@ -1,4 +1,8 @@
-export const KNOWLEDGE_POINTS_BY_SUBJECT = {
+// 定义知识点类型
+export type KnowledgePointsMap = Record<string, string[]>;
+export type KnowledgePointsBySubject = Record<string, KnowledgePointsMap>;
+
+export const KNOWLEDGE_POINTS_BY_SUBJECT: KnowledgePointsBySubject = {
   '数学': {
     '集合': [
       "集合的含义与表示",
@@ -289,7 +293,7 @@ export const KNOWLEDGE_POINTS_BY_SUBJECT = {
 export const KNOWLEDGE_POINTS = KNOWLEDGE_POINTS_BY_SUBJECT['数学'];
 
 // 获取指定科目的知识点
-export function getKnowledgePointsBySubject(subject: string = '数学') {
+export function getKnowledgePointsBySubject(subject: string = '数学'): KnowledgePointsMap {
   return KNOWLEDGE_POINTS_BY_SUBJECT[subject] || KNOWLEDGE_POINTS_BY_SUBJECT['数学'];
 }
 

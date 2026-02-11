@@ -350,7 +350,7 @@ async function fetchQuestionsByAllocation(
     }
 
     const results = await Promise.all(promises);
-    results.forEach(({ category, difficulty, questions }) => {
+    results.forEach(({ category, difficulty, questions }: { category: string; difficulty: 'easy' | 'medium' | 'hard'; questions: any[] }) => {
       allQuestions.push(...questions);
 
       // 更新实际获取的数量

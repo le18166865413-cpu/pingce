@@ -63,9 +63,9 @@ export async function POST(request: NextRequest) {
       if (!q.options || q.options.length === 0) return false;
 
       // 检查1: options只包含字母标记
-      const isOptionsIncomplete = q.options.every(opt => opt.match(/^[A-D]$/));
+      const isOptionsIncomplete = q.options.every((opt: string) => opt.match(/^[A-D]$/));
       // 检查2: options包含特殊分隔符（如"B、C、D"）
-      const hasMultipleAnswersInOptions = q.options.some(opt => /[A-D][、,，][A-D]/.test(opt));
+      const hasMultipleAnswersInOptions = q.options.some((opt: string) => /[A-D][、,，][A-D]/.test(opt));
       // 检查3: content中是否有选项
       const hasOptionsInContent = q.content && q.content.match(/[A-D][.、,，]/);
 

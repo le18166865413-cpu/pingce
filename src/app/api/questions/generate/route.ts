@@ -119,7 +119,7 @@ export async function POST(request: NextRequest) {
 
     // 初始化 LLM 客户端
     const config = new Config();
-    const client = new LLMClient(config, {});
+    const client = new LLMClient(config);
 
     // 生成 Prompt
     const prompt = generatePrompt(subject, count, difficulty, knowledgePoint, isMultipleChoice);
@@ -127,11 +127,11 @@ export async function POST(request: NextRequest) {
     // 调用 LLM
     const messages = [
       {
-        role: 'system',
+        role: 'system' as const,
         content: '你是一位专业的高考教师，擅长生成符合高考标准的题目。你必须只返回纯JSON格式的数据，不要包含任何其他文字。',
       },
       {
-        role: 'user',
+        role: 'user' as const,
         content: prompt,
       },
     ];

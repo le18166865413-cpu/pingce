@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from 'coze-coding-dev-sdk';
-import { questions, eq } from '@/storage/database/shared/schema';
-import { sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
+import { questions } from '@/storage/database/shared/schema';
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,19 +11,28 @@ export async function GET(request: NextRequest) {
     const db = await getDb();
 
     // 构建查询条件
-    let query = db
-      .select({
-        category: questions.category,
-        count: sql<number>`count(*)`.mapWith(Number),
-      })
-      .from(questions)
-      .groupBy(questions.category);
+    let result;
 
     if (subject) {
-      query = query.where(eq(questions.subject, subject));
+      result = await db
+        .select({
+          category: questions.category,
+          count: sql<number>`count(*)`.mapWith(Number),
+        })
+        .from(questions)
+        .where(eq(questions.subject, subject))
+        .groupBy(questions.category);
+    } else {
+      result = await db
+        .select({
+          category: questions.category,
+          count: sql<number>`count(*)`.mapWith(Number),
+        })
+        .from(questions)
+        .groupBy(questions.category);
     }
 
-    const categories = await query;
+    const categories = result;
 
     return NextResponse.json({
       success: true,

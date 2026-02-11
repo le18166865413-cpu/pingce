@@ -45,6 +45,7 @@ export interface StudyPlanData {
     estimatedImprovement: number;
     keyRecommendations: string[];
   };
+  subject: string;
 }
 
 export class StudyPlanGenerator {

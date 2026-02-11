@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from 'coze-coding-dev-sdk';
-import { questions, eq } from '@/storage/database/shared/schema';
 import { sql } from 'drizzle-orm';
 
 export async function GET(request: NextRequest) {

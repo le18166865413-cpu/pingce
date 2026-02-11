@@ -80,6 +80,7 @@ export class AssessmentManager {
       ...record,
       weakCategories: record.weakCategories as string[],
       strongCategories: record.strongCategories as string[],
+      createdAt: record.createdAt || new Date().toISOString(),
     };
   }
 
@@ -97,13 +98,24 @@ export class AssessmentManager {
     earnedScore: number;
   }>): Promise<AssessmentAnswer[]> {
     const db = await getDb();
-    // 为每个答案生成ID
+    // 为每个答案生成ID，并将分数转换为字符串
     const answersWithIds = answers.map(answer => ({
-      ...answer,
       id: crypto.randomUUID(),
+      assessmentId: answer.assessmentId,
+      questionId: answer.questionId,
+      userAnswer: answer.userAnswer,
+      isCorrect: answer.isCorrect,
+      category: answer.category,
+      difficulty: answer.difficulty,
+      score: answer.score.toString(),
+      earnedScore: answer.earnedScore.toString(),
     }));
     const result = await db.insert(assessmentAnswers).values(answersWithIds).returning();
-    return result;
+    // 类型转换：处理可能的 null 值
+    return result.map(r => ({
+      ...r,
+      createdAt: r.createdAt || new Date().toISOString(),
+    }));
   }
 
   /**
@@ -119,6 +131,7 @@ export class AssessmentManager {
       ...record,
       weakCategories: record.weakCategories as string[],
       strongCategories: record.strongCategories as string[],
+      createdAt: record.createdAt || new Date().toISOString(),
     };
   }
 

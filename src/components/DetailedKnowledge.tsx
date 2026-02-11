@@ -96,7 +96,7 @@ export default function DetailedKnowledge({ answers, subject = '数学' }: Detai
       </div>
 
       <div className="p-6 space-y-4 max-h-[600px] overflow-y-auto">
-        {Object.entries(knowledgePoints).map(([category, subPoints]) => {
+        {Object.entries(knowledgePoints).map(([category, subPoints]: [string, string[]]) => {
           const categoryStat = getCategoryStats(category);
           const isExpanded = expandedCategory === category;
 
