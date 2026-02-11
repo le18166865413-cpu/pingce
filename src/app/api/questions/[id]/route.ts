@@ -33,6 +33,41 @@ export async function GET(
   }
 }
 
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const body = await request.json();
+
+    const updatedQuestion = await questionManager.updateQuestion(id, body);
+
+    if (!updatedQuestion) {
+      return NextResponse.json(
+        { success: false, error: '题目不存在或更新失败' },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      question: updatedQuestion,
+      message: '题目更新成功',
+    });
+  } catch (error) {
+    console.error('更新题目失败:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: '更新题目失败',
+        details: error instanceof Error ? error.message : String(error),
+      },
+      { status: 500 }
+    );
+  }
+}
+
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
