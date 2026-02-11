@@ -16,6 +16,7 @@ import {
   MapPin,
   Building2,
 } from 'lucide-react';
+import DetailedKnowledge from '@/components/DetailedKnowledge';
 
 interface Student {
   id: string;
@@ -492,40 +493,8 @@ export default function ReportPage() {
               </div>
             </div>
 
-            {/* Category Analysis */}
-            <div className="rounded-2xl border bg-white p-6 shadow-sm">
-              <h3 className="mb-4 text-lg font-bold text-gray-900">知识点分析</h3>
-              <div className="space-y-3">
-                {Array.from(new Set(answers.map(a => a.category))).map(category => {
-                  const categoryAnswers = answers.filter(a => a.category === category);
-                  const correct = categoryAnswers.filter(a => a.isCorrect).length;
-                  const rate = correct / categoryAnswers.length;
-
-                  return (
-                    <div key={category} className="space-y-2">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-gray-900">{category}</span>
-                        <span
-                          className={`font-semibold ${
-                            rate >= 0.8 ? 'text-green-600' : rate >= 0.6 ? 'text-yellow-600' : 'text-red-600'
-                          }`}
-                        >
-                          {Math.round(rate * 100)}%
-                        </span>
-                      </div>
-                      <div className="h-2 rounded-full bg-gray-200">
-                        <div
-                          className={`h-2 rounded-full ${
-                            rate >= 0.8 ? 'bg-green-500' : rate >= 0.6 ? 'bg-yellow-500' : 'bg-red-500'
-                          }`}
-                          style={{ width: `${rate * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            {/* Detailed Knowledge Analysis */}
+            <DetailedKnowledge answers={answers} />
 
             {/* Action Buttons */}
             <div className="space-y-3">
