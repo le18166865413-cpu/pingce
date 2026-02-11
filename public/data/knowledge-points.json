@@ -1,0 +1,2156 @@
+{
+  "knowledgeSystem": {
+    "物理": {
+      "modules": [
+        {
+          "name": "运动学",
+          "description": "描述物体运动的科学",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "运动的描述",
+              "points": [
+                {
+                  "id": "phy-1-1",
+                  "name": "参考系与质点",
+                  "description": "理解参考系的概念，质点的理想化模型",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "phy-1-2",
+                  "name": "位移与路程",
+                  "description": "位移的矢量性，位移与路程的区别",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "phy-1-3",
+                  "name": "速度与速率",
+                  "description": "平均速度、瞬时速度、速率的概念",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-1-4",
+                  "name": "加速度",
+                  "description": "加速度的定义、物理意义，速度与加速度的关系",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "匀变速直线运动",
+              "points": [
+                {
+                  "id": "phy-1-5",
+                  "name": "匀变速运动规律",
+                  "description": "速度公式、位移公式、速度位移关系式",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-1-6",
+                  "name": "自由落体运动",
+                  "description": "自由落体加速度，自由落体运动规律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-1-7",
+                  "name": "竖直上抛运动",
+                  "description": "竖直上抛运动的对称性和规律",
+                  "difficulty": "hard",
+                  "questionTypes": ["计算题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "力学",
+          "description": "研究物体受力与运动的关系",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "相互作用",
+              "points": [
+                {
+                  "id": "phy-2-1",
+                  "name": "重力",
+                  "description": "重力的产生、大小、方向、作用点",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "phy-2-2",
+                  "name": "弹力",
+                  "description": "弹力的产生条件、胡克定律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-3",
+                  "name": "摩擦力",
+                  "description": "静摩擦力、滑动摩擦力的计算和判断",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-4",
+                  "name": "力的合成与分解",
+                  "description": "平行四边形定则、正交分解法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-5",
+                  "name": "共点力平衡",
+                  "description": "平衡条件，平衡问题的分析方法",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "牛顿运动定律",
+              "points": [
+                {
+                  "id": "phy-2-6",
+                  "name": "牛顿第一定律",
+                  "description": "惯性概念，牛顿第一定律的理解",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-2-7",
+                  "name": "牛顿第二定律",
+                  "description": "F=ma的理解和应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-8",
+                  "name": "牛顿第三定律",
+                  "description": "作用力与反作用力的关系",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-2-9",
+                  "name": "牛顿定律应用",
+                  "description": "连接体、超重失重、传送带问题",
+                  "difficulty": "hard",
+                  "questionTypes": ["计算题"]
+                }
+              ]
+            },
+            {
+              "name": "功和能",
+              "points": [
+                {
+                  "id": "phy-2-10",
+                  "name": "功",
+                  "description": "功的定义、正负功、功的计算",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-11",
+                  "name": "功率",
+                  "description": "功率的定义、瞬时功率、平均功率",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-12",
+                  "name": "动能定理",
+                  "description": "动能定理的理解和应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-13",
+                  "name": "重力势能",
+                  "description": "重力势能的计算、弹性势能",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-14",
+                  "name": "机械能守恒定律",
+                  "description": "机械能守恒的条件和应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "动量",
+              "points": [
+                {
+                  "id": "phy-2-15",
+                  "name": "冲量与动量",
+                  "description": "冲量和动量的定义、动量定理",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-16",
+                  "name": "动量守恒定律",
+                  "description": "动量守恒的条件和应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-2-17",
+                  "name": "碰撞",
+                  "description": "弹性碰撞、非弹性碰撞、完全非弹性碰撞",
+                  "difficulty": "hard",
+                  "questionTypes": ["计算题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "圆周运动与万有引力",
+          "description": "曲线运动和天体运动",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "曲线运动",
+              "points": [
+                {
+                  "id": "phy-3-1",
+                  "name": "曲线运动合成与分解",
+                  "description": "运动的合成与分解，小船渡河问题",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-3-2",
+                  "name": "平抛运动",
+                  "description": "平抛运动的规律，飞行时间、射程、高度",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "圆周运动",
+              "points": [
+                {
+                  "id": "phy-3-3",
+                  "name": "匀速圆周运动",
+                  "description": "线速度、角速度、周期、向心加速度",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-3-4",
+                  "name": "向心力",
+                  "description": "向心力的来源和计算",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-3-5",
+                  "name": "圆周运动应用",
+                  "description": "水平圆周、竖直圆周、圆锥摆",
+                  "difficulty": "hard",
+                  "questionTypes": ["计算题"]
+                }
+              ]
+            },
+            {
+              "name": "万有引力",
+              "points": [
+                {
+                  "id": "phy-3-6",
+                  "name": "万有引力定律",
+                  "description": "万有引力定律的内容和应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-3-7",
+                  "name": "天体运动",
+                  "description": "卫星运动、开普勒定律",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-3-8",
+                  "name": "宇宙速度",
+                  "description": "第一宇宙速度、第二宇宙速度、第三宇宙速度",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "机械振动与机械波",
+          "description": "振动和波的传播",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "机械振动",
+              "points": [
+                {
+                  "id": "phy-4-1",
+                  "name": "简谐运动",
+                  "description": "简谐运动的特点、回复力",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-4-2",
+                  "name": "简谐运动的图像",
+                  "description": "振动图像的分析和应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-4-3",
+                  "name": "单摆",
+                  "description": "单摆的周期公式及其应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-4-4",
+                  "name": "受迫振动与共振",
+                  "description": "受迫振动、共振的条件和现象",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "机械波",
+              "points": [
+                {
+                  "id": "phy-4-5",
+                  "name": "波的形成与传播",
+                  "description": "机械波的产生条件、分类",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-4-6",
+                  "name": "波的图像",
+                  "description": "波的图像分析、波长、周期、波速",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-4-7",
+                  "name": "波的干涉与衍射",
+                  "description": "波的干涉和衍射现象",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "热学",
+          "description": "热现象与分子运动",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "分子动理论",
+              "points": [
+                {
+                  "id": "phy-5-1",
+                  "name": "分子动理论",
+                  "description": "分子动理论的基本内容",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-5-2",
+                  "name": "阿伏伽德罗常数",
+                  "description": "摩尔质量、阿伏伽德罗常数的应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-5-3",
+                  "name": "分子动能与势能",
+                  "description": "分子动能、分子势能、内能",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "气体",
+              "points": [
+                {
+                  "id": "phy-5-4",
+                  "name": "气体状态方程",
+                  "description": "理想气体状态方程及其应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-5-5",
+                  "name": "气体实验定律",
+                  "description": "玻意耳定律、查理定律、盖吕萨克定律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "热力学",
+              "points": [
+                {
+                  "id": "phy-5-6",
+                  "name": "热力学第一定律",
+                  "description": "能量守恒在热现象中的体现",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-5-7",
+                  "name": "能量守恒定律",
+                  "description": "能量守恒定律的应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "电磁学",
+          "description": "电和磁的现象及应用",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "静电场",
+              "points": [
+                {
+                  "id": "phy-6-1",
+                  "name": "电荷",
+                  "description": "电荷守恒、元电荷、电荷量",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-2",
+                  "name": "库仑定律",
+                  "description": "库仑定律的内容和应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-3",
+                  "name": "电场强度",
+                  "description": "电场强度的定义、点电荷电场",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-4",
+                  "name": "电场线",
+                  "description": "电场线的特点和应用",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-5",
+                  "name": "电势与电势能",
+                  "description": "电势、电势差、电势能的概念",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-6",
+                  "name": "等势面",
+                  "description": "等势面的特点和应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-7",
+                  "name": "电容器",
+                  "description": "电容器的电容、平行板电容器",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "恒定电流",
+              "points": [
+                {
+                  "id": "phy-6-8",
+                  "name": "电流",
+                  "description": "电流的定义、微观表达式",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-9",
+                  "name": "欧姆定律",
+                  "description": "部分电路欧姆定律及其应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-10",
+                  "name": "电阻定律",
+                  "description": "电阻定律、电阻率",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-11",
+                  "name": "电功与电功率",
+                  "description": "电功、电功率、焦耳定律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-12",
+                  "name": "闭合电路欧姆定律",
+                  "description": "闭合电路欧姆定律、路端电压",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "磁场",
+              "points": [
+                {
+                  "id": "phy-6-13",
+                  "name": "磁场与磁感线",
+                  "description": "磁场的产生、磁感线、安培定则",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-14",
+                  "name": "磁感应强度",
+                  "description": "磁感应强度的定义、计算",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-15",
+                  "name": "安培力",
+                  "description": "安培力的计算、左手定则",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-16",
+                  "name": "洛伦兹力",
+                  "description": "洛伦兹力的计算、带电粒子在磁场中的运动",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "电磁感应",
+              "points": [
+                {
+                  "id": "phy-6-17",
+                  "name": "电磁感应现象",
+                  "description": "磁生电、感应电流的产生条件",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-18",
+                  "name": "法拉第电磁感应定律",
+                  "description": "感应电动势的计算",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-19",
+                  "name": "楞次定律",
+                  "description": "楞次定律的应用、右手定则",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-20",
+                  "name": "自感与互感",
+                  "description": "自感现象、互感现象",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "交流电",
+              "points": [
+                {
+                  "id": "phy-6-21",
+                  "name": "交流电的产生",
+                  "description": "交流电的产生、正弦交流电",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-6-22",
+                  "name": "交流电的描述",
+                  "description": "峰值、有效值、周期、频率",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-23",
+                  "name": "变压器",
+                  "description": "变压器的工作原理、电压比、电流比",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-6-24",
+                  "name": "远距离输电",
+                  "description": "远距离输电的原理、功率损耗",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "光学",
+          "description": "光的性质与应用",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "几何光学",
+              "points": [
+                {
+                  "id": "phy-7-1",
+                  "name": "光的直线传播",
+                  "description": "光的直线传播、影、日食月食",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-7-2",
+                  "name": "光的反射",
+                  "description": "反射定律、平面镜成像",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-7-3",
+                  "name": "光的折射",
+                  "description": "折射定律、折射率",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-7-4",
+                  "name": "全反射",
+                  "description": "全反射的条件、临界角",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-7-5",
+                  "name": "棱镜",
+                  "description": "棱镜的色散、全反射棱镜",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "物理光学",
+              "points": [
+                {
+                  "id": "phy-7-6",
+                  "name": "光的干涉",
+                  "description": "杨氏双缝干涉、薄膜干涉",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-7-7",
+                  "name": "光的衍射",
+                  "description": "单缝衍射、圆孔衍射",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-7-8",
+                  "name": "光的偏振",
+                  "description": "光的偏振现象、自然光与偏振光",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-7-9",
+                  "name": "光的电磁说",
+                  "description": "光的电磁本质、电磁波谱",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "原子物理",
+          "description": "原子与原子核的结构",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "原子结构",
+              "points": [
+                {
+                  "id": "phy-8-1",
+                  "name": "原子结构",
+                  "description": "汤姆生模型、卢瑟福模型、波尔理论",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-8-2",
+                  "name": "氢原子光谱",
+                  "description": "氢原子光谱、能级跃迁",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "原子核",
+              "points": [
+                {
+                  "id": "phy-8-3",
+                  "name": "天然放射现象",
+                  "description": "α衰变、β衰变、γ衰变",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-8-4",
+                  "name": "半衰期",
+                  "description": "半衰期的概念和计算",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-8-5",
+                  "name": "原子核的组成",
+                  "description": "质子、中子、核子",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "phy-8-6",
+                  "name": "核反应",
+                  "description": "核反应方程、核能释放",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "phy-8-7",
+                  "name": "质能方程",
+                  "description": "E=mc²、质量亏损",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "化学": {
+      "modules": [
+        {
+          "name": "基本概念",
+          "description": "化学的基础概念和理论",
+          "difficulty": "easy",
+          "chapters": [
+            {
+              "name": "物质的量",
+              "points": [
+                {
+                  "id": "chem-1-1",
+                  "name": "摩尔",
+                  "description": "摩尔的概念、阿伏伽德罗常数",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "chem-1-2",
+                  "name": "物质的量的计算",
+                  "description": "n=m/M、n=V/Vm、n=N/NA",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "chem-1-3",
+                  "name": "摩尔质量",
+                  "description": "摩尔质量的定义、计算",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "化学用语",
+              "points": [
+                {
+                  "id": "chem-1-4",
+                  "name": "元素符号",
+                  "description": "常见元素的符号和化合价",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-1-5",
+                  "name": "化学式",
+                  "description": "化学式的书写、含义",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-1-6",
+                  "name": "化学方程式",
+                  "description": "化学方程式的书写、配平",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题", "计算题"]
+                },
+                {
+                  "id": "chem-1-7",
+                  "name": "离子方程式",
+                  "description": "离子方程式的书写、正误判断",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "分散系",
+              "points": [
+                {
+                  "id": "chem-1-8",
+                  "name": "溶液",
+                  "description": "溶液的组成、溶解度",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-1-9",
+                  "name": "胶体",
+                  "description": "胶体的性质、制备、应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "离子反应",
+          "description": "电解质的电离与离子反应",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "电解质",
+              "points": [
+                {
+                  "id": "chem-2-1",
+                  "name": "电解质与非电解质",
+                  "description": "电解质与非电解质的判断",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-2-2",
+                  "name": "强电解质与弱电解质",
+                  "description": "强电解质与弱电解质的区分",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-2-3",
+                  "name": "电离方程式",
+                  "description": "强电解质、弱电解质的电离方程式",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "离子反应",
+              "points": [
+                {
+                  "id": "chem-2-4",
+                  "name": "离子反应发生的条件",
+                  "description": "离子反应的判断条件",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-2-5",
+                  "name": "离子方程式书写",
+                  "description": "离子方程式的书写方法",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-2-6",
+                  "name": "离子共存",
+                  "description": "离子能否共存的判断",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "氧化还原反应",
+          "description": "氧化还原反应的基本规律",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "氧化还原反应基础",
+              "points": [
+                {
+                  "id": "chem-3-1",
+                  "name": "氧化还原反应",
+                  "description": "氧化还原反应的判断、特征",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-3-2",
+                  "name": "氧化剂与还原剂",
+                  "description": "氧化剂、还原剂的判断",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-3-3",
+                  "name": "氧化反应与还原反应",
+                  "description": "氧化反应、还原反应的判断",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-3-4",
+                  "name": "电子转移",
+                  "description": "电子转移的方向和数目",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "氧化还原反应应用",
+              "points": [
+                {
+                  "id": "chem-3-5",
+                  "name": "氧化还原方程式配平",
+                  "description": "氧化还原反应方程式的配平",
+                  "difficulty": "hard",
+                  "questionTypes": ["填空题"]
+                },
+                {
+                  "id": "chem-3-6",
+                  "name": "氧化性强弱判断",
+                  "description": "氧化剂、还原剂强弱的判断",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "元素化合物",
+          "description": "常见元素及其化合物的性质",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "钠及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-1",
+                  "name": "钠的性质",
+                  "description": "钠的物理性质、化学性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-2",
+                  "name": "氧化钠与过氧化钠",
+                  "description": "氧化钠、过氧化钠的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-3",
+                  "name": "碳酸钠与碳酸氢钠",
+                  "description": "碳酸钠、碳酸氢钠的性质和鉴别",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "镁铝铁及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-4",
+                  "name": "镁的性质",
+                  "description": "镁的性质、用途",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-5",
+                  "name": "铝的性质",
+                  "description": "铝的性质、两性",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-6",
+                  "name": "氧化铝与氢氧化铝",
+                  "description": "氧化铝、氢氧化铝的两性",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-7",
+                  "name": "铁的性质",
+                  "description": "铁的性质、变价",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-8",
+                  "name": "铁的氧化物",
+                  "description": "氧化亚铁、氧化铁、四氧化三铁",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-9",
+                  "name": "氢氧化亚铁与氢氧化铁",
+                  "description": "氢氧化亚铁、氢氧化铁的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "硅及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-10",
+                  "name": "硅",
+                  "description": "硅的性质、用途",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-11",
+                  "name": "二氧化硅",
+                  "description": "二氧化硅的性质、用途",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "硫及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-12",
+                  "name": "硫",
+                  "description": "硫的性质",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-13",
+                  "name": "二氧化硫",
+                  "description": "二氧化硫的性质、用途、污染",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-14",
+                  "name": "硫酸",
+                  "description": "硫酸的性质、浓硫酸的特性",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "氮及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-15",
+                  "name": "氮气",
+                  "description": "氮气的性质",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-16",
+                  "name": "一氧化氮与二氧化氮",
+                  "description": "NO、NO₂的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-4-17",
+                  "name": "氨",
+                  "description": "氨的性质、制法、用途",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                },
+                {
+                  "id": "chem-4-18",
+                  "name": "硝酸",
+                  "description": "硝酸的性质、强氧化性",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "氯及其化合物",
+              "points": [
+                {
+                  "id": "chem-4-19",
+                  "name": "氯气",
+                  "description": "氯气的性质、制法、用途",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                },
+                {
+                  "id": "chem-4-20",
+                  "name": "次氯酸",
+                  "description": "次氯酸的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "化学反应原理",
+          "description": "化学反应的基本原理",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "化学反应速率",
+              "points": [
+                {
+                  "id": "chem-5-1",
+                  "name": "化学反应速率",
+                  "description": "化学反应速率的表示方法、计算",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "chem-5-2",
+                  "name": "影响化学反应速率的因素",
+                  "description": "内因、外因对反应速率的影响",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "化学平衡",
+              "points": [
+                {
+                  "id": "chem-5-3",
+                  "name": "化学平衡",
+                  "description": "化学平衡的特征、建立",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-5-4",
+                  "name": "化学平衡常数",
+                  "description": "平衡常数的含义、计算",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "chem-5-5",
+                  "name": "化学平衡移动",
+                  "description": "勒夏特列原理、平衡移动",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-5-6",
+                  "name": "化学平衡图像",
+                  "description": "化学平衡图像的分析",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "电化学",
+              "points": [
+                {
+                  "id": "chem-5-7",
+                  "name": "原电池",
+                  "description": "原电池的工作原理、电极反应",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-5-8",
+                  "name": "化学电源",
+                  "description": "干电池、铅蓄电池、燃料电池",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-5-9",
+                  "name": "金属腐蚀与防护",
+                  "description": "金属腐蚀的类型、防护方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-5-10",
+                  "name": "电解池",
+                  "description": "电解池的工作原理、电极反应",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "chem-5-11",
+                  "name": "电解原理的应用",
+                  "description": "氯碱工业、电镀、精炼铜",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "水溶液中的离子平衡",
+          "description": "电解质在水溶液中的平衡",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "弱电解质的电离",
+              "points": [
+                {
+                  "id": "chem-6-1",
+                  "name": "弱电解质的电离",
+                  "description": "弱电解质的电离平衡",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-6-2",
+                  "name": "电离常数",
+                  "description": "电离常数的含义、应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            },
+            {
+              "name": "水的电离与pH",
+              "points": [
+                {
+                  "id": "chem-6-3",
+                  "name": "水的电离",
+                  "description": "水的电离平衡、离子积常数",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-6-4",
+                  "name": "pH计算",
+                  "description": "酸碱溶液pH的计算",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                },
+                {
+                  "id": "chem-6-5",
+                  "name": "酸碱中和滴定",
+                  "description": "酸碱中和滴定的原理、操作",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "盐类水解",
+              "points": [
+                {
+                  "id": "chem-6-6",
+                  "name": "盐类水解",
+                  "description": "盐类水解的原理、规律",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-6-7",
+                  "name": "水解的应用",
+                  "description": "盐类水解在生产和生活中的应用",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "沉淀溶解平衡",
+              "points": [
+                {
+                  "id": "chem-6-8",
+                  "name": "沉淀溶解平衡",
+                  "description": "沉淀溶解平衡的建立",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-6-9",
+                  "name": "溶度积",
+                  "description": "溶度积的计算、应用",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "计算题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "物质结构与性质",
+          "description": "物质的微观结构",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "原子结构",
+              "points": [
+                {
+                  "id": "chem-7-1",
+                  "name": "原子的构成",
+                  "description": "质子、中子、电子",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-2",
+                  "name": "核外电子排布",
+                  "description": "电子层、电子排布式",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-3",
+                  "name": "原子半径",
+                  "description": "原子半径的变化规律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "元素周期律",
+              "points": [
+                {
+                  "id": "chem-7-4",
+                  "name": "元素周期律",
+                  "description": "元素周期律的内容",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-5",
+                  "name": "元素周期表",
+                  "description": "元素周期表的结构",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-6",
+                  "name": "周期表规律",
+                  "description": "同周期、同主族元素性质递变规律",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "化学键",
+              "points": [
+                {
+                  "id": "chem-7-7",
+                  "name": "离子键",
+                  "description": "离子键的形成、特点",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-8",
+                  "name": "共价键",
+                  "description": "共价键的形成、类型",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-9",
+                  "name": "金属键",
+                  "description": "金属键的形成、特点",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "分子间作用力",
+              "points": [
+                {
+                  "id": "chem-7-10",
+                  "name": "分子间作用力",
+                  "description": "范德华力、氢键",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "晶体",
+              "points": [
+                {
+                  "id": "chem-7-11",
+                  "name": "晶体类型",
+                  "description": "离子晶体、分子晶体、原子晶体、金属晶体",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-7-12",
+                  "name": "晶体性质",
+                  "description": "晶体的物理性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "有机化学",
+          "description": "有机化合物的性质与反应",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "烃",
+              "points": [
+                {
+                  "id": "chem-8-1",
+                  "name": "有机化合物概述",
+                  "description": "有机物的特点、分类",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-2",
+                  "name": "烷烃",
+                  "description": "烷烃的性质、同分异构",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-3",
+                  "name": "烯烃",
+                  "description": "烯烃的性质、加成反应",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-4",
+                  "name": "炔烃",
+                  "description": "炔烃的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-5",
+                  "name": "苯与芳香烃",
+                  "description": "苯的性质、芳香烃",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "烃的衍生物",
+              "points": [
+                {
+                  "id": "chem-8-6",
+                  "name": "卤代烃",
+                  "description": "卤代烃的性质、消去反应",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-7",
+                  "name": "醇",
+                  "description": "醇的性质、取代反应",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-8",
+                  "name": "酚",
+                  "description": "酚的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-9",
+                  "name": "醛",
+                  "description": "醛的性质、氧化反应",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-10",
+                  "name": "酮",
+                  "description": "酮的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-11",
+                  "name": "羧酸",
+                  "description": "羧酸的性质、酸性",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-12",
+                  "name": "酯",
+                  "description": "酯的性质、水解反应",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "营养合成材料",
+              "points": [
+                {
+                  "id": "chem-8-13",
+                  "name": "糖类",
+                  "description": "葡萄糖、蔗糖、淀粉、纤维素",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-14",
+                  "name": "油脂",
+                  "description": "油脂的性质、水解",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-15",
+                  "name": "蛋白质",
+                  "description": "蛋白质的性质",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "chem-8-16",
+                  "name": "合成高分子化合物",
+                  "description": "塑料、纤维、橡胶",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "化学实验",
+          "description": "化学实验基本操作",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "基本实验操作",
+              "points": [
+                {
+                  "id": "chem-9-1",
+                  "name": "常见仪器使用",
+                  "description": "常见化学仪器的使用方法",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "实验题"]
+                },
+                {
+                  "id": "chem-9-2",
+                  "name": "物质分离提纯",
+                  "description": "过滤、蒸发、蒸馏、萃取",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "物质检验",
+              "points": [
+                {
+                  "id": "chem-9-3",
+                  "name": "常见离子检验",
+                  "description": "常见阴离子、阳离子的检验",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                },
+                {
+                  "id": "chem-9-4",
+                  "name": "常见气体检验",
+                  "description": "常见气体的检验方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "实验题"]
+                }
+              ]
+            },
+            {
+              "name": "实验设计与评价",
+              "points": [
+                {
+                  "id": "chem-9-5",
+                  "name": "实验方案设计",
+                  "description": "化学实验方案的设计",
+                  "difficulty": "hard",
+                  "questionTypes": ["实验题"]
+                },
+                {
+                  "id": "chem-9-6",
+                  "name": "实验评价与改进",
+                  "description": "实验方案的评价和改进",
+                  "difficulty": "hard",
+                  "questionTypes": ["实验题"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "英语": {
+      "modules": [
+        {
+          "name": "词汇与词法",
+          "description": "英语词汇和词法知识",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "时态",
+              "points": [
+                {
+                  "id": "eng-1-1",
+                  "name": "一般现在时",
+                  "description": "一般现在时的用法、结构",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-2",
+                  "name": "一般过去时",
+                  "description": "一般过去时的用法、不规则动词",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-3",
+                  "name": "一般将来时",
+                  "description": "will、be going to的用法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-4",
+                  "name": "现在进行时",
+                  "description": "现在进行时的用法、结构",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-5",
+                  "name": "过去进行时",
+                  "description": "过去进行时的用法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-6",
+                  "name": "现在完成时",
+                  "description": "现在完成时的用法、have/has done",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-7",
+                  "name": "过去完成时",
+                  "description": "过去完成时的用法、had done",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-8",
+                  "name": "现在完成进行时",
+                  "description": "现在完成进行时的用法",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-9",
+                  "name": "被动语态",
+                  "description": "各时态的被动语态、be done",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "从句",
+              "points": [
+                {
+                  "id": "eng-1-10",
+                  "name": "主语从句",
+                  "description": "what、that、whether引导的主语从句",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-11",
+                  "name": "宾语从句",
+                  "description": "that、if/whether、what引导的宾语从句",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-12",
+                  "name": "表语从句",
+                  "description": "that、what引导的表语从句",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-13",
+                  "name": "同位语从句",
+                  "description": "that引导的同位语从句",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-14",
+                  "name": "定语从句",
+                  "description": "关系代词who、which、that、whose",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-15",
+                  "name": "关系副词",
+                  "description": "关系副词when、where、why",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-16",
+                  "name": "限制性与非限制性定语从句",
+                  "description": "限制性、非限制性定语从句的区别",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-17",
+                  "name": "状语从句-时间",
+                  "description": "when、while、as soon as等引导",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-18",
+                  "name": "状语从句-条件",
+                  "description": "if、unless、as long as等引导",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-19",
+                  "name": "状语从句-让步",
+                  "description": "although、though、even if等引导",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-20",
+                  "name": "状语从句-原因",
+                  "description": "because、since、as引导",
+                  "difficulty": "easy",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-21",
+                  "name": "状语从句-结果",
+                  "description": "so that、so...that引导",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-22",
+                  "name": "状语从句-目的",
+                  "description": "in order that、so that引导",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "非谓语动词",
+              "points": [
+                {
+                  "id": "eng-1-23",
+                  "name": "动词不定式",
+                  "description": "to do的用法、不定式的时态和语态",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-24",
+                  "name": "动名词",
+                  "description": "doing作主语、宾语的用法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-25",
+                  "name": "现在分词",
+                  "description": "doing作定语、状语、补语",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-26",
+                  "name": "过去分词",
+                  "description": "done作定语、状语、补语",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-27",
+                  "name": "独立主格结构",
+                  "description": "独立主格结构的用法",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                }
+              ]
+            },
+            {
+              "name": "特殊句式",
+              "points": [
+                {
+                  "id": "eng-1-28",
+                  "name": "倒装句",
+                  "description": "完全倒装、部分倒装",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-29",
+                  "name": "强调句",
+                  "description": "It is...that...强调句型",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-30",
+                  "name": "虚拟语气",
+                  "description": "if虚拟语气、wish、as if等",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-31",
+                  "name": "主谓一致",
+                  "description": "主谓一致的规则",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-32",
+                  "name": "情态动词",
+                  "description": "can、may、must、should等的用法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-33",
+                  "name": "省略句",
+                  "description": "省略句的类型和用法",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            },
+            {
+              "name": "词汇知识",
+              "points": [
+                {
+                  "id": "eng-1-34",
+                  "name": "词根词缀",
+                  "description": "常见词根、前缀、后缀",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-35",
+                  "name": "固定搭配",
+                  "description": "动词短语、介词短语固定搭配",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题", "填空题"]
+                },
+                {
+                  "id": "eng-1-36",
+                  "name": "短语动词",
+                  "description": "look、take、make等短语动词",
+                  "difficulty": "medium",
+                  "questionTypes": ["选择题"]
+                },
+                {
+                  "id": "eng-1-37",
+                  "name": "习语与惯用语",
+                  "description": "常见英语习语和惯用语",
+                  "difficulty": "hard",
+                  "questionTypes": ["选择题"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "阅读理解",
+          "description": "阅读理解能力考查",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "阅读题型",
+              "points": [
+                {
+                  "id": "eng-2-1",
+                  "name": "主旨大意题",
+                  "description": "归纳文章主旨、标题",
+                  "difficulty": "medium",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-2",
+                  "name": "细节理解题",
+                  "description": "查找文中具体信息",
+                  "difficulty": "easy",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-3",
+                  "name": "推理判断题",
+                  "description": "根据上下文推理判断",
+                  "difficulty": "hard",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-4",
+                  "name": "词义猜测题",
+                  "description": "猜测生词、短语含义",
+                  "difficulty": "medium",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-5",
+                  "name": "观点态度题",
+                  "description": "判断作者观点态度",
+                  "difficulty": "hard",
+                  "questionTypes": ["阅读理解"]
+                }
+              ]
+            },
+            {
+              "name": "文体类型",
+              "points": [
+                {
+                  "id": "eng-2-6",
+                  "name": "记叙文",
+                  "description": "记叙文的阅读方法",
+                  "difficulty": "easy",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-7",
+                  "name": "说明文",
+                  "description": "说明文的阅读方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-8",
+                  "name": "议论文",
+                  "description": "议论文的阅读方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["阅读理解"]
+                },
+                {
+                  "id": "eng-2-9",
+                  "name": "应用文",
+                  "description": "广告、通知等应用文的阅读",
+                  "difficulty": "easy",
+                  "questionTypes": ["阅读理解"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "完形填空",
+          "description": "完形填空能力考查",
+          "difficulty": "hard",
+          "chapters": [
+            {
+              "name": "解题技巧",
+              "points": [
+                {
+                  "id": "eng-3-1",
+                  "name": "上下文语境",
+                  "description": "根据上下文判断答案",
+                  "difficulty": "medium",
+                  "questionTypes": ["完形填空"]
+                },
+                {
+                  "id": "eng-3-2",
+                  "name": "词义辨析",
+                  "description": "近义词辨析",
+                  "difficulty": "hard",
+                  "questionTypes": ["完形填空"]
+                },
+                {
+                  "id": "eng-3-3",
+                  "name": "固定搭配",
+                  "description": "固定搭配、短语动词",
+                  "difficulty": "medium",
+                  "questionTypes": ["完形填空"]
+                },
+                {
+                  "id": "eng-3-4",
+                  "name": "逻辑关系",
+                  "description": "转折、因果、并列等逻辑关系",
+                  "difficulty": "hard",
+                  "questionTypes": ["完形填空"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "书面表达",
+          "description": "英语写作能力",
+          "difficulty": "medium",
+          "chapters": [
+            {
+              "name": "写作基础",
+              "points": [
+                {
+                  "id": "eng-4-1",
+                  "name": "句子结构",
+                  "description": "简单句、并列句、复合句",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-2",
+                  "name": "过渡词",
+                  "description": "however、therefore、furthermore等",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-3",
+                  "name": "逻辑连贯",
+                  "description": "文章的逻辑连贯性",
+                  "difficulty": "hard",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-4",
+                  "name": "语法准确性",
+                  "description": "时态、语态、主谓一致的准确性",
+                  "difficulty": "hard",
+                  "questionTypes": ["写作"]
+                }
+              ]
+            },
+            {
+              "name": "文体写作",
+              "points": [
+                {
+                  "id": "eng-4-5",
+                  "name": "议论文",
+                  "description": "议论文的写作方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-6",
+                  "name": "应用文写作",
+                  "description": "书信、通知、邀请函等",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-7",
+                  "name": "图表作文",
+                  "description": "图表描述和数据分析",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                },
+                {
+                  "id": "eng-4-8",
+                  "name": "故事写作",
+                  "description": "记叙文的写作方法",
+                  "difficulty": "medium",
+                  "questionTypes": ["写作"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
