@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BookOpen, ArrowRight, User, GraduationCap, MapPin, Building2, Award } from 'lucide-react';
 
-export default function StudentInfoPage() {
+function StudentInfoContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const mode = searchParams.get('mode') || '60';
@@ -246,5 +246,20 @@ export default function StudentInfoPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function StudentInfoPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent"></div>
+          <p className="mt-4 text-gray-600">加载中...</p>
+        </div>
+      </div>
+    }>
+      <StudentInfoContent />
+    </Suspense>
   );
 }
