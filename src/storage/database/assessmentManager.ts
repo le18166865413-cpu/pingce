@@ -58,6 +58,7 @@ export class AssessmentManager {
   }): Promise<AssessmentRecord> {
     const db = await getDb();
     const insertData: any = {
+      id: crypto.randomUUID(),
       mode: data.mode,
       totalScore: data.totalScore,
       earnedScore: data.earnedScore,
@@ -96,7 +97,12 @@ export class AssessmentManager {
     earnedScore: number;
   }>): Promise<AssessmentAnswer[]> {
     const db = await getDb();
-    const result = await db.insert(assessmentAnswers).values(answers).returning();
+    // 为每个答案生成ID
+    const answersWithIds = answers.map(answer => ({
+      ...answer,
+      id: crypto.randomUUID(),
+    }));
+    const result = await db.insert(assessmentAnswers).values(answersWithIds).returning();
     return result;
   }
 
@@ -176,7 +182,10 @@ export class AssessmentManager {
     progress: any;
   }): Promise<StudyPlan> {
     const db = await getDb();
-    const [plan] = await db.insert(studyPlans).values(data).returning();
+    const [plan] = await db.insert(studyPlans).values({
+      ...data,
+      id: crypto.randomUUID(),
+    }).returning();
     return plan;
   }
 

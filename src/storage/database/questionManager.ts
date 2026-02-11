@@ -7,6 +7,7 @@ export class QuestionManager {
     const db = await getDb();
     const dataWithCoercedScore = {
       ...data,
+      id: data.id || crypto.randomUUID(),
       score: typeof data.score === 'number' ? String(data.score) : data.score,
     };
     const [question] = await db.insert(questions).values(dataWithCoercedScore).returning();
@@ -17,6 +18,7 @@ export class QuestionManager {
     const db = await getDb();
     const validatedArray = dataArray.map(data => ({
       ...data,
+      id: data.id || crypto.randomUUID(),
       score: typeof data.score === 'number' ? String(data.score) : data.score,
     }));
     const result = await db.insert(questions).values(validatedArray).returning();

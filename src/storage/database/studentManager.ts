@@ -47,7 +47,10 @@ export class StudentManager {
       return updated;
     } else {
       // 否则创建新记录
-      const [created] = await db.insert(studentInfo).values(data).returning();
+      const [created] = await db.insert(studentInfo).values({
+        ...data,
+        id: crypto.randomUUID(),
+      }).returning();
       return created;
     }
   }
