@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { questionManager } from '@/storage/database';
+import { normalizeQuestion } from '@/lib/questionUtils';
 
 export async function GET(
   request: NextRequest,
@@ -18,7 +19,7 @@ export async function GET(
 
     return NextResponse.json({
       success: true,
-      question,
+      question: normalizeQuestion(question),
     });
   } catch (error) {
     console.error('获取题目详情失败:', error);

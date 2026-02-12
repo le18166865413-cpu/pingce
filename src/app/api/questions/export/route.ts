@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from 'coze-coding-dev-sdk';
 import { questions } from '@/storage/database/shared/schema';
+import { normalizeQuestions } from '@/lib/questionUtils';
 
 export async function GET(request: NextRequest) {
   try {
@@ -31,7 +32,8 @@ export async function GET(request: NextRequest) {
     const allQuestions = await query;
 
     // 格式化导出数据
-    const exportData = allQuestions.map((q: any) => ({
+    const normalizedQuestions = normalizeQuestions(allQuestions);
+    const exportData = normalizedQuestions.map((q: any) => ({
       id: q.id,
       questionNumber: q.questionNumber,
       content: q.content,

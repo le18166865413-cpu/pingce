@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { questionManager } from '@/storage/database';
+import { normalizeQuestions } from '@/lib/questionUtils';
 
 // 科目配置 - 知识点权重
 const subjectConfigs: Record<string, { categories: Record<string, number> }> = {
@@ -400,5 +401,6 @@ async function fetchQuestionsByAllocation(
     allQuestions.push(...hardAvailable.slice(0, hardNeeded));
   }
 
-  return allQuestions;
+  // 统一将options转换为数组格式
+  return normalizeQuestions(allQuestions);
 }
