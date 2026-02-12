@@ -61,7 +61,7 @@ export default function Home() {
           <div className="mx-auto max-w-md">
             <Link
               href="/student-info"
-              className="group relative overflow-hidden rounded-2xl border-2 border-blue-200 bg-white p-10 text-center transition-all hover:border-blue-400 hover:shadow-xl"
+              className="block group rounded-2xl border-2 border-blue-200 bg-white p-10 text-center transition-all hover:border-blue-400 hover:shadow-xl"
             >
               <div className="mb-6 flex items-center justify-center">
                 <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg group-hover:scale-110 transition-transform">
