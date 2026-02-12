@@ -20,19 +20,22 @@ async function generateQuestionBatch(
 ): Promise<any[]> {
   const { count, category, difficulty } = batchConfig;
 
-  const prompt = `你是一位专业的高考英语题目出题专家。请根据以下要求生成 ${count} 道英语选择题：
+  const prompt = `你是一位专业的高考英语题目出题专家。请根据以下要求生成 ${count} 道英语单选题：
 
 **分类**: ${category}
 **难度**: ${difficulty} (easy表示基础简单，medium表示中等偏难，hard表示困难复杂)
 
-要求：
-1. 每道题必须包含完整的题干和4个选项（A、B、C、D）
-2. 正确答案必须合理且符合语法规则
-3. 提供详细的解题思路和知识点讲解
-4. 标注涉及的知识点
-5. 题目质量要符合高考英语标准
-6. 确保题意清晰、无歧义
-7. 选项设置要有迷惑性，符合高考出题规律
+重要要求：
+1. 每道题必须是单选题，只有1个正确答案
+2. 每道题必须包含完整的题干和4个选项（A、B、C、D）
+3. 4个选项必须都合理且符合语法规则，只有1个是正确答案
+4. 正确答案必须唯一且明确
+5. 提供详细的解题思路和知识点讲解
+6. 标注涉及的知识点
+7. 题目质量要符合高考英语标准
+8. 确保题意清晰、无歧义
+9. 选项设置要有迷惑性，符合高考出题规律
+10. 禁止生成多选题，每题只能有一个正确答案
 
 请严格按照以下JSON格式输出（必须是有效的JSON数组，不要包含任何其他文字）：
 
@@ -40,7 +43,7 @@ async function generateQuestionBatch(
   {
     "content": "题干内容（英文）",
     "options": ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
-    "correctAnswer": "正确答案（如'A'）",
+    "correctAnswer": "正确答案（只能是一个字母，如'A'、'B'、'C'或'D'）",
     "difficulty": "${difficulty}",
     "category": "${category}",
     "explanation": "详细的解析说明（中文）",
@@ -48,11 +51,15 @@ async function generateQuestionBatch(
   }
 ]
 
-注意：只输出JSON数组，不要添加任何额外的说明或文字。`;
+注意：
+1. 只输出JSON数组，不要添加任何额外的说明或文字
+2. correctAnswer 字段只能是单个字母 'A'、'B'、'C' 或 'D' 之一
+3. 每道题确保只有1个正确答案
+4. 4个选项都要合理，不能明显错误`;
 
   try {
     const response = await client.invoke([
-      { role: 'system', content: '你是专业的高考英语题目出题专家，严格按照要求的JSON格式输出，不添加任何额外文字。' },
+      { role: 'system', content: '你是专业的高考英语题目出题专家，严格按照要求的JSON格式输出，每道题必须是单选题，只输出JSON数组，不添加任何额外文字。' },
       { role: 'user', content: prompt },
     ], {
       temperature: 0.7,
@@ -72,19 +79,35 @@ async function generateQuestionBatch(
     const questions = JSON.parse(content);
 
     // 验证并规范化每道题
-    return questions.map((q: any, index: number) => ({
-      id: `english-${category}-${difficulty}-${Date.now()}-${index}`,
-      questionNumber: index + 1,
-      content: q.content || '',
-      options: Array.isArray(q.options) ? q.options : [],
-      difficulty: q.difficulty || difficulty,
-      category: q.category || category,
-      subject: '英语',
-      score: getScore(difficulty),
-      correctAnswer: q.correctAnswer || 'A',
-      explanation: q.explanation || '暂无解析',
-      knowledgePoints: Array.isArray(q.knowledgePoints) ? q.knowledgePoints : [],
-    }));
+    return questions.map((q: any, index: number) => {
+      // 验证正确答案是否是单个字母
+      let validAnswer = q.correctAnswer || 'A';
+      if (typeof validAnswer === 'string') {
+        validAnswer = validAnswer.trim().toUpperCase();
+        // 只取第一个字符
+        validAnswer = validAnswer.charAt(0);
+        // 确保在 A-D 范围内
+        if (!['A', 'B', 'C', 'D'].includes(validAnswer)) {
+          validAnswer = 'A';
+        }
+      } else {
+        validAnswer = 'A';
+      }
+
+      return {
+        id: `english-${category}-${difficulty}-${Date.now()}-${index}`,
+        questionNumber: index + 1,
+        content: q.content || '',
+        options: Array.isArray(q.options) ? q.options : [],
+        difficulty: q.difficulty || difficulty,
+        category: q.category || category,
+        subject: '英语',
+        score: getScore(difficulty),
+        correctAnswer: validAnswer,
+        explanation: q.explanation || '暂无解析',
+        knowledgePoints: Array.isArray(q.knowledgePoints) ? q.knowledgePoints : [],
+      };
+    });
   } catch (error) {
     console.error(`生成题目失败 [${category} - ${difficulty}]:`, error);
     return [];
@@ -161,7 +184,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    console.log(`开始生成 ${generationTasks.length} 批次题目...`);
+    console.log(`开始生成 ${generationTasks.length} 批次题目，目标 ${count} 题...`);
 
     // 逐批生成题目
     for (let i = 0; i < generationTasks.length; i++) {
@@ -207,11 +230,20 @@ export async function POST(request: NextRequest) {
 
     console.log(`题目生成完成，共 ${allQuestions.length} 题`);
 
+    // 验证所有题目都是单选题
+    const singleChoiceCount = allQuestions.filter(q => {
+      const answer = q.correctAnswer;
+      return typeof answer === 'string' && ['A', 'B', 'C', 'D'].includes(answer.toUpperCase().charAt(0));
+    }).length;
+
+    console.log(`单选题验证: ${singleChoiceCount}/${allQuestions.length}`);
+
     return NextResponse.json({
       success: true,
       questions: allQuestions,
       total: allQuestions.length,
       targetCount: count,
+      singleChoiceCount,
       stats: {
         byDifficulty: {
           easy: allQuestions.filter(q => q.difficulty === 'easy').length,

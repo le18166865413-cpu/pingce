@@ -32,11 +32,11 @@ export default function ImportQuestionsPage() {
 
   // AI 生成相关状态
   const [generateForm, setGenerateForm] = useState({
-    count: 400,
+    count: 50,
     subject: '英语',
     category: '',
     difficulty: '',
-    batchSize: 10,
+    batchSize: 5,
   });
   const [generatedQuestions, setGeneratedQuestions] = useState<any[]>([]);
   const [generating, setGenerating] = useState(false);
