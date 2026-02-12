@@ -47,7 +47,7 @@ export default function Home() {
             </span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            覆盖数学、物理、化学、英语四大学科，精准定位薄弱环节
+            覆盖数学、物理、化学、英语、地理五大学科，精准定位薄弱环节
           </p>
         </div>
 
@@ -196,7 +196,7 @@ export default function Home() {
       <footer className="mt-16 border-t bg-white/80">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <p className="text-center text-sm text-gray-600">
-            高考数学智能评测平台 - 科学定位薄弱环节，提升学习效率
+            高考智能评测平台 - 科学定位薄弱环节，提升学习效率
           </p>
         </div>
       </footer>

@@ -16,6 +16,7 @@ import {
   AlertCircle,
   Upload,
   Download,
+  Globe,
 } from 'lucide-react';
 
 interface SubjectStats {
@@ -266,7 +267,7 @@ export default function QuestionBankPage() {
 
       <main className="mx-auto max-w-7xl px-4 py-8">
         {/* 总体统计 */}
-        <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
@@ -333,6 +334,20 @@ export default function QuestionBankPage() {
               </div>
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100">
                 <Target className="h-6 w-6 text-orange-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">地理</p>
+                <p className="mt-2 text-3xl font-bold text-teal-600">
+                  {summary.bySubject['地理'] || 0}
+                </p>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-100">
+                <Globe className="h-6 w-6 text-teal-600" />
               </div>
             </div>
           </div>
