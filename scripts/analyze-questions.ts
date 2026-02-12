@@ -73,7 +73,7 @@ async function processSubject(subject: string) {
   const questions = await questionManager.getQuestionsBySubject(subject);
   if (!questions || questions.length === 0) {
     console.log(`❌ ${subject} 暂无题目`);
-    return;
+    return [];
   }
 
   console.log(`📊 找到 ${questions.length} 道题目`);

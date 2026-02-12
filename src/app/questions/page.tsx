@@ -18,6 +18,7 @@ interface Question {
   imageUrl: string | null;
   createdAt: string | Date;
   updatedAt: string | Date | null;
+  questionTag?: 'real' | 'simulation' | 'practice';
 }
 
 // 各科目的知识点分类
@@ -38,6 +39,36 @@ export default function QuestionsPage() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
+  const [updatingTag, setUpdatingTag] = useState<string | null>(null);
+
+  // 更新题目标签
+  const handleTagChange = async (questionId: string, newTag: 'real' | 'simulation' | 'practice') => {
+    setUpdatingTag(questionId);
+    try {
+      const response = await fetch('/api/questions/tag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questionId, tag: newTag }),
+      });
+
+      if (response.ok) {
+        // 更新本地状态
+        setQuestions(prev =>
+          prev.map(q =>
+            q.id === questionId ? { ...q, questionTag: newTag } : q
+          )
+        );
+      } else {
+        const error = await response.json();
+        alert(`更新标签失败: ${error.error}`);
+      }
+    } catch (error) {
+      console.error('更新标签失败:', error);
+      alert('更新标签失败，请重试');
+    } finally {
+      setUpdatingTag(null);
+    }
+  };
 
   // 根据选中的科目获取对应的知识点列表
   const getCurrentCategories = () => {
@@ -139,6 +170,24 @@ export default function QuestionsPage() {
       case 'medium': return '中等';
       case 'hard': return '困难';
       default: return '未知';
+    }
+  };
+
+  const getTagColor = (tag: string) => {
+    switch (tag) {
+      case 'real': return 'bg-red-100 text-red-700';
+      case 'simulation': return 'bg-blue-100 text-blue-700';
+      case 'practice': return 'bg-gray-100 text-gray-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  const getTagText = (tag: string) => {
+    switch (tag) {
+      case 'real': return '真题';
+      case 'simulation': return '模拟';
+      case 'practice': return '练习';
+      default: return '未分类';
     }
   };
 
@@ -324,6 +373,19 @@ export default function QuestionsPage() {
                       >
                         {getDifficultyText(question.difficulty)}
                       </span>
+                      {question.questionTag && (
+                        <select
+                          value={question.questionTag}
+                          onChange={(e) => handleTagChange(question.id, e.target.value as 'real' | 'simulation' | 'practice')}
+                          disabled={updatingTag === question.id}
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium border-0 cursor-pointer ${getTagColor(question.questionTag)} ${updatingTag === question.id ? 'opacity-50' : ''}`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <option value="real">真题</option>
+                          <option value="simulation">模拟</option>
+                          <option value="practice">练习</option>
+                        </select>
+                      )}
                       <span className="text-xs text-gray-500">
                         {question.score} 分
                       </span>

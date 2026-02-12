@@ -12,21 +12,20 @@ export async function GET(request: NextRequest) {
 
     const db = await getDb();
 
-    let query = db
+    // 如果指定了studentId，则筛选该学生的评测记录
+    const conditions = studentId ? [eq(assessmentRecords.studentId, studentId)] : [];
+
+    const query = db
       .select({
         assessment: assessmentRecords,
         student: studentInfo,
       })
       .from(assessmentRecords)
       .leftJoin(studentInfo, eq(assessmentRecords.studentId, studentInfo.id))
+      .where(conditions.length > 0 ? eq(assessmentRecords.studentId, studentId as string) : undefined)
       .orderBy(desc(assessmentRecords.createdAt))
       .limit(limit)
       .offset(offset);
-
-    // 如果指定了studentId，则筛选该学生的评测记录
-    if (studentId) {
-      query = query.where(eq(assessmentRecords.studentId, studentId));
-    }
 
     const records = await query;
 

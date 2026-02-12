@@ -1,0 +1,417 @@
+/**
+ * 智能评测题目分配器
+ * 基于新分值体系（150分/100分）实现智能题目分配
+ */
+
+import { getStandardModeForSubject, AssessmentMode } from '@/config/assessmentModes';
+
+export interface Question {
+  id: string;
+  subject: string;
+  content: string;
+  options: string[];
+  difficulty: 'easy' | 'medium' | 'hard';
+  score: number;
+  category: string;
+  questionNumber: number;
+}
+
+export interface AllocationResult {
+  selectedQuestions: Question[];
+  totalScore: number;
+  targetScore: number;
+  difficultyDistribution: {
+    easy: { count: number; score: number; targetScore: number };
+    medium: { count: number; score: number; targetScore: number };
+    hard: { count: number; score: number; targetScore: number };
+  };
+  categoryDistribution: Record<string, number>;
+  success: boolean;
+  issues: string[];
+}
+
+export class IntelligentQuestionAllocator {
+  /**
+   * 智能分配题目
+   */
+  allocate(
+    questions: Question[],
+    subject: string,
+    mode?: string
+  ): AllocationResult {
+    const issues: string[] = [];
+
+    // 获取标准模式配置
+    const assessmentMode = mode
+      ? this.findModeById(mode)
+      : getStandardModeForSubject(subject);
+
+    if (!assessmentMode) {
+      return {
+        selectedQuestions: [],
+        totalScore: 0,
+        targetScore: 0,
+        difficultyDistribution: {
+          easy: { count: 0, score: 0, targetScore: 0 },
+          medium: { count: 0, score: 0, targetScore: 0 },
+          hard: { count: 0, score: 0, targetScore: 0 },
+        },
+        categoryDistribution: {},
+        success: false,
+        issues: [`未找到${subject}的评测模式配置`],
+      };
+    }
+
+    const targetScore = assessmentMode.totalScore;
+    const distribution = assessmentMode.distribution;
+
+    // 按难度分组
+    const easyQuestions = questions.filter(q => q.difficulty === 'easy');
+    const mediumQuestions = questions.filter(q => q.difficulty === 'medium');
+    const hardQuestions = questions.filter(q => q.difficulty === 'hard');
+
+    // 检查是否有足够的题目
+    const requiredEasyCount = Math.ceil(assessmentMode.questionCount * distribution.easy.percentage / 2);
+    const requiredMediumCount = Math.ceil(assessmentMode.questionCount * distribution.medium.percentage / 2);
+    const requiredHardCount = Math.ceil(assessmentMode.questionCount * distribution.hard.percentage / 2);
+
+    if (easyQuestions.length < requiredEasyCount) {
+      issues.push(`Easy题目不足（需要${requiredEasyCount}道，实际${easyQuestions.length}道）`);
+    }
+    if (mediumQuestions.length < requiredMediumCount) {
+      issues.push(`Medium题目不足（需要${requiredMediumCount}道，实际${mediumQuestions.length}道）`);
+    }
+    if (hardQuestions.length < requiredHardCount) {
+      issues.push(`Hard题目不足（需要${requiredHardCount}道，实际${hardQuestions.length}道）`);
+    }
+
+    // 分配题目
+    const selected: Question[] = [];
+
+    // 1. 分配Easy题目
+    const targetEasyScore = targetScore * distribution.easy.percentage;
+    const easyAllocation = this.allocateByDifficulty(
+      easyQuestions,
+      targetEasyScore,
+      distribution.easy.scoreRange,
+      0.5 // 允许50%的误差
+    );
+    selected.push(...easyAllocation.questions);
+    issues.push(...easyAllocation.issues);
+
+    // 2. 分配Medium题目
+    const targetMediumScore = targetScore * distribution.medium.percentage;
+    const mediumAllocation = this.allocateByDifficulty(
+      mediumQuestions,
+      targetMediumScore,
+      distribution.medium.scoreRange,
+      0.5
+    );
+    selected.push(...mediumAllocation.questions);
+    issues.push(...mediumAllocation.issues);
+
+    // 3. 分配Hard题目
+    const targetHardScore = targetScore * distribution.hard.percentage;
+    const hardAllocation = this.allocateByDifficulty(
+      hardQuestions,
+      targetHardScore,
+      distribution.hard.scoreRange,
+      0.5
+    );
+    selected.push(...hardAllocation.questions);
+    issues.push(...hardAllocation.issues);
+
+    // 4. 计算总分
+    const totalScore = selected.reduce((sum, q) => sum + q.score, 0);
+
+    // 5. 精细调整（确保总分准确）
+    const finalSelection = this.fineTuneScore(selected, targetScore, issues);
+
+    // 6. 按题目编号排序
+    finalSelection.sort((a, b) => a.questionNumber - b.questionNumber);
+
+    // 7. 统计分类分布
+    const categoryDistribution: Record<string, number> = {};
+    finalSelection.forEach(q => {
+      categoryDistribution[q.category] = (categoryDistribution[q.category] || 0) + 1;
+    });
+
+    // 8. 计算实际难度分布
+    const actualDistribution = {
+      easy: {
+        count: finalSelection.filter(q => q.difficulty === 'easy').length,
+        score: finalSelection.filter(q => q.difficulty === 'easy').reduce((sum, q) => sum + q.score, 0),
+        targetScore: targetEasyScore,
+      },
+      medium: {
+        count: finalSelection.filter(q => q.difficulty === 'medium').length,
+        score: finalSelection.filter(q => q.difficulty === 'medium').reduce((sum, q) => sum + q.score, 0),
+        targetScore: targetMediumScore,
+      },
+      hard: {
+        count: finalSelection.filter(q => q.difficulty === 'hard').length,
+        score: finalSelection.filter(q => q.difficulty === 'hard').reduce((sum, q) => sum + q.score, 0),
+        targetScore: targetHardScore,
+      },
+    };
+
+    const finalTotalScore = finalSelection.reduce((sum, q) => sum + q.score, 0);
+
+    return {
+      selectedQuestions: finalSelection,
+      totalScore: finalTotalScore,
+      targetScore,
+      difficultyDistribution: actualDistribution,
+      categoryDistribution,
+      success: Math.abs(finalTotalScore - targetScore) <= 1, // 允许1分的误差
+      issues,
+    };
+  }
+
+  /**
+   * 按难度分配题目
+   */
+  private allocateByDifficulty(
+    questions: Question[],
+    targetScore: number,
+    scoreRange: [number, number],
+    tolerance: number
+  ): { questions: Question[]; issues: string[] } {
+    const issues: string[] = [];
+    const selected: Question[] = [];
+    let currentScore = 0;
+
+    // 按知识点分组，确保多样性
+    const questionsByCategory = this.groupByCategory(questions);
+
+    // 策略1：从每个知识点选择题目
+    const categories = Object.keys(questionsByCategory);
+    let categoryIndex = 0;
+
+    while (currentScore < targetScore * (1 - tolerance) && selected.length < questions.length) {
+      const category = categories[categoryIndex % categories.length];
+      const categoryQuestions = questionsByCategory[category];
+
+      // 选择该知识点中未选过的题目
+      const availableQuestions = categoryQuestions.filter(q => !selected.includes(q));
+
+      if (availableQuestions.length === 0) {
+        categoryIndex++;
+        continue;
+      }
+
+      // 选择分值最合适的题目
+      const bestQuestion = this.selectBestQuestion(availableQuestions, targetScore - currentScore, scoreRange);
+      selected.push(bestQuestion);
+      currentScore += bestQuestion.score;
+
+      categoryIndex++;
+    }
+
+    // 策略2：如果分值不够，添加更多题目
+    if (currentScore < targetScore * (1 - tolerance)) {
+      const remainingQuestions = questions.filter(q => !selected.includes(q));
+
+      for (const q of remainingQuestions) {
+        if (currentScore + q.score <= targetScore * (1 + tolerance)) {
+          selected.push(q);
+          currentScore += q.score;
+
+          if (currentScore >= targetScore * (1 - tolerance)) {
+            break;
+          }
+        }
+      }
+    }
+
+    // 检查是否达标
+    if (currentScore < targetScore * (1 - tolerance)) {
+      issues.push(
+        `${questions[0].difficulty}题目分值不足（需要${targetScore.toFixed(1)}分，实际${currentScore.toFixed(1)}分）`
+      );
+    } else if (currentScore > targetScore * (1 + tolerance)) {
+      issues.push(
+        `${questions[0].difficulty}题目分值超限（需要${targetScore.toFixed(1)}分，实际${currentScore.toFixed(1)}分）`
+      );
+    }
+
+    return { questions: selected, issues };
+  }
+
+  /**
+   * 选择最合适的题目
+   */
+  private selectBestQuestion(questions: Question[], remainingScore: number, scoreRange: [number, number]): Question {
+    // 优先选择分值接近剩余需要的题目，但在合理范围内
+    const [minScore, maxScore] = scoreRange;
+
+    // 如果剩余分数很小，选择最小分值的题目
+    if (remainingScore <= minScore) {
+      const minScoreQuestions = questions.filter(q => q.score === minScore);
+      if (minScoreQuestions.length > 0) {
+        return minScoreQuestions[Math.floor(Math.random() * minScoreQuestions.length)];
+      }
+    }
+
+    // 否则选择分值最接近剩余分数的题目
+    const sortedByScore = [...questions].sort((a, b) => Math.abs(a.score - remainingScore) - Math.abs(b.score - remainingScore));
+
+    // 确保选择的题目分值在合理范围内
+    const suitableQuestions = sortedByScore.filter(q => q.score >= minScore && q.score <= maxScore);
+
+    if (suitableQuestions.length > 0) {
+      return suitableQuestions[0];
+    }
+
+    // 如果没有合适的，返回分值最小的
+    return sortedByScore[sortedByScore.length - 1];
+  }
+
+  /**
+   * 精细调整分值
+   */
+  private fineTuneScore(questions: Question[], targetScore: number, issues: string[]): Question[] {
+    let currentScore = questions.reduce((sum, q) => sum + q.score, 0);
+    const tolerance = 1; // 允许1分的误差
+
+    // 如果总分已经达标，直接返回
+    if (Math.abs(currentScore - targetScore) <= tolerance) {
+      return questions;
+    }
+
+    // 需要调整的分数
+    const diff = targetScore - currentScore;
+
+    // 如果需要增加分数
+    if (diff > 0) {
+      // 尝试用中等题目替换简单题目
+      const easyQuestions = questions.filter(q => q.difficulty === 'easy');
+      const mediumQuestions = questions.filter(q => q.difficulty === 'medium');
+
+      if (easyQuestions.length > 0 && mediumQuestions.length > 0) {
+        // 计算可以获得的额外分数
+        const maxGain = Math.min(diff, 2); // 最多增加2分
+
+        // 找到一个简单的题目，尝试替换
+        for (let i = 0; i < questions.length; i++) {
+          if (questions[i].difficulty === 'easy') {
+            const mediumQuestion = mediumQuestions.find(mq => mq.score - questions[i].score <= maxGain && !questions.includes(mq));
+            if (mediumQuestion) {
+              questions[i] = mediumQuestion;
+              currentScore += mediumQuestion.score - questions[i].score;
+              break;
+            }
+          }
+          if (Math.abs(currentScore - targetScore) <= tolerance) break;
+        }
+      }
+    }
+
+    // 如果需要减少分数
+    if (diff < 0) {
+      const adjustNeeded = -diff;
+
+      // 尝试替换为分值更小的题目
+      for (let i = 0; i < questions.length; i++) {
+        // 找一个更小的题目
+        const currentCategory = questions[i].category;
+        const sameCategoryQuestions = questions.filter(q => q.category === currentCategory);
+        const smallerQuestion = sameCategoryQuestions.find(q => q.score < questions[i].score);
+
+        if (smallerQuestion) {
+          currentScore -= questions[i].score - smallerQuestion.score;
+          questions[i] = smallerQuestion;
+
+          if (Math.abs(currentScore - targetScore) <= tolerance) break;
+        }
+      }
+    }
+
+    return questions;
+  }
+
+  /**
+   * 按知识点分组
+   */
+  private groupByCategory(questions: Question[]): Record<string, Question[]> {
+    const groups: Record<string, Question[]> = {};
+
+    questions.forEach(q => {
+      if (!groups[q.category]) {
+        groups[q.category] = [];
+      }
+      groups[q.category].push(q);
+    });
+
+    return groups;
+  }
+
+  /**
+   * 根据ID查找模式
+   */
+  private findModeById(modeId: string): AssessmentMode | null {
+    const allModes = [
+      ...this.getSubject150Modes(),
+      ...this.getSubject100Modes(),
+      ...this.getPracticeModes(),
+    ];
+
+    return allModes.find(m => m.id === modeId) || null;
+  }
+
+  private getSubject150Modes() {
+    return [
+      {
+        id: 'math-150-standard',
+        name: '数学标准测试（150分）',
+        description: '包含选择题、填空题和解答题，覆盖所有高中数学知识点',
+        totalScore: 150,
+        subject: '数学',
+        questionCount: 22,
+        distribution: {
+          easy: { count: 8, scoreRange: [4, 5] as [number, number], percentage: 0.4 },
+          medium: { count: 10, scoreRange: [5, 10] as [number, number], percentage: 0.35 },
+          hard: { count: 4, scoreRange: [10, 17] as [number, number], percentage: 0.25 },
+        },
+      },
+    ];
+  }
+
+  private getSubject100Modes() {
+    return [
+      {
+        id: 'physics-100-standard',
+        name: '物理标准测试（100分）',
+        description: '包含选择题、实验题和计算题，覆盖力热光电等模块',
+        totalScore: 100,
+        subject: '物理',
+        questionCount: 15,
+        distribution: {
+          easy: { count: 5, scoreRange: [4, 6] as [number, number], percentage: 0.4 },
+          medium: { count: 7, scoreRange: [6, 8] as [number, number], percentage: 0.35 },
+          hard: { count: 3, scoreRange: [8, 15] as [number, number], percentage: 0.25 },
+        },
+      },
+    ];
+  }
+
+  private getPracticeModes() {
+    return [
+      {
+        id: 'practice-standard',
+        name: '标准练习',
+        description: '难度均衡的练习模式',
+        totalScore: 100,
+        subject: '通用',
+        questionCount: 30,
+        distribution: {
+          easy: { count: 12, scoreRange: [2, 4] as [number, number], percentage: 0.4 },
+          medium: { count: 12, scoreRange: [3, 6] as [number, number], percentage: 0.4 },
+          hard: { count: 6, scoreRange: [5, 8] as [number, number], percentage: 0.2 },
+        },
+      },
+    ];
+  }
+}
+
+export const intelligentQuestionAllocator = new IntelligentQuestionAllocator();

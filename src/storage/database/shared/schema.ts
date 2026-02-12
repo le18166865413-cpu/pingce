@@ -19,12 +19,14 @@ export const questions = pgTable("questions", {
 	year: integer(),
 	province: varchar({ length: 50 }),
 	questionType: varchar("question_type", { length: 20 }).default("single_choice").notNull(),
+	questionTag: varchar("question_tag", { length: 20 }).default("practice").notNull(), // 真题(real)/模拟(simulation)/练习(practice)
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
 }, (table) => [
 	index("questions_category_idx").using("btree", table.category.asc().nullsLast().op("text_ops")),
 	index("questions_difficulty_idx").using("btree", table.difficulty.asc().nullsLast().op("text_ops")),
 	index("questions_subject_idx").using("btree", table.subject.asc().nullsLast().op("text_ops")),
+	index("questions_tag_idx").using("btree", table.questionTag.asc().nullsLast().op("text_ops")),
 ]);
 
 export const assessmentAnswers = pgTable("assessment_answers", {

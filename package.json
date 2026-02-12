@@ -10,7 +10,8 @@
     "start": "bash ./scripts/start.sh",
     "ts-check": "tsc -p tsconfig.json",
     "adjust-scores": "npx tsx scripts/batch-adjust-scores.ts",
-    "analyze-questions": "npx tsx scripts/analyze-questions.ts"
+    "analyze-questions": "npx tsx scripts/analyze-questions.ts",
+    "test-assessment": "npx tsx scripts/test-assessment.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.958.0",

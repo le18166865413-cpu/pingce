@@ -38,20 +38,38 @@ function QuizContent() {
   const loadQuestions = async () => {
     try {
       setLoading(true);
-      // 根据模式生成题目配置
-      const config = getModeConfig(mode);
-      const response = await fetch('/api/questions/random', {
+
+      // 使用智能分配器
+      const response = await fetch('/api/questions/allocate-intelligent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...config,
           subject,
+          mode: mode,  // 可以是 'math-150-standard', 'physics-100-standard' 等
         }),
       });
 
       const result = await response.json();
       if (result.success) {
-        setQuestions(result.questions);
+        setQuestions(result.selectedQuestions);
+        // 更新当前题目标题为实际模式
+        document.title = `${result.difficultyDistribution.easy.targetScore + result.difficultyDistribution.medium.targetScore + result.difficultyDistribution.hard.targetScore}分模式评测 - ${subject}`;
+      } else {
+        console.error('智能分配失败:', result.issues);
+        // 如果智能分配失败，回退到旧方式
+        const config = getModeConfig(mode);
+        const fallbackResponse = await fetch('/api/questions/random', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...config,
+            subject,
+          }),
+        });
+        const fallbackResult = await fallbackResponse.json();
+        if (fallbackResult.success) {
+          setQuestions(fallbackResult.questions);
+        }
       }
     } catch (error) {
       console.error('加载题目失败:', error);
@@ -162,6 +180,7 @@ function QuizContent() {
 
   const answeredCount = Object.keys(answers).length;
   const progress = ((currentIndex + 1) / questions.length) * 100;
+  const totalScore = questions.reduce((sum, q) => sum + parseFloat(q.score), 0);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -174,7 +193,7 @@ function QuizContent() {
                 <BookOpen className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-lg font-bold text-gray-900">{mode}分模式评测 - {subject}</h1>
+                <h1 className="text-lg font-bold text-gray-900">{Math.round(totalScore)}分模式评测 - {subject}</h1>
                 <p className="text-xs text-gray-500">
                   已答 {answeredCount}/{questions.length} 题
                 </p>
