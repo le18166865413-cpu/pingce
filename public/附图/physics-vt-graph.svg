@@ -1,0 +1,50 @@
+<svg width="600" height="450" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">速度-时间图像（v-t图）</text>
+  
+  <!-- 坐标轴 -->
+  <line x1="80" y1="380" x2="560" y2="380" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="380" x2="80" y2="60" stroke="#333" stroke-width="2"/>
+  
+  <!-- 坐标轴标签 -->
+  <text x="570" y="385" font-size="14" fill="#333" font-weight="bold">t</text>
+  <text x="60" y="50" font-size="14" fill="#333" font-weight="bold">v</text>
+  
+  <!-- 箭头 -->
+  <path d="M 555 375 L 560 380 L 555 385" stroke="#333" stroke-width="2"/>
+  <path d="M 85 65 L 80 60 L 75 65" stroke="#333" stroke-width="2"/>
+  
+  <!-- 刻度标注 -->
+  <text x="80" y="400" text-anchor="middle" font-size="10" fill="#666">0</text>
+  <text x="200" y="400" text-anchor="middle" font-size="10" fill="#666">t₁</text>
+  <text x="400" y="400" text-anchor="middle" font-size="10" fill="#666">t₂</text>
+  
+  <!-- 速度曲线（加速运动） -->
+  <path d="M 80 380 Q 150 300 200 200" fill="none" stroke="#dc3545" stroke-width="3"/>
+  
+  <!-- 匀速运动部分 -->
+  <line x1="200" y1="200" x2="350" y2="200" stroke="#4a90d9" stroke-width="3"/>
+  
+  <!-- 减速运动部分 -->
+  <path d="M 350 200 Q 400 280 450 380" fill="none" stroke="#28a745" stroke-width="3"/>
+  
+  <!-- 关键点标注 -->
+  <circle cx="200" cy="200" r="5" fill="#333"/>
+  <text x="200" y="185" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">A</text>
+  
+  <circle cx="350" cy="200" r="5" fill="#333"/>
+  <text x="350" y="185" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">B</text>
+  
+  <!-- 切线（加速度） -->
+  <line x1="140" y1="340" x2="160" y2="280" stroke="#dc3545" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="150" y="370" font-size="10" fill="#dc3545">a₁</text>
+  
+  <!-- 说明 -->
+  <rect x="420" y="80" width="160" height="120" fill="#f8f9fa" stroke="#333" stroke-width="1"/>
+  <text x="500" y="100" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">图像特点</text>
+  <text x="430" y="120" font-size="11" fill="#dc3545">OA段：加速运动（a₁>0）</text>
+  <text x="430" y="138" font-size="11" fill="#4a90d9">AB段：匀速运动（a=0）</text>
+  <text x="430" y="156" font-size="11" fill="#28a745">BC段：减速运动（a₂<0）</text>
+  <text x="430" y="174" font-size="11" fill="#666">斜率 = 加速度</text>
+  <text x="430" y="192" font-size="11" fill="#666">面积 = 位移</text>
+</svg>
