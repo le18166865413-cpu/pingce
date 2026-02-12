@@ -1,0 +1,82 @@
+<svg width="700" height="450" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f0f8ff"/>
+  <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">地形对降水影响示意图</text>
+  
+  <!-- 天空背景 -->
+  <rect x="50" y="60" width="600" height="350" fill="#e3f2fd"/>
+  
+  <!-- 地形轮廓 -->
+  <path d="M 0 410 L 100 250 Q 200 150 300 250 L 400 200 Q 500 150 600 250 L 700 410" 
+        fill="#c4a35a" stroke="#8B4513" stroke-width="2"/>
+  
+  <!-- A地位置（迎风坡） -->
+  <rect x="100" y="320" width="60" height="90" fill="#8B4513"/>
+  <text x="130" y="370" text-anchor="middle" font-size="14" fill="white" font-weight="bold">A地</text>
+  <circle cx="130" cy="400" r="5" fill="#dc3545"/>
+  
+  <!-- B地位置（背风坡） -->
+  <rect x="540" y="320" width="60" height="90" fill="#8B4513"/>
+  <text x="570" y="370" text-anchor="middle" font-size="14" fill="white" font-weight="bold">B地</text>
+  <circle cx="570" cy="400" r="5" fill="#dc3545"/>
+  
+  <!-- 山脉主体 -->
+  <path d="M 200 280 Q 250 180 300 220 L 350 180 Q 400 120 450 180 L 500 220" 
+        fill="#5D4037" stroke="#3E2723" stroke-width="2"/>
+  <text x="350" y="200" text-anchor="middle" font-size="14" fill="white" font-weight="bold">山脉</text>
+  
+  <!-- 风向箭头 -->
+  <defs>
+    <marker id="windArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e5aa8"/>
+    </marker>
+  </defs>
+  
+  <!-- 风从左侧吹来 -->
+  <path d="M 20 180 L 100 220" stroke="#1e5aa8" stroke-width="4" marker-end="url(#windArrow)"/>
+  <text x="60" y="170" font-size="14" fill="#1e5aa8" font-weight="bold">盛行风向 →</text>
+  
+  <!-- 迎风坡降水 -->
+  <g>
+    <line x1="150" y1="250" x2="150" y2="270" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="170" y1="240" x2="170" y2="265" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="190" y1="230" x2="190" y2="260" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="210" y1="220" x2="210" y2="255" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="230" y1="215" x2="230" y2="250" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="250" y1="210" x2="250" y2="245" stroke="#4a90d9" stroke-width="2"/>
+    
+    <line x1="160" y1="260" x2="160" y2="280" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="180" y1="255" x2="180" y2="278" stroke="#4a90d9" stroke-width="2"/>
+    <line x1="200" y1="250" x2="200" y2="275" stroke="#4a90d9" stroke-width="2"/>
+  </g>
+  
+  <!-- 降水标注框 - A地 -->
+  <rect x="70" y="280" width="120" height="35" fill="#fff3cd" stroke="#ffc107" stroke-width="2"/>
+  <text x="130" y="302" text-anchor="middle" font-size="12" fill="#856404" font-weight="bold">年降水量约500mm</text>
+  
+  <!-- 背风坡降水较少 -->
+  <g>
+    <line x1="500" y1="240" x2="500" y2="255" stroke="#999" stroke-width="1"/>
+    <line x1="520" y1="235" x2="520" y2="250" stroke="#999" stroke-width="1"/>
+    <line x1="540" y1="230" x2="540" y2="248" stroke="#999" stroke-width="1"/>
+  </g>
+  
+  <!-- 降水标注框 - B地 -->
+  <rect x="510" y="280" width="120" height="35" fill="#d1ecf1" stroke="#17a2b8" stroke-width="2"/>
+  <text x="570" y="302" text-anchor="middle" font-size="12" fill="#0c5460" font-weight="bold">年降水量约1000mm</text>
+  
+  <!-- 气流变化说明 -->
+  <text x="350" y="300" text-anchor="middle" font-size="13" fill="#666">气流爬升 → 冷却凝结 → 降水</text>
+  <text x="350" y="320" text-anchor="middle" font-size="13" fill="#666">气流下沉 → 增温 → 降水减少</text>
+  
+  <!-- 标注 -->
+  <text x="170" y="240" font-size="11" fill="#4a90d9" font-weight="bold">迎风坡</text>
+  <text x="170" y="255" font-size="11" fill="#4a90d9">降水多</text>
+  
+  <text x="530" y="225" font-size="11" fill="#666" font-weight="bold">背风坡</text>
+  <text x="530" y="240" font-size="11" fill="#666">降水少</text>
+  
+  <!-- 图例 -->
+  <rect x="50" y="380" width="600" height="50" fill="white" stroke="#333" stroke-width="1"/>
+  <text x="350" y="400" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">主要原因：地形对降水的影响（迎风坡降水多，背风坡降水少）</text>
+  <text x="350" y="420" text-anchor="middle" font-size="11" fill="#666">A地位于背风坡，B地位于迎风坡</text>
+</svg>
