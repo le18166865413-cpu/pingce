@@ -82,31 +82,31 @@ export default function Home() {
 
         {/* Feature Highlights */}
         <div className="grid gap-8 md:grid-cols-3">
-          <div className="rounded-2xl border bg-white p-6">
+          <div className="rounded-2xl border bg-white p-6 shadow-sm transition-all hover:shadow-md">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
               <BookOpen className="h-6 w-6 text-blue-600" />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">40题精准评测</h3>
-            <p className="text-sm text-gray-600">
-              涵盖函数、几何、概率等核心模块，全面检测知识掌握情况
+            <h3 className="mb-2 text-lg font-semibold text-gray-900">智能精准评测</h3>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节
             </p>
           </div>
-          <div className="rounded-2xl border bg-white p-6">
+          <div className="rounded-2xl border bg-white p-6 shadow-sm transition-all hover:shadow-md">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100">
               <TrendingUp className="h-6 w-6 text-indigo-600" />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">智能薄弱分析</h3>
-            <p className="text-sm text-gray-600">
-              知识点雷达图展示，精准定位学习薄弱环节
+            <h3 className="mb-2 text-lg font-semibold text-gray-900">薄弱环节诊断</h3>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              AI智能分析答题数据，生成详细的知识点薄弱报告，提供针对性提升建议
             </p>
           </div>
-          <div className="rounded-2xl border bg-white p-6">
+          <div className="rounded-2xl border bg-white p-6 shadow-sm transition-all hover:shadow-md">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100">
               <Target className="h-6 w-6 text-purple-600" />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">详细解析推送</h3>
-            <p className="text-sm text-gray-600">
-              每道题提供详细解析和知识点标签，辅助高效学习
+            <h3 className="mb-2 text-lg font-semibold text-gray-900">专业答案解析</h3>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              每道题配有详细解题思路和知识点标注，帮助学生理解错题根源，举一反三
             </p>
           </div>
         </div>
