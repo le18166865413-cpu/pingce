@@ -85,3 +85,36 @@ export const studentInfo = pgTable("student_info", {
 	scoreType: varchar({ length: 20 }),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow(),
 });
+
+export const wrongQuestions = pgTable("wrong_questions", {
+	id: varchar({ length: 36 }).primaryKey().notNull(),
+	studentId: varchar("student_id", { length: 36 }),
+	questionId: varchar("question_id", { length: 36 }).notNull(),
+	subject: varchar({ length: 20 }).notNull(),
+	category: varchar({ length: 100 }).notNull(),
+	difficulty: varchar({ length: 10 }).notNull(),
+	wrongCount: integer("wrong_count").notNull().default(1),
+	lastWrongAt: timestamp("last_wrong_at", { withTimezone: true, mode: 'string' }).defaultNow(),
+	resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: 'string' }),
+	notes: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("wrong_questions_student_id_idx").using("btree", table.studentId.asc().nullsLast().op("text_ops")),
+	index("wrong_questions_subject_idx").using("btree", table.subject.asc().nullsLast().op("text_ops")),
+	index("wrong_questions_category_idx").using("btree", table.category.asc().nullsLast().op("text_ops")),
+]);
+
+export const favoriteQuestions = pgTable("favorite_questions", {
+	id: varchar({ length: 36 }).primaryKey().notNull(),
+	studentId: varchar("student_id", { length: 36 }),
+	questionId: varchar("question_id", { length: 36 }).notNull(),
+	subject: varchar({ length: 20 }).notNull(),
+	category: varchar({ length: 100 }).notNull(),
+	difficulty: varchar({ length: 10 }).notNull(),
+	notes: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("favorite_questions_student_id_idx").using("btree", table.studentId.asc().nullsLast().op("text_ops")),
+	index("favorite_questions_subject_idx").using("btree", table.subject.asc().nullsLast().op("text_ops")),
+]);

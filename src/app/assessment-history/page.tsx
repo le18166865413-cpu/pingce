@@ -76,6 +76,39 @@ function AssessmentHistoryContent() {
     router.push(`/report?assessmentId=${assessmentId}`);
   };
 
+  const handleExport = async (assessmentId?: string) => {
+    try {
+      const params = new URLSearchParams();
+      if (assessmentId) params.append('assessmentId', assessmentId);
+
+      const response = await fetch(`/api/assessments/export?${params.toString()}`);
+
+      if (!response.ok) {
+        throw new Error('导出失败');
+      }
+
+      // 获取文件名
+      const contentDisposition = response.headers.get('Content-Disposition');
+      const filename = contentDisposition
+        ? decodeURIComponent(contentDisposition.split('filename=')[1]?.replace(/"/g, ''))
+        : 'assessment.json';
+
+      // 下载文件
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('导出失败:', error);
+      alert('导出失败，请重试');
+    }
+  };
+
   const formatDate = (date: string) => {
     const d = new Date(date);
     return d.toLocaleDateString('zh-CN', {
@@ -125,13 +158,23 @@ function AssessmentHistoryContent() {
                 <p className="text-xs text-gray-500">查看历史评测记录</p>
               </div>
             </div>
-            <button
-              onClick={loadRecords}
-              className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-            >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-              刷新
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => handleExport()}
+                disabled={loading || records.length === 0}
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download className="h-4 w-4" />
+                导出全部
+              </button>
+              <button
+                onClick={loadRecords}
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                刷新
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -306,8 +349,15 @@ function AssessmentHistoryContent() {
                       </div>
                     )}
 
-                    {/* View Report Button */}
-                    <div className="mt-6">
+                    {/* Action Buttons */}
+                    <div className="mt-6 flex gap-2">
+                      <button
+                        onClick={() => handleExport(record.assessment.id)}
+                        className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                      >
+                        <Download className="h-4 w-4" />
+                        导出
+                      </button>
                       <button
                         onClick={() => handleViewReport(record.assessment.id)}
                         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"

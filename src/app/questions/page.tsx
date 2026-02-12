@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
+import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft, ChevronRight, Edit, Trash2, XCircle, Download } from 'lucide-react';
 import UploadDialog from '@/components/UploadDialog';
 
 interface Question {
@@ -120,6 +120,43 @@ export default function QuestionsPage() {
     console.log('上传成功:', { imageUrl, fileKey, extractedCount });
     // 重新加载题库
     await loadQuestions();
+  };
+
+  // 导出题库
+  const handleExport = async () => {
+    try {
+      const params = new URLSearchParams();
+      if (selectedSubject !== '全部') params.append('subject', selectedSubject);
+      if (selectedCategory !== '全部') params.append('category', selectedCategory);
+      if (selectedDifficulty !== '全部') params.append('difficulty', selectedDifficulty);
+      if (selectedTag !== '全部') params.append('tag', selectedTag);
+
+      const response = await fetch(`/api/questions/export?${params.toString()}`);
+
+      if (!response.ok) {
+        throw new Error('导出失败');
+      }
+
+      // 获取文件名
+      const contentDisposition = response.headers.get('Content-Disposition');
+      const filename = contentDisposition
+        ? decodeURIComponent(contentDisposition.split('filename=')[1]?.replace(/"/g, ''))
+        : 'questions.json';
+
+      // 下载文件
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('导出失败:', error);
+      alert('导出失败，请重试');
+    }
   };
 
   // 删除题目
@@ -259,13 +296,23 @@ export default function QuestionsPage() {
                 <p className="text-sm text-gray-500">共 {total} 道题目</p>
               </div>
             </div>
-            <button
-              onClick={() => setIsUploadDialogOpen(true)}
-              className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
-              <Upload className="h-4 w-4" />
-              上传题目
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setIsUploadDialogOpen(true)}
+                className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                <Upload className="h-4 w-4" />
+                上传题目
+              </button>
+              <button
+                onClick={handleExport}
+                disabled={loading || questions.length === 0}
+                className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download className="h-4 w-4" />
+                导出
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -408,6 +455,68 @@ export default function QuestionsPage() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
+                      <button
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          try {
+                            const response = await fetch('/api/favorite-questions', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                questionId: question.id,
+                                subject: question.subject,
+                                category: question.category,
+                                difficulty: question.difficulty,
+                              }),
+                            });
+                            const data = await response.json();
+                            if (data.success) {
+                              alert('已收藏到收藏夹');
+                            } else {
+                              alert(data.error || '收藏失败');
+                            }
+                          } catch (error) {
+                            console.error('收藏失败:', error);
+                            alert('收藏失败，请重试');
+                          }
+                        }}
+                        className="rounded-lg p-1.5 text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 transition-colors"
+                        title="收藏题目"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                      </button>
+                      <button
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          try {
+                            const response = await fetch('/api/wrong-questions', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                questionId: question.id,
+                                subject: question.subject,
+                                category: question.category,
+                                difficulty: question.difficulty,
+                              }),
+                            });
+                            const data = await response.json();
+                            if (data.success) {
+                              alert('已加入错题本');
+                            } else {
+                              alert(data.error || '加入错题本失败');
+                            }
+                          } catch (error) {
+                            console.error('加入错题本失败:', error);
+                            alert('加入错题本失败，请重试');
+                          }
+                        }}
+                        className="rounded-lg p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        title="加入错题本"
+                      >
+                        <XCircle className="h-4 w-4" />
+                      </button>
                       <button
                         onClick={(e) => {
                           e.stopPropagation();

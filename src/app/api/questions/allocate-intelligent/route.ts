@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { questionManager } from '@/storage/database';
 import { intelligentQuestionAllocator } from '@/lib/intelligentQuestionAllocator';
+import { optimizedQuestionAllocator } from '@/lib/optimizedQuestionAllocator';
 
 /**
  * 智能题目分配API
@@ -8,7 +9,7 @@ import { intelligentQuestionAllocator } from '@/lib/intelligentQuestionAllocator
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { subject, mode, questionCount } = body;
+    const { subject, mode, questionCount, useOptimized = true } = body;
 
     if (!subject) {
       return NextResponse.json(
@@ -34,12 +35,14 @@ export async function POST(request: NextRequest) {
       questionsToAllocate = shuffled.slice(0, questionCount);
     }
 
-    // 执行智能分配
-    const result = intelligentQuestionAllocator.allocate(questionsToAllocate, subject, mode);
+    // 执行智能分配（使用优化版或原版）
+    const allocator = useOptimized ? optimizedQuestionAllocator : intelligentQuestionAllocator;
+    const result = allocator.allocate(questionsToAllocate, subject, mode);
 
     return NextResponse.json({
       subject,
       mode: mode || 'standard',
+      algorithm: useOptimized ? 'optimized' : 'standard',
       ...result,
     });
   } catch (error) {

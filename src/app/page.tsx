@@ -26,6 +26,9 @@ export default function Home() {
               <Link href="/questions" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
                 练习
               </Link>
+              <Link href="/wrong-questions" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
+                错题本
+              </Link>
               <Link href="/assessment-history" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
                 学习报告
               </Link>
