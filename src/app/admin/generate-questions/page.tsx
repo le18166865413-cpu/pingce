@@ -32,7 +32,7 @@ export default function GenerateQuestionsPage() {
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState<'success' | 'error' | 'info'>('info');
 
-  const subjects = ['数学', '物理', '化学', '英语'];
+  const subjects = ['数学', '物理', '化学', '英语', '地理'];
   const difficulties = ['基础', '中等', '困难'];
 
   const showMessage = (msg: string, type: 'success' | 'error' | 'info') => {

@@ -179,6 +179,33 @@ export const SUBJECT_100_MODES: AssessmentMode[] = [
     },
     timeLimit: 90,
   },
+  // 地理 100分
+  {
+    id: 'geography-100-standard',
+    name: '地理标准测试（100分）',
+    description: '包含选择题和综合题，覆盖自然地理、人文地理、区域地理等模块',
+    totalScore: 100,
+    subject: '地理',
+    questionCount: 25,
+    distribution: {
+      easy: {
+        count: 11,  // 选择题前11道（基础）
+        scoreRange: [3, 4],
+        percentage: 0.4, // 40分
+      },
+      medium: {
+        count: 10,  // 选择题后4道+综合题前6道
+        scoreRange: [4, 6],
+        percentage: 0.35, // 35分
+      },
+      hard: {
+        count: 4,   // 综合题后4道（压轴）
+        scoreRange: [6, 12],
+        percentage: 0.25, // 25分
+      },
+    },
+    timeLimit: 90,
+  },
 ];
 
 /**

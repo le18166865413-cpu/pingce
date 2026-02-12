@@ -44,7 +44,7 @@ export default function WrongQuestionsPage() {
   const [activeTab, setActiveTab] = useState('wrong');
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
 
-  const subjects = ['数学', '物理', '化学', '英语'];
+  const subjects = ['数学', '物理', '化学', '英语', '地理'];
   const difficulties = ['简单', '中等', '困难'];
 
   useEffect(() => {

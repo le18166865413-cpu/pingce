@@ -54,7 +54,7 @@ export default function ImportQuestionsPage() {
   });
 
   // 预设的科目选项
-  const subjects = ['数学', '物理', '化学', '英语'];
+  const subjects = ['数学', '物理', '化学', '英语', '地理'];
   const difficulties = ['easy', 'medium', 'hard'];
 
   // 处理文件选择

@@ -20,12 +20,13 @@ interface Question {
   province: string | null;
 }
 
-const subjects = ['数学', '物理', '化学', '英语'];
+const subjects = ['数学', '物理', '化学', '英语', '地理'];
 
 const mathCategories = ['函数与导数', '立体几何', '解析几何', '数列', '三角函数', '概率与统计', '集合与逻辑', '复数', '不等式', '平面向量', '未分类'];
 const physicsCategories = ['运动学', '力学', '圆周运动与万有引力', '机械振动与机械波', '热学', '电磁学', '光学', '原子物理'];
 const chemistryCategories = ['物质的量与化学计量', '化学反应与能量', '化学反应速率与化学平衡', '电解质溶液', '电化学基础', '元素周期律', '元素化合物', '化学实验基础'];
 const englishCategories = ['词汇与语法', '阅读理解', '完形填空', '书面表达', '听力理解', '短文改错'];
+const geographyCategories = ['地球与地图', '自然地理', '人文地理', '区域地理', '地理信息技术', '环境保护与可持续发展', '旅游地理', '城乡规划'];
 
 const getCategories = (subject: string) => {
   switch (subject) {
@@ -33,6 +34,7 @@ const getCategories = (subject: string) => {
     case '物理': return physicsCategories;
     case '化学': return chemistryCategories;
     case '英语': return englishCategories;
+    case '地理': return geographyCategories;
     default: return [];
   }
 };

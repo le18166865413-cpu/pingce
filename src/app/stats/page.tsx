@@ -53,7 +53,7 @@ export default function QuestionStatsPage() {
     }
   };
 
-  const subjects = ['数学', '物理', '化学', '英语', '语文'];
+  const subjects = ['数学', '物理', '化学', '英语', '地理'];
   const currentStats = selectedSubject === '全部'
     ? stats
     : { [selectedSubject]: stats[selectedSubject] };

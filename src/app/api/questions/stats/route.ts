@@ -6,7 +6,7 @@ import { questionManager } from '@/storage/database';
  */
 export async function GET(request: NextRequest) {
   try {
-    const subjects = ['数学', '物理', '化学', '英语', '语文'];
+    const subjects = ['数学', '物理', '化学', '英语', '地理'];
     const stats: any = {};
 
     for (const subject of subjects) {

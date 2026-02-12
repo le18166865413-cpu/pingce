@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const REQUIRED_FIELDS = ['content', 'options', 'difficulty', 'category', 'subject', 'score'];
 const VALID_DIFFICULTIES = ['easy', 'medium', 'hard'];
-const VALID_SUBJECTS = ['数学', '物理', '化学', '英语'];
+const VALID_SUBJECTS = ['数学', '物理', '化学', '英语', '地理'];
 
 export async function POST(request: NextRequest) {
   try {

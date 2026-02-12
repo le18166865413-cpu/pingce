@@ -472,6 +472,7 @@ export default function QuestionBankPage() {
                 <option value="物理">物理</option>
                 <option value="化学">化学</option>
                 <option value="英语">英语</option>
+                <option value="地理">地理</option>
               </select>
             </div>
 

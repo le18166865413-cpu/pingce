@@ -22,7 +22,7 @@ function StudentInfoContent() {
   });
   
   const grades = ['高一', '高二', '高三'];
-  const subjects = ['数学', '物理', '化学', '英语'];
+  const subjects = ['数学', '物理', '化学', '英语', '地理'];
   const scoreTypes = ['期中考试', '期末考试', '月考', '模拟考试'];
   
   const handleSubmit = async (e: React.FormEvent) => {
