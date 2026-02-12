@@ -1,0 +1,67 @@
+<svg width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">世界洋流分布示意图（局部）</text>
+  
+  <!-- 海洋背景 -->
+  <rect x="50" y="60" width="600" height="380" fill="#e3f2fd" stroke="#4a90d9" stroke-width="2"/>
+  
+  <!-- 大陆轮廓 -->
+  <path d="M 100 150 Q 200 100 300 120 L 350 150 L 300 180 L 100 180 Z" 
+        fill="#c4a35a" stroke="#8B4513" stroke-width="2"/>
+  <text x="200" y="150" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">大陆</text>
+  
+  <!-- 洋流①：寒流 -->
+  <path d="M 380 200 Q 450 220 500 200" 
+        fill="none" stroke="#00bcd4" stroke-width="4"/>
+  <path d="M 380 200 Q 450 220 500 200" 
+        fill="none" stroke="#80deea" stroke-width="2"/>
+  <circle cx="380" cy="200" r="8" fill="#00bcd4"/>
+  <text x="380" y="180" text-anchor="middle" font-size="12" fill="#00bcd4" font-weight="bold">①</text>
+  <text x="440" y="235" font-size="10" fill="#00bcd4">寒流</text>
+  
+  <!-- 洋流②：暖流 -->
+  <path d="M 520 180 Q 550 120 580 100" 
+        fill="none" stroke="#ff5722" stroke-width="4"/>
+  <path d="M 520 180 Q 550 120 580 100" 
+        fill="none" stroke="#ff8a65" stroke-width="2"/>
+  <circle cx="520" cy="180" r="8" fill="#ff5722"/>
+  <text x="520" y="165" text-anchor="middle" font-size="12" fill="#ff5722" font-weight="bold">②</text>
+  <text x="590" y="130" font-size="10" fill="#ff5722">暖流</text>
+  
+  <!-- 洋流③：寒流 -->
+  <path d="M 350 250 Q 300 300 250 320" 
+        fill="none" stroke="#00bcd4" stroke-width="4"/>
+  <path d="M 350 250 Q 300 300 250 320" 
+        fill="none" stroke="#80deea" stroke-width="2"/>
+  <circle cx="350" cy="250" r="8" fill="#00bcd4"/>
+  <text x="350" y="270" text-anchor="middle" font-size="12" fill="#00bcd4" font-weight="bold">③</text>
+  
+  <!-- 洋流④：暖流 -->
+  <path d="M 200 280 Q 150 220 120 180" 
+        fill="none" stroke="#ff5722" stroke-width="4"/>
+  <path d="M 200 280 Q 150 220 120 180" 
+        fill="none" stroke="#ff8a65" stroke-width="2"/>
+  <circle cx="200" cy="280" r="8" fill="#ff5722"/>
+  <text x="200" y="300" text-anchor="middle" font-size="12" fill="#ff5722" font-weight="bold">④</text>
+  
+  <!-- ②处洋流影响 -->
+  <rect x="480" y="80" width="180" height="70" fill="white" stroke="#ff5722" stroke-width="2"/>
+  <text x="570" y="100" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">②处洋流影响</text>
+  <text x="570" y="120" text-anchor="middle" font-size="11" fill="#dc3545">增温增湿</text>
+  <text x="570" y="138" text-anchor="middle" font-size="11" fill="#333">使沿岸气候更湿润</text>
+  
+  <!-- 渔场标注 -->
+  <rect x="80" y="100" width="150" height="80" fill="#fff3cd" stroke="#ffc107" stroke-width="2"/>
+  <text x="155" y="120" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">渔场位置</text>
+  <text x="155" y="138" text-anchor="middle" font-size="10" fill="#333">寒暖流交汇处</text>
+  <text x="155" y="156" text-anchor="middle" font-size="10" fill="#333">或上升流区</text>
+  <text x="155" y="174" text-anchor="middle" font-size="10" fill="#666">（①或②处）</text>
+  
+  <!-- 指南针 -->
+  <g transform="translate(620, 440)">
+    <circle cx="0" cy="0" r="20" fill="white" stroke="#333" stroke-width="1"/>
+    <path d="M 0 -14 L 4 4 L 0 2 L -4 4 Z" fill="#333"/>
+    <path d="M 0 14 L 4 -4 L 0 -2 L -4 -4 Z" fill="#999"/>
+    <text x="0" y="-17" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">N</text>
+  </g>
+</svg>

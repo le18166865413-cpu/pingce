@@ -1,0 +1,50 @@
+<svg width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">甲河与乙河流域分布图</text>
+  
+  <!-- 地形背景 -->
+  <rect x="50" y="60" width="600" height="380" fill="#e8dcc5" stroke="#8B7355" stroke-width="2"/>
+  
+  <!-- 气候分界线 -->
+  <path d="M 100 350 Q 300 200 500 150" fill="none" stroke="#dc3545" stroke-width="3" stroke-dasharray="10,5"/>
+  <text x="520" y="145" font-size="12" fill="#dc3545" font-weight="bold">干湿分界线</text>
+  
+  <!-- 甲河流域（半干旱地区） -->
+  <g>
+    <path d="M 150 280 Q 200 250 250 280 T 350 260 L 400 300 L 350 340 L 150 340 L 100 300 Z" 
+          fill="#d4a574" stroke="#8B4513" stroke-width="2" fill-opacity="0.6"/>
+    <text x="250" y="320" text-anchor="middle" font-size="14" fill="#333" font-weight="bold">甲河流域</text>
+    <text x="250" y="340" text-anchor="middle" font-size="11" fill="#666">半干旱地区</text>
+    
+    <!-- 甲河支流 -->
+    <path d="M 120 300 Q 180 280 250 290 Q 300 300 380 290" 
+          fill="none" stroke="#4a90d9" stroke-width="3"/>
+  </g>
+  
+  <!-- 乙河流域（湿润地区） -->
+  <g>
+    <path d="M 450 180 Q 500 150 550 180 L 580 250 L 550 320 L 450 320 L 420 250 Z" 
+          fill="#90EE90" stroke="#228B22" stroke-width="2" fill-opacity="0.6"/>
+    <text x="500" y="280" text-anchor="middle" font-size="14" fill="#333" font-weight="bold">乙河流域</text>
+    <text x="500" y="300" text-anchor="middle" font-size="11" fill="#666">湿润地区</text>
+    
+    <!-- 乙河支流 -->
+    <path d="M 460 220 Q 500 200 540 220 Q 560 250 550 280" 
+          fill="none" stroke="#4a90d9" stroke-width="4"/>
+  </g>
+  
+  <!-- 降水对比 -->
+  <rect x="80" y="380" width="120" height="50" fill="#fff9c4" stroke="#ffc107" stroke-width="1"/>
+  <text x="140" y="400" text-anchor="middle" font-size="11" fill="#333">甲河流域</text>
+  <text x="140" y="418" text-anchor="middle" font-size="11" fill="#666">年降水量&lt;400mm</text>
+  
+  <rect x="500" y="380" width="120" height="50" fill="#c8e6c9" stroke="#4caf50" stroke-width="1"/>
+  <text x="560" y="400" text-anchor="middle" font-size="11" fill="#333">乙河流域</text>
+  <text x="560" y="418" text-anchor="middle" font-size="11" fill="#666">年降水量&gt;800mm</text>
+  
+  <!-- 水文特征对比 -->
+  <rect x="220" y="80" width="260" height="70" fill="white" stroke="#333" stroke-width="1"/>
+  <text x="350" y="100" text-anchor="middle" font-size="13" fill="#333" font-weight="bold">水文特征对比</text>
+  <text x="350" y="120" text-anchor="middle" font-size="11" fill="#dc3545">甲河：流量小、季节变化大</text>
+  <text x="350" y="138" text-anchor="middle" font-size="11" fill="#28a745">乙河：流量大、季节变化小</text>
+</svg>
