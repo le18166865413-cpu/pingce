@@ -51,110 +51,30 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Difficulty Mode Selection */}
+        {/* 开始评测按钮 */}
         <div className="mb-12">
-          <div className="mb-8 flex items-center gap-3">
+          <div className="mb-8 flex items-center justify-center gap-3">
             <Target className="h-6 w-6 text-blue-600" />
-            <h2 className="text-2xl font-bold text-gray-900">选择评测模式</h2>
+            <h2 className="text-2xl font-bold text-gray-900">开始智能评测</h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {/* 60分基础模式 */}
+          <div className="mx-auto max-w-md">
             <Link
-              href="/student-info?mode=60"
-              className="group relative overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-6 transition-all hover:border-green-400 hover:shadow-lg"
+              href="/student-info"
+              className="group relative overflow-hidden rounded-2xl border-2 border-blue-200 bg-white p-10 text-center transition-all hover:border-blue-400 hover:shadow-xl"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-emerald-600">
-                  <Zap className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-3xl font-bold text-gray-300 group-hover:text-green-400">60</span>
-              </div>
-              <h3 className="mb-2 text-xl font-bold text-gray-900">基础模式</h3>
-              <p className="mb-4 text-sm text-gray-600">适合基础薄弱学生（总分 &lt; 90分）</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-green-500" style={{ width: '62.5%' }} />
-                  <span className="text-xs text-gray-500">简单 62.5%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-yellow-500" style={{ width: '32.5%' }} />
-                  <span className="text-xs text-gray-500">中等 32.5%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-red-500" style={{ width: '5%' }} />
-                  <span className="text-xs text-gray-500">困难 5%</span>
+              <div className="mb-6 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg group-hover:scale-110 transition-transform">
+                  <Zap className="h-10 w-10 text-white" />
                 </div>
               </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-green-600">
-                开始评测
-                <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </div>
-            </Link>
-
-            {/* 90分进阶模式 */}
-            <Link
-              href="/student-info?mode=90"
-              className="group relative overflow-hidden rounded-2xl border-2 border-blue-200 bg-white p-6 transition-all hover:border-blue-400 hover:shadow-lg"
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600">
-                  <TrendingUp className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-3xl font-bold text-blue-200 group-hover:text-blue-400">90</span>
-              </div>
-              <h3 className="mb-2 text-xl font-bold text-gray-900">进阶模式</h3>
-              <p className="mb-4 text-sm text-gray-600">适合中等水平学生（总分 90-120分）</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-green-500" style={{ width: '30%' }} />
-                  <span className="text-xs text-gray-500">简单 30%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-yellow-500" style={{ width: '55%' }} />
-                  <span className="text-xs text-gray-500">中等 55%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-red-500" style={{ width: '15%' }} />
-                  <span className="text-xs text-gray-500">困难 15%</span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-blue-600">
-                开始评测
-                <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </div>
-            </Link>
-
-            {/* 120分挑战模式 */}
-            <Link
-              href="/student-info?mode=120"
-              className="group relative overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-6 transition-all hover:border-purple-400 hover:shadow-lg"
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-pink-600">
-                  <Target className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-3xl font-bold text-gray-300 group-hover:text-purple-400">120</span>
-              </div>
-              <h3 className="mb-2 text-xl font-bold text-gray-900">挑战模式</h3>
-              <p className="mb-4 text-sm text-gray-600">适合优秀学生（总分 120分以上）</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-green-500" style={{ width: '12.5%' }} />
-                  <span className="text-xs text-gray-500">简单 12.5%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-yellow-500" style={{ width: '57.5%' }} />
-                  <span className="text-xs text-gray-500">中等 57.5%</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-700">
-                  <div className="h-1.5 flex-1 rounded-full bg-red-500" style={{ width: '30%' }} />
-                  <span className="text-xs text-gray-500">困难 30%</span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center text-sm font-medium text-purple-600">
-                开始评测
-                <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <h3 className="mb-3 text-2xl font-bold text-gray-900">开始评测</h3>
+              <p className="mb-6 text-gray-600">
+                填写基本信息，系统将根据您的水平自动匹配评测模式
+              </p>
+              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-6 py-3 text-sm font-medium text-blue-600 group-hover:bg-blue-100 transition-colors">
+                立即开始
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
           </div>
