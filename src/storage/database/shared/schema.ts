@@ -118,3 +118,19 @@ export const favoriteQuestions = pgTable("favorite_questions", {
 	index("favorite_questions_student_id_idx").using("btree", table.studentId.asc().nullsLast().op("text_ops")),
 	index("favorite_questions_subject_idx").using("btree", table.subject.asc().nullsLast().op("text_ops")),
 ]);
+
+export const questionImportHistory = pgTable("question_import_history", {
+	id: varchar({ length: 36 }).primaryKey().notNull(),
+	importType: varchar("import_type", { length: 20 }).notNull(),
+	totalQuestions: integer("total_questions").notNull(),
+	insertedCount: integer("inserted_count").notNull(),
+	skippedCount: integer("skipped_count").notNull().default(0),
+	failedCount: integer("failed_count").notNull().default(0),
+	fileName: varchar("file_name", { length: 255 }),
+	source: varchar({ length: 50 }),
+	notes: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("import_history_created_at_idx").using("btree", table.createdAt.desc().nullsLast().op("text_ops")),
+	index("import_history_type_idx").using("btree", table.importType.asc().nullsLast().op("text_ops")),
+]);
