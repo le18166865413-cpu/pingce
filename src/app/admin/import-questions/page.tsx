@@ -220,7 +220,9 @@ export default function ImportQuestionsPage() {
     try {
       setGenerating(true);
       setGeneratedQuestions([]);
+      setImportResult(null);
 
+      console.log('开始生成英语题目...');
       const response = await fetch('/api/questions/generate-english', {
         method: 'POST',
         headers: {
@@ -240,20 +242,25 @@ export default function ImportQuestionsPage() {
       }
 
       const result = await response.json();
+      console.log('生成结果:', result);
 
-      if (result.success) {
+      if (result.success && result.questions && result.questions.length > 0) {
         setGeneratedQuestions(result.questions);
         setImportResult({
           success: true,
-          message: `成功生成 ${result.questions.length} 道题目`,
-          inserted: result.questions.length,
+          message: `成功生成 ${result.questions.length} 道题目，正在导入...`,
+          inserted: 0,
           total: result.questions.length,
         });
 
         // 自动导入生成的题目
+        console.log('开始导入题目...');
         await performImport(result.questions);
+      } else {
+        throw new Error('生成的题目数量为0');
       }
     } catch (error: any) {
+      console.error('生成或导入失败:', error);
       setImportResult({
         success: false,
         message: `生成失败: ${error.message}`,
