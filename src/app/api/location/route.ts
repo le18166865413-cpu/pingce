@@ -5,10 +5,10 @@ export async function GET(request: NextRequest) {
     // 获取客户端IP地址
     const forwarded = request.headers.get('x-forwarded-for');
     const realIp = request.headers.get('x-real-ip');
-    const ip = forwarded?.split(',')[0] || realIp || '127.0.0.1';
+    const ip = forwarded?.split(',')[0]?.trim() || realIp || '127.0.0.1';
 
     // 如果是本地IP，返回空数据
-    if (ip === '127.0.0.1' || ip === 'localhost' || ip === '::1') {
+    if (ip === '127.0.0.1' || ip === 'localhost' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
       return NextResponse.json({
         success: true,
         data: {
@@ -16,15 +16,20 @@ export async function GET(request: NextRequest) {
           country: '',
           province: '',
           city: '',
+          message: '本地IP，无法定位'
         }
       });
     }
+
+    console.log('获取位置信息，IP:', ip);
 
     // 使用免费的IP地理位置查询服务
     const response = await fetch(`http://ip-api.com/json/${ip}?lang=zh-CN`, {
       next: { revalidate: 3600 } // 缓存1小时
     });
     const data = await response.json();
+
+    console.log('IP查询结果:', JSON.stringify(data));
 
     if (data.status === 'success') {
       // 映射省份名称到我们的标准省份列表
@@ -63,12 +68,46 @@ export async function GET(request: NextRequest) {
         '香港': '香港',
         '澳门': '澳门',
         '台湾': '台湾',
+        'Beijing': '北京',
+        'Shanghai': '上海',
+        'Tianjin': '天津',
+        'Chongqing': '重庆',
+        'Zhejiang': '浙江',
+        'Jiangsu': '江苏',
+        'Guangdong': '广东',
+        'Shandong': '山东',
+        'Henan': '河南',
+        'Sichuan': '四川',
+        'Hubei': '湖北',
+        'Hunan': '湖南',
+        'Hebei': '河北',
+        'Fujian': '福建',
+        'Anhui': '安徽',
+        'Liaoning': '辽宁',
+        'Heilongjiang': '黑龙江',
+        'Jiangxi': '江西',
+        'Shaanxi': '陕西',
+        'Shanxi': '山西',
+        'Guangxi': '广西',
+        'Yunnan': '云南',
+        'Guizhou': '贵州',
+        'Jilin': '吉林',
+        'Gansu': '甘肃',
+        'Ningxia': '宁夏',
+        'Xinjiang': '新疆',
+        'Inner Mongolia': '内蒙古',
+        'Tibet': '西藏',
+        'Hainan': '海南',
+        'Qinghai': '青海',
       };
 
-      let province = data.regionName || data.region;
+      let province = data.regionName || data.region || '';
+      console.log('原始省份名称:', province);
+
       // 映射到标准省份名称
       if (province && provinceMap[province]) {
         province = provinceMap[province];
+        console.log('映射后省份:', province);
       }
 
       return NextResponse.json({
@@ -89,6 +128,7 @@ export async function GET(request: NextRequest) {
           country: '',
           province: '',
           city: '',
+          message: '定位失败: ' + (data.message || '未知错误')
         }
       });
     }
@@ -102,6 +142,7 @@ export async function GET(request: NextRequest) {
         country: '',
         province: '',
         city: '',
+        message: '服务异常'
       }
     });
   }

@@ -10,6 +10,7 @@ function StudentInfoContent() {
   const mode = searchParams.get('mode') || '60';
   
   const [loading, setLoading] = useState(false);
+  const [locationInfo, setLocationInfo] = useState<{ip: string, message?: string} | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     grade: '',
@@ -28,13 +29,32 @@ function StudentInfoContent() {
         const response = await fetch('/api/location');
         const result = await response.json();
         
+        console.log('定位API返回:', result);
+        
         if (result.success && result.data.province) {
           setFormData(prev => ({
             ...prev,
             province: result.data.province,
           }));
           
-          console.log('自动定位省份:', result.data.province);
+          setLocationInfo({
+            ip: result.data.ip,
+            message: result.data.message
+          });
+          
+          console.log('自动定位省份:', result.data.province, 'IP:', result.data.ip);
+          
+          // 在控制台显示详细信息
+          if (result.data.message) {
+            console.log('定位消息:', result.data.message);
+          }
+        } else if (result.data.message) {
+          // 即使没有定位到省份，也保存消息
+          setLocationInfo({
+            ip: result.data.ip,
+            message: result.data.message
+          });
+          console.log('定位消息:', result.data.message);
         }
       } catch (error) {
         console.error('获取位置失败:', error);
@@ -222,9 +242,28 @@ function StudentInfoContent() {
                       <MapPin className="h-4 w-4 text-blue-600" />
                       省份
                     </div>
-                    {formData.province && (
-                      <span className="text-xs text-green-600 font-normal">已自动定位</span>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {formData.province && (
+                        <span className="text-xs text-green-600 font-normal">已自动定位</span>
+                      )}
+                      {locationInfo && locationInfo.message && (
+                        <span className="text-xs text-gray-500 font-normal">({locationInfo.message})</span>
+                      )}
+                      {locationInfo && locationInfo.ip && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleChange('province', '');
+                            handleChange('city', '');
+                            setLocationInfo(null);
+                          }}
+                          className="text-xs text-red-500 hover:text-red-700 font-normal underline"
+                          title={`当前IP: ${locationInfo.ip}`}
+                        >
+                          清除定位
+                        </button>
+                      )}
+                    </div>
                   </label>
                   <select
                     value={formData.province}
