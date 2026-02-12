@@ -118,6 +118,11 @@ export class QuestionManager {
 
     return result?.count || 0;
   }
+
+  async getQuestionsBySubject(subject: string): Promise<any[]> {
+    const db = await getDb();
+    return db.select().from(questions).where(eq(questions.subject, subject));
+  }
 }
 
 export const questionManager = new QuestionManager();
