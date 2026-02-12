@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { LLMClient, Config } from 'coze-coding-dev-sdk';
 
+interface Question {
+  id: string;
+  question_number: number;
+  content: string;
+}
+
+interface ImageInfo {
+  id: string;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { questions, existingImages } = await request.json();
@@ -24,11 +34,11 @@ export async function POST(request: NextRequest) {
   "summary": "统计信息"
 }`;
 
-    const questionsText = questions.map(q => 
+    const questionsText = questions.map((q: Question) =>
       `ID: ${q.id}, 题目编号: ${q.question_number}, 内容: ${q.content}`
     ).join('\n');
 
-    const existingImagesText = existingImages.map(img => img.id).join(', ');
+    const existingImagesText = existingImages.map((img: ImageInfo) => img.id).join(', ');
 
     const userPrompt = `请分析以下地理题目，判断哪些需要配图：
 
@@ -39,7 +49,7 @@ ${questionsText}
 
 请输出JSON格式结果。`;
 
-    const messages = [
+    const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
       { role: "system", content: systemPrompt },
       { role: "user", content: userPrompt }
     ];
