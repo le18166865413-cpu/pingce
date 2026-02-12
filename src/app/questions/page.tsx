@@ -34,6 +34,7 @@ export default function QuestionsPage() {
   const [selectedSubject, setSelectedSubject] = useState<string>('全部');
   const [selectedCategory, setSelectedCategory] = useState<string>('全部');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('全部');
+  const [selectedTag, setSelectedTag] = useState<string>('全部');
   const [searchQuery, setSearchQuery] = useState('');
   const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -88,6 +89,7 @@ export default function QuestionsPage() {
       if (selectedSubject !== '全部') params.append('subject', selectedSubject);
       if (selectedCategory !== '全部') params.append('category', selectedCategory);
       if (selectedDifficulty !== '全部') params.append('difficulty', selectedDifficulty);
+      if (selectedTag !== '全部') params.append('tag', selectedTag);
       if (searchQuery) params.append('search', searchQuery);
 
       const response = await fetch(`/api/questions?${params.toString()}`);
@@ -107,7 +109,7 @@ export default function QuestionsPage() {
   // 初始加载和筛选变化时重新加载
   useEffect(() => {
     loadQuestions();
-  }, [selectedSubject, selectedCategory, selectedDifficulty, searchQuery]);
+  }, [selectedSubject, selectedCategory, selectedDifficulty, selectedTag, searchQuery]);
 
   // 当科目改变时，重置知识点选择
   useEffect(() => {
@@ -271,7 +273,7 @@ export default function QuestionsPage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         {/* Filters */}
         <div className="mb-6 rounded-xl border bg-white p-4 shadow-sm">
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-5">
             {/* Search */}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -327,6 +329,21 @@ export default function QuestionsPage() {
                 <option value="easy">简单</option>
                 <option value="medium">中等</option>
                 <option value="hard">困难</option>
+              </select>
+            </div>
+
+            {/* Tag Filter */}
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-gray-400" />
+              <select
+                value={selectedTag}
+                onChange={(e) => setSelectedTag(e.target.value)}
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              >
+                <option value="全部">全部标签</option>
+                <option value="real">真题</option>
+                <option value="simulation">模拟</option>
+                <option value="practice">练习</option>
               </select>
             </div>
           </div>

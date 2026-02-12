@@ -40,6 +40,7 @@ interface Answer {
   difficulty: string;
   score: string;
   earnedScore: string;
+  questionTag?: string;
 }
 
 interface Assessment {
@@ -324,6 +325,44 @@ function ReportContent() {
                         <div className="mt-2 h-1.5 rounded-full bg-gray-200">
                           <div
                             className={`h-1.5 rounded-full ${diffColors[diff]}`}
+                            style={{ width: `${rate}%` }}
+                          />
+                        </div>
+                        <div className="mt-1 text-xs text-gray-600">{rate}% 正确率</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 题目标签分析 */}
+              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+                <h4 className="mb-3 text-sm font-semibold text-gray-900">题目类型得分分析</h4>
+                <div className="grid grid-cols-3 gap-4">
+                  {(['real', 'simulation', 'practice'] as const).map((tag) => {
+                    const tagAnswers = answers.filter(a => a.questionTag === tag);
+                    const correct = tagAnswers.filter(a => a.isCorrect).length;
+                    const rate = tagAnswers.length > 0 ? Math.round((correct / tagAnswers.length) * 100) : 0;
+                    const earned = tagAnswers.reduce((sum, a) => sum + parseFloat(a.earnedScore), 0);
+                    const total = tagAnswers.reduce((sum, a) => sum + parseFloat(a.score), 0);
+
+                    const tagLabels = { real: '真题', simulation: '模拟题', practice: '练习题' };
+                    const tagColors = {
+                      real: 'bg-red-500',
+                      simulation: 'bg-blue-500',
+                      practice: 'bg-gray-500'
+                    };
+
+                    return (
+                      <div key={tag} className="rounded-lg bg-white p-3 border">
+                        <div className="text-xs text-gray-500 mb-2">{tagLabels[tag]}</div>
+                        <div className="text-2xl font-bold text-gray-900">{correct}/{tagAnswers.length}</div>
+                        <div className="text-xs text-gray-600 mt-1">
+                          {earned.toFixed(1)}/{total.toFixed(1)}分
+                        </div>
+                        <div className="mt-2 h-1.5 rounded-full bg-gray-200">
+                          <div
+                            className={`h-1.5 rounded-full ${tagColors[tag]}`}
                             style={{ width: `${rate}%` }}
                           />
                         </div>

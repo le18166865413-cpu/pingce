@@ -9,6 +9,7 @@ export async function GET(request: NextRequest) {
     const subject = searchParams.get('subject');
     const category = searchParams.get('category');
     const difficulty = searchParams.get('difficulty');
+    const tag = searchParams.get('tag');
     const search = searchParams.get('search');
     const limit = parseInt(searchParams.get('limit') || '100');
     const skip = parseInt(searchParams.get('skip') || '0');
@@ -22,6 +23,9 @@ export async function GET(request: NextRequest) {
     }
     if (difficulty && difficulty !== '全部') {
       filters.difficulty = difficulty;
+    }
+    if (tag && tag !== '全部') {
+      filters.questionTag = tag;
     }
 
     const questions = await questionManager.getQuestions({

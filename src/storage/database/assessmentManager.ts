@@ -27,6 +27,7 @@ export interface AssessmentAnswer {
   difficulty: string;
   score: string;
   earnedScore: string;
+  questionTag?: string;
   createdAt: string;
 }
 
@@ -137,14 +138,23 @@ export class AssessmentManager {
   }
 
   /**
-   * 获取评测的答题记录
+   * 获取评测的答题记录（包含题目标签）
    */
   async getAnswersByAssessmentId(assessmentId: string): Promise<AssessmentAnswer[]> {
     const db = await getDb();
-    const answers = await db.select().from(assessmentAnswers).where(eq(assessmentAnswers.assessmentId, assessmentId));
+    const answers = await db
+      .select({
+        ...assessmentAnswers,
+        questionTag: questions.questionTag,
+      })
+      .from(assessmentAnswers)
+      .leftJoin(questions, eq(assessmentAnswers.questionId, questions.id))
+      .where(eq(assessmentAnswers.assessmentId, assessmentId));
+
     // 类型转换：处理可能的 null 值
     return answers.map(r => ({
       ...r,
+      questionTag: r.questionTag || 'practice',
       createdAt: r.createdAt || new Date().toISOString(),
     }));
   }

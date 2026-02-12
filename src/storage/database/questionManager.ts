@@ -48,6 +48,9 @@ export class QuestionManager {
     if (filters.subject !== undefined) {
       conditions.push(eq(questions.subject, filters.subject));
     }
+    if (filters.questionTag !== undefined) {
+      conditions.push(eq(questions.questionTag, filters.questionTag));
+    }
     if (filters.imageUrl !== undefined && filters.imageUrl !== null) {
       conditions.push(eq(questions.imageUrl, filters.imageUrl));
     }
