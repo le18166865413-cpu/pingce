@@ -11,7 +11,7 @@ export interface Question {
   content: string;
   options: string[];
   difficulty: 'easy' | 'medium' | 'hard';
-  score: number;
+  score: string;  // 数据库中是 numeric 类型，映射为 string
   category: string;
   questionNumber: number;
 }

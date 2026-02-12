@@ -64,7 +64,24 @@ async function adjustSubjectScores(subject: string) {
 
   for (const question of questions) {
     const oldScore = parseFloat(question.score);
-    const range = standard[question.difficulty as keyof typeof standard];
+    const standard = STANDARD_SCORES[subject as keyof typeof STANDARD_SCORES];
+
+    // 获取难度对应的分值范围
+    let range: { min: number; max: number };
+    switch (question.difficulty) {
+      case 'easy':
+        range = standard.easy;
+        break;
+      case 'medium':
+        range = standard.medium;
+        break;
+      case 'hard':
+        range = standard.hard;
+        break;
+      default:
+        continue;
+    }
+
     const newScore = getRandomScore(range.min, range.max);
 
     // 如果分值在范围内，跳过

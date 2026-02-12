@@ -120,7 +120,7 @@ export class WrongQuestionManager {
         )
       );
 
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   /**
@@ -183,7 +183,7 @@ export class WrongQuestionManager {
         count: count(),
       })
       .from(wrongQuestions)
-      .where(and([sql`${wrongQuestions.resolvedAt} IS NULL`]))
+      .where(sql`${wrongQuestions.resolvedAt} IS NULL`)
       .groupBy(wrongQuestions.subject);
 
     const bySubject: Record<string, number> = {};
@@ -198,7 +198,7 @@ export class WrongQuestionManager {
         count: count(),
       })
       .from(wrongQuestions)
-      .where(and([sql`${wrongQuestions.resolvedAt} IS NULL`]))
+      .where(sql`${wrongQuestions.resolvedAt} IS NULL`)
       .groupBy(wrongQuestions.difficulty);
 
     const byDifficulty: Record<string, number> = {};
@@ -213,7 +213,7 @@ export class WrongQuestionManager {
         count: count(),
       })
       .from(wrongQuestions)
-      .where(and([sql`${wrongQuestions.resolvedAt} IS NULL`]))
+      .where(sql`${wrongQuestions.resolvedAt} IS NULL`)
       .groupBy(wrongQuestions.category)
       .orderBy(desc(count()))
       .limit(10);
@@ -287,7 +287,7 @@ export class WrongQuestionManager {
       .delete(favoriteQuestions)
       .where(eq(favoriteQuestions.questionId, questionId));
 
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   /**

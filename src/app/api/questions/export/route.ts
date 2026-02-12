@@ -16,10 +16,14 @@ export async function GET(request: NextRequest) {
 
     const questionManager = new QuestionManager();
     const questions = await questionManager.getQuestions({
-      subject,
-      category,
-      difficulty,
-      questionTag: tag as any,
+      skip: 0,
+      limit: 10000,
+      filters: {
+        subject,
+        category,
+        difficulty,
+        questionTag: tag as any,
+      },
     });
 
     // 转换为导出格式

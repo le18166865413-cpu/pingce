@@ -144,7 +144,16 @@ export class AssessmentManager {
     const db = await getDb();
     const answers = await db
       .select({
-        ...assessmentAnswers,
+        id: assessmentAnswers.id,
+        assessmentId: assessmentAnswers.assessmentId,
+        questionId: assessmentAnswers.questionId,
+        userAnswer: assessmentAnswers.userAnswer,
+        isCorrect: assessmentAnswers.isCorrect,
+        category: assessmentAnswers.category,
+        difficulty: assessmentAnswers.difficulty,
+        score: assessmentAnswers.score,
+        earnedScore: assessmentAnswers.earnedScore,
+        createdAt: assessmentAnswers.createdAt,
         questionTag: questions.questionTag,
       })
       .from(assessmentAnswers)
@@ -153,8 +162,16 @@ export class AssessmentManager {
 
     // 类型转换：处理可能的 null 值
     return answers.map(r => ({
-      ...r,
-      questionTag: r.questionTag || 'practice',
+      id: r.id,
+      assessmentId: r.assessmentId,
+      questionId: r.questionId,
+      userAnswer: r.userAnswer,
+      isCorrect: r.isCorrect,
+      category: r.category,
+      difficulty: r.difficulty,
+      score: r.score,
+      earnedScore: r.earnedScore,
+      questionTag: (r.questionTag as any) || 'practice',
       createdAt: r.createdAt || new Date().toISOString(),
     }));
   }
