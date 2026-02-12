@@ -122,7 +122,7 @@ export class IntelligentQuestionAllocator {
     issues.push(...hardAllocation.issues);
 
     // 4. 计算总分
-    const totalScore = selected.reduce((sum, q) => sum + q.score, 0);
+    const totalScore = selected.reduce((sum, q) => sum + parseFloat(q.score), 0);
 
     // 5. 精细调整（确保总分准确）
     const finalSelection = this.fineTuneScore(selected, targetScore, issues);
@@ -140,22 +140,22 @@ export class IntelligentQuestionAllocator {
     const actualDistribution = {
       easy: {
         count: finalSelection.filter(q => q.difficulty === 'easy').length,
-        score: finalSelection.filter(q => q.difficulty === 'easy').reduce((sum, q) => sum + q.score, 0),
+        score: finalSelection.filter(q => q.difficulty === 'easy').reduce((sum, q) => sum + parseFloat(q.score), 0),
         targetScore: targetEasyScore,
       },
       medium: {
         count: finalSelection.filter(q => q.difficulty === 'medium').length,
-        score: finalSelection.filter(q => q.difficulty === 'medium').reduce((sum, q) => sum + q.score, 0),
+        score: finalSelection.filter(q => q.difficulty === 'medium').reduce((sum, q) => sum + parseFloat(q.score), 0),
         targetScore: targetMediumScore,
       },
       hard: {
         count: finalSelection.filter(q => q.difficulty === 'hard').length,
-        score: finalSelection.filter(q => q.difficulty === 'hard').reduce((sum, q) => sum + q.score, 0),
+        score: finalSelection.filter(q => q.difficulty === 'hard').reduce((sum, q) => sum + parseFloat(q.score), 0),
         targetScore: targetHardScore,
       },
     };
 
-    const finalTotalScore = finalSelection.reduce((sum, q) => sum + q.score, 0);
+    const finalTotalScore = finalSelection.reduce((sum, q) => sum + parseFloat(q.score), 0);
 
     return {
       selectedQuestions: finalSelection,
@@ -203,7 +203,7 @@ export class IntelligentQuestionAllocator {
       // 选择分值最合适的题目
       const bestQuestion = this.selectBestQuestion(availableQuestions, targetScore - currentScore, scoreRange);
       selected.push(bestQuestion);
-      currentScore += bestQuestion.score;
+      currentScore += parseFloat(bestQuestion.score);
 
       categoryIndex++;
     }
@@ -213,9 +213,9 @@ export class IntelligentQuestionAllocator {
       const remainingQuestions = questions.filter(q => !selected.includes(q));
 
       for (const q of remainingQuestions) {
-        if (currentScore + q.score <= targetScore * (1 + tolerance)) {
+        if (currentScore + parseFloat(q.score) <= targetScore * (1 + tolerance)) {
           selected.push(q);
-          currentScore += q.score;
+          currentScore += parseFloat(q.score);
 
           if (currentScore >= targetScore * (1 - tolerance)) {
             break;
@@ -247,17 +247,24 @@ export class IntelligentQuestionAllocator {
 
     // 如果剩余分数很小，选择最小分值的题目
     if (remainingScore <= minScore) {
-      const minScoreQuestions = questions.filter(q => q.score === minScore);
+      const minScoreQuestions = questions.filter(q => parseFloat(q.score) === minScore);
       if (minScoreQuestions.length > 0) {
         return minScoreQuestions[Math.floor(Math.random() * minScoreQuestions.length)];
       }
     }
 
     // 否则选择分值最接近剩余分数的题目
-    const sortedByScore = [...questions].sort((a, b) => Math.abs(a.score - remainingScore) - Math.abs(b.score - remainingScore));
+    const sortedByScore = [...questions].sort((a, b) => {
+      const scoreA = parseFloat(a.score);
+      const scoreB = parseFloat(b.score);
+      return Math.abs(scoreA - remainingScore) - Math.abs(scoreB - remainingScore);
+    });
 
     // 确保选择的题目分值在合理范围内
-    const suitableQuestions = sortedByScore.filter(q => q.score >= minScore && q.score <= maxScore);
+    const suitableQuestions = sortedByScore.filter(q => {
+      const score = parseFloat(q.score);
+      return score >= minScore && score <= maxScore;
+    });
 
     if (suitableQuestions.length > 0) {
       return suitableQuestions[0];
@@ -271,7 +278,7 @@ export class IntelligentQuestionAllocator {
    * 精细调整分值
    */
   private fineTuneScore(questions: Question[], targetScore: number, issues: string[]): Question[] {
-    let currentScore = questions.reduce((sum, q) => sum + q.score, 0);
+    let currentScore = questions.reduce((sum, q) => sum + parseFloat(q.score), 0);
     const tolerance = 1; // 允许1分的误差
 
     // 如果总分已经达标，直接返回
@@ -295,10 +302,13 @@ export class IntelligentQuestionAllocator {
         // 找到一个简单的题目，尝试替换
         for (let i = 0; i < questions.length; i++) {
           if (questions[i].difficulty === 'easy') {
-            const mediumQuestion = mediumQuestions.find(mq => mq.score - questions[i].score <= maxGain && !questions.includes(mq));
+            const mediumQuestion = mediumQuestions.find(mq =>
+              parseFloat(mq.score) - parseFloat(questions[i].score) <= maxGain && !questions.includes(mq)
+            );
             if (mediumQuestion) {
+              const oldScore = parseFloat(questions[i].score);
               questions[i] = mediumQuestion;
-              currentScore += mediumQuestion.score - questions[i].score;
+              currentScore += parseFloat(mediumQuestion.score) - oldScore;
               break;
             }
           }
@@ -316,10 +326,11 @@ export class IntelligentQuestionAllocator {
         // 找一个更小的题目
         const currentCategory = questions[i].category;
         const sameCategoryQuestions = questions.filter(q => q.category === currentCategory);
-        const smallerQuestion = sameCategoryQuestions.find(q => q.score < questions[i].score);
+        const smallerQuestion = sameCategoryQuestions.find(q => parseFloat(q.score) < parseFloat(questions[i].score));
 
         if (smallerQuestion) {
-          currentScore -= questions[i].score - smallerQuestion.score;
+          const oldScore = parseFloat(questions[i].score);
+          currentScore -= oldScore - parseFloat(smallerQuestion.score);
           questions[i] = smallerQuestion;
 
           if (Math.abs(currentScore - targetScore) <= tolerance) break;
