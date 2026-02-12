@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, Suspense } from 'react';
+import { useState, Suspense, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BookOpen, ArrowRight, User, GraduationCap, MapPin, Building2, Award } from 'lucide-react';
 
@@ -20,6 +20,29 @@ function StudentInfoContent() {
     recentScore: '',
     scoreType: '期中考试',
   });
+
+  // 页面加载时自动获取省份
+  useEffect(() => {
+    const fetchLocation = async () => {
+      try {
+        const response = await fetch('/api/location');
+        const result = await response.json();
+        
+        if (result.success && result.data.province) {
+          setFormData(prev => ({
+            ...prev,
+            province: result.data.province,
+          }));
+          
+          console.log('自动定位省份:', result.data.province);
+        }
+      } catch (error) {
+        console.error('获取位置失败:', error);
+      }
+    };
+
+    fetchLocation();
+  }, []);
   
   const grades = ['高一', '高二', '高三'];
   const subjects = ['数学', '物理', '化学', '英语', '地理'];
@@ -194,9 +217,14 @@ function StudentInfoContent() {
               {/* 省市 */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                    <MapPin className="h-4 w-4 text-blue-600" />
-                    省份
+                  <label className="flex items-center justify-between text-sm font-medium text-gray-700 mb-2">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-blue-600" />
+                      省份
+                    </div>
+                    {formData.province && (
+                      <span className="text-xs text-green-600 font-normal">已自动定位</span>
+                    )}
                   </label>
                   <select
                     value={formData.province}

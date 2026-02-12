@@ -1,0 +1,108 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  try {
+    // 获取客户端IP地址
+    const forwarded = request.headers.get('x-forwarded-for');
+    const realIp = request.headers.get('x-real-ip');
+    const ip = forwarded?.split(',')[0] || realIp || '127.0.0.1';
+
+    // 如果是本地IP，返回空数据
+    if (ip === '127.0.0.1' || ip === 'localhost' || ip === '::1') {
+      return NextResponse.json({
+        success: true,
+        data: {
+          ip: ip,
+          country: '',
+          province: '',
+          city: '',
+        }
+      });
+    }
+
+    // 使用免费的IP地理位置查询服务
+    const response = await fetch(`http://ip-api.com/json/${ip}?lang=zh-CN`, {
+      next: { revalidate: 3600 } // 缓存1小时
+    });
+    const data = await response.json();
+
+    if (data.status === 'success') {
+      // 映射省份名称到我们的标准省份列表
+      const provinceMap: Record<string, string> = {
+        '北京市': '北京',
+        '上海市': '上海',
+        '天津市': '天津',
+        '重庆市': '重庆',
+        '河北省': '河北',
+        '山西省': '山西',
+        '内蒙古自治区': '内蒙古',
+        '辽宁省': '辽宁',
+        '吉林省': '吉林',
+        '黑龙江省': '黑龙江',
+        '江苏省': '江苏',
+        '浙江省': '浙江',
+        '安徽省': '安徽',
+        '福建省': '福建',
+        '江西省': '江西',
+        '山东省': '山东',
+        '河南省': '河南',
+        '湖北省': '湖北',
+        '湖南省': '湖南',
+        '广东省': '广东',
+        '广西壮族自治区': '广西',
+        '海南省': '海南',
+        '四川省': '四川',
+        '贵州省': '贵州',
+        '云南省': '云南',
+        '西藏自治区': '西藏',
+        '陕西省': '陕西',
+        '甘肃省': '甘肃',
+        '青海省': '青海',
+        '宁夏回族自治区': '宁夏',
+        '新疆维吾尔自治区': '新疆',
+        '香港': '香港',
+        '澳门': '澳门',
+        '台湾': '台湾',
+      };
+
+      let province = data.regionName || data.region;
+      // 映射到标准省份名称
+      if (province && provinceMap[province]) {
+        province = provinceMap[province];
+      }
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          ip: data.query,
+          country: data.country,
+          province: province,
+          city: data.city,
+        }
+      });
+    } else {
+      // 如果查询失败，返回成功但为空的数据
+      return NextResponse.json({
+        success: true,
+        data: {
+          ip: ip,
+          country: '',
+          province: '',
+          city: '',
+        }
+      });
+    }
+  } catch (error) {
+    console.error('Error getting location:', error);
+    // 返回成功但为空的数据，避免前端报错
+    return NextResponse.json({
+      success: true,
+      data: {
+        ip: '',
+        country: '',
+        province: '',
+        city: '',
+      }
+    });
+  }
+}
