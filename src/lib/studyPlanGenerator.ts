@@ -342,6 +342,7 @@ export class StudyPlanGenerator {
 
   /**
    * 创建学习阶段
+   * 每个阶段周期为2周（14天），根据剩余天数动态计算阶段数量
    */
   private createStages(
     daysToGaokao: number,
@@ -350,35 +351,54 @@ export class StudyPlanGenerator {
     config: any
   ): StudyStage[] {
     const stages: StudyStage[] = [];
+    const stageLengthDays = 14; // 每个阶段14天
 
-    // 根据剩余天数划分阶段
-    if (daysToGaokao <= 30) {
-      // 紧急冲刺期：1个阶段
-      stages.push(this.createStage(1, daysToGaokao, priorities.slice(0, 3), '冲刺阶段', 'high'));
-    } else if (daysToGaokao <= 60) {
-      // 短期提升期：2个阶段
-      const stage1Days = Math.floor(daysToGaokao * 0.6);
-      const stage2Days = daysToGaokao - stage1Days;
-      stages.push(this.createStage(1, stage1Days, priorities.slice(0, 4), '巩固基础', 'high'));
-      stages.push(this.createStage(2, stage2Days, priorities.slice(4, 8), '强化提升', 'medium'));
-    } else if (daysToGaokao <= 120) {
-      // 中期规划期：3个阶段
-      const stage1Days = Math.floor(daysToGaokao * 0.4);
-      const stage2Days = Math.floor(daysToGaokao * 0.35);
-      const stage3Days = daysToGaokao - stage1Days - stage2Days;
-      stages.push(this.createStage(1, stage1Days, priorities.slice(0, 3), '夯实基础', 'high'));
-      stages.push(this.createStage(2, stage2Days, priorities.slice(3, 7), '重点突破', 'high'));
-      stages.push(this.createStage(3, stage3Days, priorities.slice(7, 10), '综合提升', 'medium'));
-    } else {
-      // 长期规划期：4个阶段
-      const stage1Days = Math.floor(daysToGaokao * 0.25);
-      const stage2Days = Math.floor(daysToGaokao * 0.25);
-      const stage3Days = Math.floor(daysToGaokao * 0.25);
-      const stage4Days = daysToGaokao - stage1Days - stage2Days - stage3Days;
-      stages.push(this.createStage(1, stage1Days, priorities.slice(0, 2), '基础入门', 'high'));
-      stages.push(this.createStage(2, stage2Days, priorities.slice(2, 5), '核心巩固', 'high'));
-      stages.push(this.createStage(3, stage3Days, priorities.slice(5, 8), '能力提升', 'medium'));
-      stages.push(this.createStage(4, stage4Days, priorities.slice(8, 11), '冲刺强化', 'medium'));
+    // 计算阶段数量（向上取整）
+    const totalStages = Math.ceil(daysToGaokao / stageLengthDays);
+
+    // 生成每个阶段
+    for (let stageNum = 1; stageNum <= totalStages; stageNum++) {
+      // 计算当前阶段的天数（最后一个阶段可能不满14天）
+      const stageDays = stageNum === totalStages
+        ? daysToGaokao - (totalStages - 1) * stageLengthDays
+        : stageLengthDays;
+
+      // 根据阶段进度分配知识点
+      // 前期（前40%）：基础和优先级高的知识点
+      // 中期（40%-70%）：中等难度知识点
+      // 后期（30%）：综合提升和冲刺
+      const stageProgress = stageNum / totalStages;
+      let stageName = '';
+      let stagePriority: 'high' | 'medium' | 'low' = 'high';
+
+      // 计算该阶段需要学习的知识点范围
+      const categoriesPerStage = Math.ceil(priorities.length / totalStages);
+      const startIndex = (stageNum - 1) * categoriesPerStage;
+      const endIndex = Math.min(startIndex + categoriesPerStage, priorities.length);
+      const stagePriorities = priorities.slice(startIndex, endIndex);
+
+      // 确定阶段名称和优先级
+      if (stageProgress <= 0.3) {
+        stageName = `基础夯实阶段 ${stageNum}`;
+        stagePriority = 'high';
+      } else if (stageProgress <= 0.6) {
+        stageName = `能力提升阶段 ${stageNum}`;
+        stagePriority = 'high';
+      } else if (stageProgress <= 0.8) {
+        stageName = `重点突破阶段 ${stageNum}`;
+        stagePriority = 'medium';
+      } else {
+        stageName = `冲刺强化阶段 ${stageNum}`;
+        stagePriority = 'medium';
+      }
+
+      // 如果是最后一阶段，改为冲刺
+      if (stageNum === totalStages) {
+        stageName = '最终冲刺阶段';
+        stagePriority = 'high';
+      }
+
+      stages.push(this.createStage(stageNum, stageDays, stagePriorities, stageName, stagePriority));
     }
 
     // 计算每个阶段的起止日期
