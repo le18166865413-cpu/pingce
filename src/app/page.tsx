@@ -14,7 +14,7 @@ export default function Home() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600">
                 <BookOpen className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-gray-900">高考数学评测</span>
+              <span className="text-xl font-bold text-gray-900">高考智能评测</span>
             </div>
             <nav className="flex flex-wrap gap-3 sm:gap-6">
               <Link href="/question-bank" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
@@ -23,10 +23,7 @@ export default function Home() {
               <Link href="/questions" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
                 练习
               </Link>
-              <Link href="#" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
-                练习记录
-              </Link>
-              <Link href="#" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
+              <Link href="/assessment-history" className="text-xs sm:text-sm font-medium text-gray-600 hover:text-blue-600">
                 学习报告
               </Link>
             </nav>
@@ -38,13 +35,13 @@ export default function Home() {
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-16 text-center">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            高考数学
+            高考
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
               智能评测
             </span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            覆盖 250 个核心考点，三种难度模式精准定位薄弱环节
+            覆盖数学、物理、化学、英语四大学科，精准定位薄弱环节
           </p>
         </div>
 
