@@ -20,21 +20,19 @@ async function generateQuestionBatch(
 ): Promise<any[]> {
   const { count, category, difficulty } = batchConfig;
 
-  const prompt = `你是一位专业的高考英语题目出题专家。请根据以下要求生成 ${count} 道英语单项选择题：
+  const prompt = `你是一位专业的高考英语题目出题专家。请根据以下要求生成 ${count} 道英语选择题：
 
 **分类**: ${category}
 **难度**: ${difficulty} (easy表示基础简单，medium表示中等偏难，hard表示困难复杂)
 
 要求：
 1. 每道题必须包含完整的题干和4个选项（A、B、C、D）
-2. **必须是单选题**：四个选项中只有一个正确答案
-3. 正确答案必须合理且符合语法规则
-4. 提供详细的解题思路和知识点讲解
-5. 标注涉及的知识点
-6. 题目质量要符合高考英语标准
-7. 确保题意清晰、无歧义
-8. 选项设置要有迷惑性，符合高考出题规律
-9. **避免生成多选题或判断题**
+2. 正确答案必须合理且符合语法规则
+3. 提供详细的解题思路和知识点讲解
+4. 标注涉及的知识点
+5. 题目质量要符合高考英语标准
+6. 确保题意清晰、无歧义
+7. 选项设置要有迷惑性，符合高考出题规律
 
 请严格按照以下JSON格式输出（必须是有效的JSON数组，不要包含任何其他文字）：
 
@@ -42,7 +40,7 @@ async function generateQuestionBatch(
   {
     "content": "题干内容（英文）",
     "options": ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
-    "correctAnswer": "正确答案（只能是'A'、'B'、'C'或'D'中的一个）",
+    "correctAnswer": "正确答案（如'A'）",
     "difficulty": "${difficulty}",
     "category": "${category}",
     "explanation": "详细的解析说明（中文）",
@@ -50,11 +48,7 @@ async function generateQuestionBatch(
   }
 ]
 
-注意：
-1. 只输出JSON数组，不要添加任何额外的说明或文字
-2. correctAnswer 字段必须是单个字母 'A'、'B'、'C' 或 'D'
-3. 确保每道题只有一个正确答案
-4. 所有题目都是单选题，不是多选题`;
+注意：只输出JSON数组，不要添加任何额外的说明或文字。`;
 
   try {
     const response = await client.invoke([
@@ -128,28 +122,13 @@ export async function POST(request: NextRequest) {
     let allQuestions: any[] = [];
     let generationTasks: Array<{ category: string; difficulty: string; count: number }> = [];
 
-    // 如果指定了分类和难度，只生成指定数量
+    // 如果指定了分类和难度
     if (category && difficulty) {
-      const batches = Math.ceil(count / batchSize);
-      for (let i = 0; i < batches; i++) {
-        const currentBatchSize = Math.min(batchSize, count - i * batchSize);
-        const batchConfig = {
-          count: currentBatchSize,
-          category,
-          difficulty,
-        };
-
-        console.log(`正在生成第 ${i + 1}/${batches} 批次: ${category} - ${difficulty} (${currentBatchSize}题)`);
-
-        const batchQuestions = await generateQuestionBatch(client, batchConfig);
-        allQuestions.push(...batchQuestions);
-
-        console.log(`  - 已生成 ${allQuestions.length}/${count} 题`);
-
-        if (i < batches - 1) {
-          await new Promise(resolve => setTimeout(resolve, 1000));
-        }
-      }
+      generationTasks.push({
+        category,
+        difficulty,
+        count: Math.ceil(count / batchSize) * batchSize, // 确保整批
+      });
     } else {
       // 否则按比例分配到不同分类和难度
       // 难度分布: easy 40%, medium 40%, hard 20%
@@ -163,99 +142,56 @@ export async function POST(request: NextRequest) {
       const mediumCategories = CATEGORIES.slice(categoriesPerDifficulty, categoriesPerDifficulty * 2);
       const hardCategories = CATEGORIES.slice(categoriesPerDifficulty * 2);
 
-      // 计算每个分类应该生成的题目数
-      const easyPerCategory = Math.ceil(easyCount / easyCategories.length);
-      const mediumPerCategory = Math.ceil(mediumCount / mediumCategories.length);
-      const hardPerCategory = Math.ceil(hardCount / hardCategories.length);
-
       // 生成 easy 难度的题目
-      for (let i = 0; i < easyCategories.length && allQuestions.length < easyCount; i++) {
-        const cat = easyCategories[i];
-        const remaining = easyCount - allQuestions.filter(q => q.difficulty === 'easy').length;
-        const catCount = Math.min(remaining, easyPerCategory);
-
-        if (catCount > 0) {
-          const batches = Math.ceil(catCount / batchSize);
-          for (let j = 0; j < batches && allQuestions.filter(q => q.difficulty === 'easy').length < easyCount; j++) {
-            const currentBatchSize = Math.min(batchSize, catCount - j * batchSize);
-            const batchConfig = {
-              count: currentBatchSize,
-              category: cat,
-              difficulty: 'easy',
-            };
-
-            console.log(`正在生成 easy 批次 ${i + 1}/${easyCategories.length}: ${cat} (${currentBatchSize}题)`);
-
-            const batchQuestions = await generateQuestionBatch(client, batchConfig);
-            allQuestions.push(...batchQuestions);
-
-            console.log(`  - 已生成 ${allQuestions.length} 题`);
-
-            if (j < batches - 1) {
-              await new Promise(resolve => setTimeout(resolve, 1000));
-            }
-          }
-        }
-      }
+      easyCategories.forEach(cat => {
+        const catCount = Math.ceil(easyCount / easyCategories.length / batchSize) * batchSize;
+        generationTasks.push({ category: cat, difficulty: 'easy', count: catCount });
+      });
 
       // 生成 medium 难度的题目
-      for (let i = 0; i < mediumCategories.length && allQuestions.filter(q => q.difficulty === 'medium').length < mediumCount; i++) {
-        const cat = mediumCategories[i];
-        const remaining = mediumCount - allQuestions.filter(q => q.difficulty === 'medium').length;
-        const catCount = Math.min(remaining, mediumPerCategory);
+      mediumCategories.forEach(cat => {
+        const catCount = Math.ceil(mediumCount / mediumCategories.length / batchSize) * batchSize;
+        generationTasks.push({ category: cat, difficulty: 'medium', count: catCount });
+      });
 
-        if (catCount > 0) {
-          const batches = Math.ceil(catCount / batchSize);
-          for (let j = 0; j < batches && allQuestions.filter(q => q.difficulty === 'medium').length < mediumCount; j++) {
-            const currentBatchSize = Math.min(batchSize, catCount - j * batchSize);
-            const batchConfig = {
-              count: currentBatchSize,
-              category: cat,
-              difficulty: 'medium',
-            };
+      // 生成 hard 难度的题目
+      hardCategories.forEach(cat => {
+        const catCount = Math.ceil(hardCount / hardCategories.length / batchSize) * batchSize;
+        generationTasks.push({ category: cat, difficulty: 'hard', count: catCount });
+      });
+    }
 
-            console.log(`正在生成 medium 批次 ${i + 1}/${mediumCategories.length}: ${cat} (${currentBatchSize}题)`);
+    console.log(`开始生成 ${generationTasks.length} 批次题目...`);
 
-            const batchQuestions = await generateQuestionBatch(client, batchConfig);
-            allQuestions.push(...batchQuestions);
+    // 逐批生成题目
+    for (let i = 0; i < generationTasks.length; i++) {
+      const task = generationTasks[i];
+      const batches = Math.ceil(task.count / batchSize);
 
-            console.log(`  - 已生成 ${allQuestions.length} 题`);
+      console.log(`正在生成第 ${i + 1}/${generationTasks.length} 批次: ${task.category} - ${task.difficulty} (${task.count}题)`);
 
-            if (j < batches - 1) {
-              await new Promise(resolve => setTimeout(resolve, 1000));
-            }
-          }
+      for (let j = 0; j < batches; j++) {
+        const currentBatchSize = Math.min(batchSize, task.count - j * batchSize);
+        const batchConfig = {
+          count: currentBatchSize,
+          category: task.category,
+          difficulty: task.difficulty,
+        };
+
+        const batchQuestions = await generateQuestionBatch(client, batchConfig);
+        allQuestions.push(...batchQuestions);
+
+        console.log(`  - 已生成 ${allQuestions.length}/${count} 题`);
+
+        // 避免过快请求
+        if (j < batches - 1) {
+          await new Promise(resolve => setTimeout(resolve, 1000));
         }
       }
 
-      // 生成 hard 难度的题目
-      for (let i = 0; i < hardCategories.length && allQuestions.filter(q => q.difficulty === 'hard').length < hardCount; i++) {
-        const cat = hardCategories[i];
-        const remaining = hardCount - allQuestions.filter(q => q.difficulty === 'hard').length;
-        const catCount = Math.min(remaining, hardPerCategory);
-
-        if (catCount > 0) {
-          const batches = Math.ceil(catCount / batchSize);
-          for (let j = 0; j < batches && allQuestions.filter(q => q.difficulty === 'hard').length < hardCount; j++) {
-            const currentBatchSize = Math.min(batchSize, catCount - j * batchSize);
-            const batchConfig = {
-              count: currentBatchSize,
-              category: cat,
-              difficulty: 'hard',
-            };
-
-            console.log(`正在生成 hard 批次 ${i + 1}/${hardCategories.length}: ${cat} (${currentBatchSize}题)`);
-
-            const batchQuestions = await generateQuestionBatch(client, batchConfig);
-            allQuestions.push(...batchQuestions);
-
-            console.log(`  - 已生成 ${allQuestions.length} 题`);
-
-            if (j < batches - 1) {
-              await new Promise(resolve => setTimeout(resolve, 1000));
-            }
-          }
-        }
+      // 批次之间稍作延迟
+      if (i < generationTasks.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
       }
     }
 
