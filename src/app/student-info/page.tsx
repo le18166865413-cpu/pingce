@@ -62,6 +62,13 @@ function StudentInfoContent() {
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // 验证必填字段
+    if (!formData.name || !formData.grade) {
+      alert('请填写姓名和年级');
+      return;
+    }
+    
     setLoading(true);
     
     try {
@@ -137,22 +144,27 @@ function StudentInfoContent() {
               
               {/* 年级 */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-3">
                   <GraduationCap className="h-4 w-4 text-blue-600" />
                   年级
                   <span className="text-red-500">*</span>
                 </label>
-                <select
-                  value={formData.grade}
-                  onChange={(e) => handleChange('grade', e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                  required
-                >
-                  <option value="">请选择年级</option>
-                  {grades.map(grade => (
-                    <option key={grade} value={grade}>{grade}</option>
+                <div className="flex gap-3">
+                  {grades.map((grade) => (
+                    <button
+                      key={grade}
+                      type="button"
+                      onClick={() => handleChange('grade', grade)}
+                      className={`flex-1 min-w-[100px] px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                        formData.grade === grade
+                          ? 'bg-blue-600 text-white border-2 border-blue-600'
+                          : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-blue-300 hover:bg-blue-50'
+                      }`}
+                    >
+                      {grade}
+                    </button>
                   ))}
-                </select>
+                </div>
               </div>
               
               {/* 科目 */}
