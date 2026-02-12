@@ -23,15 +23,20 @@ export async function GET(request: NextRequest) {
 
     console.log('获取位置信息，IP:', ip);
 
-    // 使用免费的IP地理位置查询服务
-    const response = await fetch(`http://ip-api.com/json/${ip}?lang=zh-CN`, {
+    // 使用淘宝IP查询接口（更准确）
+    const response = await fetch(`https://ip.taobao.com/outGetIpInfo?ip=${ip}&accessKey=alibaba-inc`, {
       next: { revalidate: 3600 } // 缓存1小时
     });
     const data = await response.json();
 
     console.log('IP查询结果:', JSON.stringify(data));
 
-    if (data.status === 'success') {
+    if (data.code === 0 && data.data) {
+      // 淘宝API返回的数据结构
+      const country = data.data.country || '';
+      const region = data.data.region || ''; // 省份
+      const city = data.data.city || ''; // 城市
+
       // 映射省份名称到我们的标准省份列表
       const provinceMap: Record<string, string> = {
         '北京市': '北京',
@@ -101,10 +106,10 @@ export async function GET(request: NextRequest) {
         'Qinghai': '青海',
       };
 
-      let province = data.regionName || data.region || '';
-      console.log('原始省份名称:', province);
+      console.log('原始省份名称:', region);
 
       // 映射到标准省份名称
+      let province = region;
       if (province && provinceMap[province]) {
         province = provinceMap[province];
         console.log('映射后省份:', province);
@@ -113,10 +118,10 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         success: true,
         data: {
-          ip: data.query,
-          country: data.country,
+          ip: ip,
+          country: country,
           province: province,
-          city: data.city,
+          city: city,
         }
       });
     } else {
@@ -128,7 +133,7 @@ export async function GET(request: NextRequest) {
           country: '',
           province: '',
           city: '',
-          message: '定位失败: ' + (data.message || '未知错误')
+          message: '定位失败: ' + (data.msg || '未知错误')
         }
       });
     }
