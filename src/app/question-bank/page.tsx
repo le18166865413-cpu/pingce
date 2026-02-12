@@ -15,6 +15,7 @@ import {
   CheckCircle,
   AlertCircle,
   Upload,
+  Download,
 } from 'lucide-react';
 
 interface SubjectStats {
@@ -95,6 +96,34 @@ export default function QuestionBankPage() {
       console.error('加载题库失败:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const exportQuestions = async () => {
+    try {
+      const params = new URLSearchParams();
+      if (selectedSubject !== 'all') params.append('subject', selectedSubject);
+      if (selectedCategory !== 'all') params.append('category', selectedCategory);
+      if (selectedDifficulty !== 'all') params.append('difficulty', selectedDifficulty);
+
+      const response = await fetch(`/api/questions/export?${params.toString()}`);
+      if (response.ok) {
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `questions-export-${Date.now()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      } else {
+        const error = await response.json();
+        alert(`导出失败: ${error.error}`);
+      }
+    } catch (error) {
+      console.error('导出题目失败:', error);
+      alert('导出失败，请重试');
     }
   };
 
@@ -215,13 +244,22 @@ export default function QuestionBankPage() {
                 </div>
               </div>
             </div>
-            <button
-              onClick={() => router.push('/admin/import-questions')}
-              className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
-              <Upload className="h-4 w-4" />
-              导入题目
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={exportQuestions}
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <Download className="h-4 w-4" />
+                导出题目
+              </button>
+              <button
+                onClick={() => router.push('/admin/import-questions')}
+                className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                <Upload className="h-4 w-4" />
+                导入题目
+              </button>
+            </div>
           </div>
         </div>
       </header>
