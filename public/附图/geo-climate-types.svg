@@ -1,0 +1,74 @@
+<svg width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#fafafa"/>
+  <text x="350" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">四种气候类型气温和降水特点</text>
+  
+  <!-- 表格背景 -->
+  <rect x="50" y="60" width="600" height="400" fill="white" stroke="#333" stroke-width="2"/>
+  
+  <!-- 表头 -->
+  <rect x="50" y="60" width="600" height="50" fill="#4a90d9"/>
+  <text x="200" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">城市</text>
+  <text x="350" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">气候类型</text>
+  <text x="550" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">气温和降水特点</text>
+  
+  <!-- 第一行：罗马 - 地中海气候 -->
+  <g transform="translate(0, 110)">
+    <rect x="50" y="0" width="600" height="80" fill="#fff9e6"/>
+    <line x1="50" y1="0" x2="650" y2="0" stroke="#ddd" stroke-width="1"/>
+    <text x="200" y="45" text-anchor="middle" font-size="15" fill="#333">罗马</text>
+    <text x="350" y="35" text-anchor="middle" font-size="14" fill="#d68910" font-weight="bold">地中海气候</text>
+    <text x="350" y="55" text-anchor="middle" font-size="11" fill="#666">(Csa)</text>
+    <text x="550" y="30" text-anchor="middle" font-size="13" fill="#333">夏季炎热干燥</text>
+    <text x="550" y="50" text-anchor="middle" font-size="13" fill="#333">冬季温和多雨</text>
+    <text x="550" y="70" text-anchor="middle" font-size="11" fill="#666">雨热不同期</text>
+  </g>
+  
+  <!-- 第二行：伦敦 - 温带海洋性气候 -->
+  <g transform="translate(0, 190)">
+    <rect x="50" y="0" width="600" height="80" fill="#e8f8f5"/>
+    <line x1="50" y1="0" x2="650" y2="0" stroke="#ddd" stroke-width="1"/>
+    <text x="200" y="45" text-anchor="middle" font-size="15" fill="#333">伦敦</text>
+    <text x="350" y="35" text-anchor="middle" font-size="14" fill="#1e8449" font-weight="bold">温带海洋性气候</text>
+    <text x="350" y="55" text-anchor="middle" font-size="11" fill="#666">(Cfb)</text>
+    <text x="550" y="30" text-anchor="middle" font-size="13" fill="#333">全年温和湿润</text>
+    <text x="550" y="50" text-anchor="middle" font-size="13" fill="#333">降水季节分配均匀</text>
+    <text x="550" y="70" text-anchor="middle" font-size="11" fill="#666">年温差小</text>
+  </g>
+  
+  <!-- 第三行：孟买 - 热带季风气候 -->
+  <g transform="translate(0, 270)">
+    <rect x="50" y="0" width="600" height="80" fill="#fff0f5"/>
+    <line x1="50" y1="0" x2="650" y2="0" stroke="#ddd" stroke-width="1"/>
+    <text x="200" y="45" text-anchor="middle" font-size="15" fill="#333">孟买</text>
+    <text x="350" y="35" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="bold">热带季风气候</text>
+    <text x="350" y="55" text-anchor="middle" font-size="11" fill="#666">(Am)</text>
+    <text x="550" y="30" text-anchor="middle" font-size="13" fill="#333">全年高温</text>
+    <text x="550" y="50" text-anchor="middle" font-size="13" fill="#333">雨季降水极多</text>
+    <text x="550" y="70" text-anchor="middle" font-size="11" fill="#666">干季降水稀少</text>
+  </g>
+  
+  <!-- 第四行：北京 - 温带季风气候 -->
+  <g transform="translate(0, 350)">
+    <rect x="50" y="0" width="600" height="80" fill="#f0e6ff"/>
+    <line x1="50" y1="0" x2="650" y2="0" stroke="#ddd" stroke-width="1"/>
+    <text x="200" y="45" text-anchor="middle" font-size="15" fill="#333">北京</text>
+    <text x="350" y="35" text-anchor="middle" font-size="14" fill="#6c3483" font-weight="bold">温带季风气候</text>
+    <text x="350" y="55" text-anchor="middle" font-size="11" fill="#666">(Dwa)</text>
+    <text x="550" y="30" text-anchor="middle" font-size="13" fill="#333">夏季高温多雨</text>
+    <text x="550" y="50" text-anchor="middle" font-size="13" fill="#333">冬季寒冷干燥</text>
+    <text x="550" y="70" text-anchor="middle" font-size="11" fill="#666">雨热同期</text>
+  </g>
+  
+  <!-- 边框线 -->
+  <line x1="50" y1="110" x2="650" y2="110" stroke="#333" stroke-width="1"/>
+  <line x1="50" y1="190" x2="650" y2="190" stroke="#333" stroke-width="1"/>
+  <line x1="50" y1="270" x2="650" y2="270" stroke="#333" stroke-width="1"/>
+  <line x1="50" y1="350" x2="650" y2="350" stroke="#333" stroke-width="1"/>
+  <line x1="50" y1="430" x2="650" y2="430" stroke="#333" stroke-width="1"/>
+  
+  <line x1="275" y1="60" x2="275" y2="460" stroke="#333" stroke-width="1"/>
+  <line x1="450" y1="60" x2="450" y2="460" stroke="#333" stroke-width="1"/>
+  
+  <!-- 底部说明 -->
+  <text x="350" y="485" text-anchor="middle" font-size="11" fill="#666">注：A-热带、B-干旱、C-温带、D-冷带气候；s-夏干、w-冬干、f-湿润、m-季风、a-夏季炎热</text>
+</svg>
