@@ -1,0 +1,66 @@
+<svg width="600" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">理想气体p-V图（循环过程）</text>
+  
+  <!-- 坐标轴 -->
+  <line x1="80" y1="420" x2="560" y2="420" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="420" x2="80" y2="60" stroke="#333" stroke-width="2"/>
+  
+  <!-- 坐标轴标签 -->
+  <text x="570" y="425" font-size="14" fill="#333" font-weight="bold">V</text>
+  <text x="60" y="50" font-size="14" fill="#333" font-weight="bold">p</text>
+  
+  <!-- 箭头 -->
+  <path d="M 555 415 L 560 420 L 555 425" stroke="#333" stroke-width="2"/>
+  <path d="M 85 65 L 80 60 L 75 65" stroke="#333" stroke-width="2"/>
+  
+  <!-- 状态点A -->
+  <circle cx="200" cy="300" r="6" fill="#007bff"/>
+  <text x="200" y="285" text-anchor="middle" font-size="14" fill="#007bff" font-weight="bold">A</text>
+  
+  <!-- 状态点B -->
+  <circle cx="450" cy="300" r="6" fill="#28a745"/>
+  <text x="450" y="285" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">B</text>
+  
+  <!-- 状态点C -->
+  <circle cx="450" cy="100" r="6" fill="#ffc107"/>
+  <text x="450" y="85" text-anchor="middle" font-size="14" fill="#ffc107" font-weight="bold">C</text>
+  
+  <!-- AB线段（等压膨胀） -->
+  <line x1="200" y1="300" x2="450" y2="300" stroke="#007bff" stroke-width="3"/>
+  <text x="325" y="290" text-anchor="middle" font-size="10" fill="#007bff">等压膨胀</text>
+  
+  <!-- BC线段（等容升压） -->
+  <line x1="450" y1="300" x2="450" y2="100" stroke="#28a745" stroke-width="3"/>
+  <text x="470" y="200" font-size="10" fill="#28a745">等容升压</text>
+  
+  <!-- CA线段（等温压缩） -->
+  <path d="M 450 100 Q 350 120 200 300" 
+        fill="none" stroke="#ffc107" stroke-width="3"/>
+  <text x="300" y="150" font-size="10" fill="#ffc107">等温压缩</text>
+  
+  <!-- 循环方向箭头 -->
+  <defs>
+    <marker id="cycleArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <path d="M 300 300 A 50 20 0 0 1 350 290" fill="none" stroke="#333" stroke-width="2" marker-end="url(#cycleArrow)"/>
+  
+  <!-- 刻度标注 -->
+  <text x="80" y="440" text-anchor="middle" font-size="10" fill="#666">0</text>
+  <text x="200" y="440" text-anchor="middle" font-size="10" fill="#666">V₁</text>
+  <text x="450" y="440" text-anchor="middle" font-size="10" fill="#666">V₂</text>
+  
+  <text x="65" y="300" text-anchor="end" font-size="10" fill="#666">p₁</text>
+  <text x="65" y="100" text-anchor="end" font-size="10" fill="#666">p₂</text>
+  
+  <!-- 说明 -->
+  <rect x="100" y="60" width="220" height="100" fill="#f8f9fa" stroke="#333" stroke-width="1"/>
+  <text x="210" y="80" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">循环过程</text>
+  <text x="110" y="100" font-size="11" fill="#666">A→B：等压膨胀</text>
+  <text x="110" y="118" font-size="11" fill="#666">B→C：等容升压</text>
+  <text x="110" y="136" font-size="11" fill="#666">C→A：等温压缩</text>
+  <text x="110" y="154" font-size="11" fill="#dc3545">对外做功 W &gt; 吸热 Q</text>
+</svg>

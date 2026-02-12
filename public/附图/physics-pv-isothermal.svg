@@ -1,0 +1,46 @@
+<svg width="600" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">理想气体p-V图（等温线）</text>
+  
+  <!-- 坐标轴 -->
+  <line x1="80" y1="420" x2="560" y2="420" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="420" x2="80" y2="60" stroke="#333" stroke-width="2"/>
+  
+  <!-- 坐标轴标签 -->
+  <text x="570" y="425" font-size="14" fill="#333" font-weight="bold">V</text>
+  <text x="60" y="50" font-size="14" fill="#333" font-weight="bold">p</text>
+  
+  <!-- 箭头 -->
+  <path d="M 555 415 L 560 420 L 555 425" stroke="#333" stroke-width="2"/>
+  <path d="M 85 65 L 80 60 L 75 65" stroke="#333" stroke-width="2"/>
+  
+  <!-- p-V关系线（双曲线 - 等温线） -->
+  <path d="M 120 350 Q 150 300 180 250 T 250 180 T 350 130 T 500 100" 
+        fill="none" stroke="#dc3545" stroke-width="3"/>
+  
+  <!-- 状态点A -->
+  <circle cx="180" cy="250" r="6" fill="#007bff"/>
+  <text x="180" y="235" text-anchor="middle" font-size="14" fill="#007bff" font-weight="bold">A</text>
+  
+  <!-- 状态点B -->
+  <circle cx="400" cy="125" r="6" fill="#28a745"/>
+  <text x="400" y="110" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">B</text>
+  
+  <!-- 刻度标注 -->
+  <text x="80" y="440" text-anchor="middle" font-size="10" fill="#666">0</text>
+  <text x="180" y="440" text-anchor="middle" font-size="10" fill="#666">V₁</text>
+  <text x="400" y="440" text-anchor="middle" font-size="10" fill="#666">V₂</text>
+  
+  <text x="65" y="250" text-anchor="end" font-size="10" fill="#666">p₁</text>
+  <text x="65" y="125" text-anchor="end" font-size="10" fill="#666">p₂</text>
+  
+  <!-- 等温线标注 -->
+  <text x="320" y="150" font-size="12" fill="#dc3545" font-weight="bold">pV = 常数</text>
+  
+  <!-- 说明 -->
+  <rect x="100" y="60" width="200" height="85" fill="#f8f9fa" stroke="#333" stroke-width="1"/>
+  <text x="200" y="80" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">等温过程</text>
+  <text x="110" y="100" font-size="11" fill="#666">T保持不变</text>
+  <text x="110" y="118" font-size="11" fill="#666">从A到B：体积增大，压强减小</text>
+  <text x="110" y="136" font-size="11" fill="#666">p₁V₁ = p₂V₂</text>
+</svg>

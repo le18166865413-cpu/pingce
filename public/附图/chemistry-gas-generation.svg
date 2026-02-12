@@ -1,0 +1,46 @@
+<svg width="600" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">气体制取装置</text>
+  
+  <!-- 铁架台 -->
+  <rect x="80" y="150" width="15" height="300" fill="#8B7355" stroke="#333" stroke-width="2"/>
+  <rect x="50" y="440" width="80" height="10" fill="#8B7355" stroke="#333" stroke-width="2"/>
+  <rect x="85" y="250" width="10" height="80" fill="#8B7355" stroke="#333" stroke-width="2"/>
+  
+  <!-- 酒精灯 -->
+  <rect x="150" y="380" width="40" height="50" fill="none" stroke="#333" stroke-width="2"/>
+  <ellipse cx="170" cy="375" rx="20" ry="8" fill="#333"/>
+  <text x="170" y="410" text-anchor="middle" font-size="10" fill="#333">酒精灯</text>
+  
+  <!-- 火焰 -->
+  <ellipse cx="170" cy="360" rx="8" ry="20" fill="#ff6b6b" fill-opacity="0.6"/>
+  <ellipse cx="170" cy="355" rx="4" ry="12" fill="#ffc107" fill-opacity="0.8"/>
+  
+  <!-- 反应容器（试管） -->
+  <rect x="150" y="200" width="30" height="150" fill="#e3f2fd" stroke="#333" stroke-width="2" rx="15"/>
+  <text x="165" y="280" text-anchor="middle" font-size="11" fill="#333">反应物</text>
+  
+  <!-- 橡胶塞 -->
+  <rect x="145" y="180" width="40" height="25" fill="#333"/>
+  
+  <!-- 导气管 -->
+  <line x1="165" y1="180" x2="165" y2="100" stroke="#333" stroke-width="3"/>
+  <line x1="165" y1="100" x2="350" y2="100" stroke="#333" stroke-width="3"/>
+  
+  <!-- 收集装置（集气瓶） -->
+  <rect x="380" y="80" width="60" height="120" fill="#e3f2fd" stroke="#333" stroke-width="2"/>
+  <text x="410" y="145" text-anchor="middle" font-size="11" fill="#333">集气瓶</text>
+  
+  <!-- 水槽 -->
+  <rect x="360" y="180" width="120" height="80" fill="#4a90d9" fill-opacity="0.3" stroke="#333" stroke-width="2"/>
+  <text x="420" y="225" text-anchor="middle" font-size="11" fill="#333">水槽</text>
+  
+  <!-- 说明 -->
+  <rect x="100" y="300" width="180" height="120" fill="#f8f9fa" stroke="#333" stroke-width="1"/>
+  <text x="190" y="320" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">装置要点</text>
+  <text x="110" y="340" font-size="10" fill="#666">1. 检查气密性</text>
+  <text x="110" y="358" font-size="10" fill="#666">2. 先预热后加热</text>
+  <text x="110" y="376" font-size="10" fill="#666">3. 导气管末端接近瓶底</text>
+  <text x="110" y="394" font-size="10" fill="#666">4. 长进短出</text>
+  <text x="110" y="412" font-size="10" fill="#28a745">5. 实验结束先撤导管</text>
+</svg>

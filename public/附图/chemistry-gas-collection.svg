@@ -1,0 +1,72 @@
+<svg width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">气体收集装置</text>
+  
+  <!-- 排水集气法 -->
+  <g>
+    <rect x="80" y="150" width="120" height="180" fill="none" stroke="#333" stroke-width="2"/>
+    <text x="140" y="135" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">排水集气法</text>
+    
+    <!-- 集气瓶 -->
+    <rect x="110" y="180" width="60" height="100" fill="#e3f2fd" stroke="#333" stroke-width="2"/>
+    <text x="140" y="235" text-anchor="middle" font-size="10" fill="#333">集气瓶</text>
+    
+    <!-- 导气管 -->
+    <line x1="140" y1="180" x2="140" y2="120" stroke="#333" stroke-width="2"/>
+    <line x1="140" y1="120" x2="80" y2="80" stroke="#333" stroke-width="2"/>
+    
+    <!-- 水 -->
+    <rect x="110" y="230" width="60" height="50" fill="#4a90d9" fill-opacity="0.4"/>
+    
+    <!-- 说明 -->
+    <text x="140" y="310" text-anchor="middle" font-size="10" fill="#666">适用于难溶于水</text>
+    <text x="140" y="325" text-anchor="middle" font-size="10" fill="#666">不与水反应的气体</text>
+  </g>
+  
+  <!-- 向上排空气法 -->
+  <g>
+    <rect x="260" y="150" width="120" height="180" fill="none" stroke="#333" stroke-width="2"/>
+    <text x="320" y="135" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">向上排空气法</text>
+    
+    <!-- 集气瓶 -->
+    <rect x="290" y="180" width="60" height="100" fill="#fff3e0" stroke="#333" stroke-width="2"/>
+    <text x="320" y="235" text-anchor="middle" font-size="10" fill="#333">集气瓶</text>
+    
+    <!-- 导气管 -->
+    <line x1="320" y1="180" x2="320" y2="120" stroke="#333" stroke-width="2"/>
+    <line x1="320" y1="120" x2="280" y2="80" stroke="#333" stroke-width="2"/>
+    
+    <!-- 气体密度指示 -->
+    <text x="320" y="295" text-anchor="middle" font-size="10" fill="#dc3545">ρ气体 > ρ空气</text>
+    
+    <!-- 说明 -->
+    <text x="320" y="315" text-anchor="middle" font-size="10" fill="#666">适用于密度比空气大</text>
+  </g>
+  
+  <!-- 向下排空气法 -->
+  <g>
+    <rect x="440" y="150" width="120" height="180" fill="none" stroke="#333" stroke-width="2"/>
+    <text x="500" y="135" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">向下排空气法</text>
+    
+    <!-- 集气瓶 -->
+    <rect x="470" y="180" width="60" height="100" fill="#e8f5e9" stroke="#333" stroke-width="2"/>
+    <text x="500" y="235" text-anchor="middle" font-size="10" fill="#333">集气瓶</text>
+    
+    <!-- 导气管 -->
+    <line x1="500" y1="280" x2="500" y2="340" stroke="#333" stroke-width="2"/>
+    <line x1="500" y1="340" x2="460" y2="380" stroke="#333" stroke-width="2"/>
+    
+    <!-- 气体密度指示 -->
+    <text x="500" y="295" text-anchor="middle" font-size="10" fill="#28a745">ρ气体 < ρ空气</text>
+    
+    <!-- 说明 -->
+    <text x="500" y="315" text-anchor="middle" font-size="10" fill="#666">适用于密度比空气小</text>
+  </g>
+  
+  <!-- 底部说明 -->
+  <rect x="100" y="370" width="500" height="100" fill="#f8f9fa" stroke="#333" stroke-width="1"/>
+  <text x="350" y="390" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">选择原则</text>
+  <text x="120" y="410" font-size="11" fill="#666">1. 排水集气法：O₂、H₂、N₂、CO、CH₄、NO等（难溶于水）</text>
+  <text x="120" y="430" font-size="11" fill="#666">2. 向上排空气法：CO₂、Cl₂、HCl、SO₂、NO₂等（密度大）</text>
+  <text x="120" y="450" font-size="11" fill="#666">3. 向下排空气法：H₂、NH₃、CH₄、He等（密度小）</text>
+</svg>
