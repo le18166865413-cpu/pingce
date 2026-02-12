@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "geo-001",
+      "questionNumber": 1,
+      "content": "地球表面昼夜交替产生的原因是",
+      "options": [
+        "地球自转",
+        "地球公转",
+        "地球形状",
+        "太阳运动"
+      ],
+      "difficulty": "easy",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-002",
+      "questionNumber": 2,
+      "content": "下列关于地球圈层结构的叙述，正确的是",
+      "options": [
+        "地壳和地核之间的圈层是地幔",
+        "岩石圈包括地壳和上地幔的顶部",
+        "软流层位于地壳底部",
+        "地核是唯一呈液态的圈层"
+      ],
+      "difficulty": "easy",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-003",
+      "questionNumber": 3,
+      "content": "下列图中，表示北半球反气旋的是",
+      "options": [
+        "（图A）",
+        "（图B）",
+        "（图C）",
+        "（图D）"
+      ],
+      "difficulty": "easy",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "B",
+      "questionTag": "simulation",
+      "year": "2023",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-004",
+      "questionNumber": 4,
+      "content": "形成沙尘暴的主要自然原因是",
+      "options": [
+        "植被破坏",
+        "过度开垦",
+        "大风天气",
+        "气候干旱"
+      ],
+      "difficulty": "easy",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-005",
+      "questionNumber": 5,
+      "content": "某地理学习小组观测到北京时间12点太阳高度角为90°，则该地位于",
+      "options": [
+        "东经90°",
+        "东经120°",
+        "西经90°",
+        "0°经线"
+      ],
+      "difficulty": "medium",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-006",
+      "questionNumber": 6,
+      "content": "下列有关洋流的说法正确的是",
+      "options": [
+        "寒流对沿岸气候有增温增湿的作用",
+        "暖流对沿岸气候有降温减湿的作用",
+        "寒暖流交汇处常常形成渔场",
+        "洋流不能影响海洋的航运"
+      ],
+      "difficulty": "medium",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-007",
+      "questionNumber": 7,
+      "content": "读图分析，图中河流的流向是（根据等高线判断）",
+      "options": [
+        "自西向东",
+        "自东向西",
+        "自南向北",
+        "自北向南"
+      ],
+      "difficulty": "medium",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "simulation",
+      "year": "2023",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-008",
+      "questionNumber": 8,
+      "content": "下列地理现象中，属于大气环流直接形成的是",
+      "options": [
+        "季风",
+        "台风",
+        "海陆风",
+        "山谷风"
+      ],
+      "difficulty": "medium",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-009",
+      "questionNumber": 9,
+      "content": "影响人口分布的主要因素是",
+      "options": [
+        "气候因素",
+        "地形因素",
+        "社会经济因素",
+        "以上都是"
+      ],
+      "difficulty": "easy",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-010",
+      "questionNumber": 10,
+      "content": "我国城市化的主要特点是",
+      "options": [
+        "起步早，水平高",
+        "起步晚，发展快",
+        "城市化水平已超过发达国家",
+        "城市化进程缓慢"
+      ],
+      "difficulty": "easy",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-011",
+      "questionNumber": 11,
+      "content": "下列关于农业区位选择的说法，正确的是",
+      "options": [
+        "自然条件是唯一决定因素",
+        "社会经济因素是唯一决定因素",
+        "应综合考虑自然和社会经济因素",
+        "气候条件是最重要的因素"
+      ],
+      "difficulty": "medium",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-012",
+      "questionNumber": 12,
+      "content": "我国南方地区的主要气候类型是",
+      "options": [
+        "温带季风气候",
+        "温带大陆性气候",
+        "亚热带季风气候",
+        "热带季风气候"
+      ],
+      "difficulty": "easy",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-013",
+      "questionNumber": 13,
+      "content": "下列关于青藏高原的说法正确的是",
+      "options": [
+        "高原上气温比同纬度地区低",
+        "高原上降水比同纬度地区多",
+        "高原上植被以森林为主",
+        "高原上适合种植水稻"
+      ],
+      "difficulty": "medium",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-014",
+      "questionNumber": 14,
+      "content": "GIS（地理信息系统）的基本功能是",
+      "options": [
+        "数据采集与编辑",
+        "数据存储与管理",
+        "空间分析与查询",
+        "以上都是"
+      ],
+      "difficulty": "medium",
+      "category": "地理信息技术",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-015",
+      "questionNumber": 15,
+      "content": "GPS（全球定位系统）的主要功能是",
+      "options": [
+        "采集地理数据",
+        "查询地理信息",
+        "提供位置、速度和时间信息",
+        "进行空间分析"
+      ],
+      "difficulty": "medium",
+      "category": "地理信息技术",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-016",
+      "questionNumber": 16,
+      "content": "下列关于可持续发展理念的说法正确的是",
+      "options": [
+        "经济发展是唯一目标",
+        "生态环境保护应让位于经济发展",
+        "经济发展、社会进步和生态环境保护应协调统一",
+        "可持续发展只适用于发达国家"
+      ],
+      "difficulty": "easy",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-017",
+      "questionNumber": 17,
+      "content": "下列地区中，属于我国生态屏障的是",
+      "options": [
+        "东北平原",
+        "黄土高原",
+        "长江中下游平原",
+        "珠江三角洲"
+      ],
+      "difficulty": "medium",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-018",
+      "questionNumber": 18,
+      "content": "下列关于旅游资源开发的说法，正确的是",
+      "options": [
+        "旅游资源开发越多越好",
+        "开发时应注重保护旅游资源",
+        "旅游资源开发与环境保护无关",
+        "旅游开发不需要考虑文化因素"
+      ],
+      "difficulty": "medium",
+      "category": "旅游地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-019",
+      "questionNumber": 19,
+      "content": "下列关于城市化对地理环境影响的说法，错误的是",
+      "options": [
+        "改变地形地貌",
+        "改变局地气候",
+        "导致生物多样性减少",
+        "不会影响水循环"
+      ],
+      "difficulty": "medium",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-020",
+      "questionNumber": 20,
+      "content": "下列关于工业区位因素的说法，正确的是",
+      "options": [
+        "原料指向型工业应布局在消费市场附近",
+        "市场指向型工业应布局在原料产地附近",
+        "技术指向型工业应布局在科技发达地区",
+        "劳动力指向型工业不需要考虑劳动力数量"
+      ],
+      "difficulty": "hard",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-021",
+      "questionNumber": 21,
+      "content": "读图分析，图中甲乙两地的气候类型分别是（假设甲在北半球中纬度沿海，乙在南半球内陆）",
+      "options": [
+        "地中海气候 温带大陆性气候",
+        "温带海洋性气候 热带草原气候",
+        "温带季风气候 温带大陆性气候",
+        "亚热带季风气候 热带沙漠气候"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "simulation",
+      "year": "2023",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-022",
+      "questionNumber": 22,
+      "content": "下列关于等值线的说法，正确的是",
+      "options": [
+        "同一条等高线上海拔完全相同",
+        "等高线向高处凸出表示山谷",
+        "等温线向低纬凸出表示气温较低",
+        "等压线密集处风力较小"
+      ],
+      "difficulty": "hard",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-023",
+      "questionNumber": 23,
+      "content": "读图分析，图中城市最适宜发展的主导产业是（假设城市位于河谷地带，有丰富矿产资源）",
+      "options": [
+        "服装加工业",
+        "电子工业",
+        "采矿业和冶金工业",
+        "旅游业"
+      ],
+      "difficulty": "hard",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "simulation",
+      "year": "2023",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-024",
+      "questionNumber": 24,
+      "content": "下列关于区域发展差异的说法，正确的是",
+      "options": [
+        "所有区域的经济发展水平相同",
+        "区域差异只体现在自然条件上",
+        "区域差异体现在自然、社会经济、文化等多个方面",
+        "区域差异不利于区域间的合作发展"
+      ],
+      "difficulty": "medium",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-025",
+      "questionNumber": 25,
+      "content": "下列关于城乡规划的说法，正确的是",
+      "options": [
+        "城乡规划只需要考虑经济效益",
+        "城乡规划不需要考虑生态环境",
+        "城乡规划应体现地域特色和文化传承",
+        "城乡规划只适用于大城市"
+      ],
+      "difficulty": "medium",
+      "category": "城乡规划",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-026",
+      "questionNumber": 26,
+      "content": "读图，图中A地年降水量约500mm，B地年降水量约1000mm，两地降水差异的主要原因是",
+      "options": [
+        "纬度位置不同",
+        "海陆位置不同",
+        "地形因素影响",
+        "洋流影响"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "B",
+      "questionTag": "simulation",
+      "year": "2022",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-027",
+      "questionNumber": 27,
+      "content": "下列关于遥感技术的说法，正确的是",
+      "options": [
+        "遥感只能获取可见光信息",
+        "遥感不能用于自然灾害监测",
+        "遥感可以实时获取大范围地表信息",
+        "遥感技术只适用于农业领域"
+      ],
+      "difficulty": "hard",
+      "category": "地理信息技术",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-028",
+      "questionNumber": 28,
+      "content": "下列关于全球气候变化的说法，正确的是",
+      "options": [
+        "全球气候变化只指气温升高",
+        "全球气候变化是人类活动唯一造成的",
+        "全球气候变化会导致极端天气事件增多",
+        "全球气候变化对人类没有影响"
+      ],
+      "difficulty": "hard",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-029",
+      "questionNumber": 29,
+      "content": "读图分析，图中甲河流域位于半干旱地区，乙河流域位于湿润地区，两河流域的水文特征差异明显，其主要差异是",
+      "options": [
+        "甲河流域流量季节变化大，乙河流域流量季节变化小",
+        "甲河流域含沙量小，乙河流域含沙量大",
+        "甲河流域结冰期长，乙河流域结冰期短",
+        "甲河流域汛期在冬季，乙河流域汛期在夏季"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "A",
+      "questionTag": "simulation",
+      "year": "2023",
+      "province": "模拟",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-030",
+      "questionNumber": 30,
+      "content": "下列关于中国自然地理的说法，正确的是",
+      "options": [
+        "我国领土最北端位于海南岛",
+        "我国领土最东端位于新疆",
+        "我国领土最南端位于南沙群岛",
+        "我国领土最西端位于黑龙江"
+      ],
+      "difficulty": "easy",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    }
+  ]
+}

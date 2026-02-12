@@ -58,7 +58,7 @@ export const studyPlans = pgTable("study_plans", {
 
 export const assessmentRecords = pgTable("assessment_records", {
 	id: varchar({ length: 36 }).primaryKey().notNull(),
-	mode: varchar({ length: 20 }).notNull(),
+	mode: varchar({ length: 30 }).notNull(),
 	totalScore: numeric({ precision: 5, scale:  1 }).notNull(),
 	earnedScore: numeric({ precision: 5, scale:  1 }).notNull(),
 	correctCount: integer().notNull(),
