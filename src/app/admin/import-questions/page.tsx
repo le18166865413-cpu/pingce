@@ -12,6 +12,7 @@ import {
   Trash2,
   ArrowLeft,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react';
 
 interface ImportResult {
@@ -23,11 +24,22 @@ interface ImportResult {
 
 export default function ImportQuestionsPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'batch' | 'manual'>('batch');
+  const [activeTab, setActiveTab] = useState<'batch' | 'manual' | 'generate'>('batch');
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState<ImportResult | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [jsonData, setJsonData] = useState('');
+
+  // AI 生成相关状态
+  const [generateForm, setGenerateForm] = useState({
+    count: 400,
+    subject: '英语',
+    category: '',
+    difficulty: '',
+    batchSize: 10,
+  });
+  const [generatedQuestions, setGeneratedQuestions] = useState<any[]>([]);
+  const [generating, setGenerating] = useState(false);
   const [manualForm, setManualForm] = useState({
     questionNumber: 1,
     content: '',
@@ -203,6 +215,56 @@ export default function ImportQuestionsPage() {
     }
   };
 
+  // AI 生成题目
+  const handleGenerate = async () => {
+    try {
+      setGenerating(true);
+      setGeneratedQuestions([]);
+
+      const response = await fetch('/api/questions/generate-english', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          count: generateForm.count,
+          category: generateForm.category || undefined,
+          difficulty: generateForm.difficulty || undefined,
+          batchSize: generateForm.batchSize,
+        }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || '生成失败');
+      }
+
+      const result = await response.json();
+
+      if (result.success) {
+        setGeneratedQuestions(result.questions);
+        setImportResult({
+          success: true,
+          message: `成功生成 ${result.questions.length} 道题目`,
+          inserted: result.questions.length,
+          total: result.questions.length,
+        });
+
+        // 自动导入生成的题目
+        await performImport(result.questions);
+      }
+    } catch (error: any) {
+      setImportResult({
+        success: false,
+        message: `生成失败: ${error.message}`,
+        inserted: 0,
+        total: 0,
+      });
+    } finally {
+      setGenerating(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -325,6 +387,17 @@ export default function ImportQuestionsPage() {
               }`}
             >
               手动录入
+            </button>
+            <button
+              onClick={() => setActiveTab('generate')}
+              className={`px-4 py-3 font-medium transition-colors ${
+                activeTab === 'generate'
+                  ? 'border-b-2 border-blue-600 text-blue-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Sparkles className="mr-1 inline h-4 w-4" />
+              AI 生成
             </button>
           </div>
         </div>
@@ -677,6 +750,205 @@ export default function ImportQuestionsPage() {
                   )}
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* AI 生成 Tab */}
+        {activeTab === 'generate' && (
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-gray-900">
+              <Sparkles className="h-5 w-5 text-blue-600" />
+              AI 生成英语题目
+            </h3>
+
+            <div className="mb-8 rounded-lg border border-blue-200 bg-blue-50 p-4">
+              <div className="flex items-start gap-3">
+                <Sparkles className="mt-0.5 h-5 w-5 text-blue-600 flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-blue-900">智能生成功能</p>
+                  <p className="mt-1 text-sm text-blue-700">
+                    使用 AI 模型根据知识点体系自动生成英语题目。支持指定数量、分类和难度，生成的题目会自动导入到数据库。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {/* 生成配置 */}
+              <div className="grid gap-4 md:grid-cols-4">
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                    题目数量
+                  </label>
+                  <input
+                    type="number"
+                    value={generateForm.count}
+                    onChange={(e) =>
+                      setGenerateForm({
+                        ...generateForm,
+                        count: parseInt(e.target.value) || 10,
+                      })
+                    }
+                    min="1"
+                    max="500"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                  <p className="mt-1 text-xs text-gray-500">建议: 100-500</p>
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                    每批数量
+                  </label>
+                  <input
+                    type="number"
+                    value={generateForm.batchSize}
+                    onChange={(e) =>
+                      setGenerateForm({
+                        ...generateForm,
+                        batchSize: parseInt(e.target.value) || 10,
+                      })
+                    }
+                    min="5"
+                    max="50"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                  <p className="mt-1 text-xs text-gray-500">越小越慢但更稳定</p>
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                    分类（可选）
+                  </label>
+                  <input
+                    type="text"
+                    value={generateForm.category}
+                    onChange={(e) =>
+                      setGenerateForm({
+                        ...generateForm,
+                        category: e.target.value,
+                      })
+                    }
+                    placeholder="留空则自动分配"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                    难度（可选）
+                  </label>
+                  <select
+                    value={generateForm.difficulty}
+                    onChange={(e) =>
+                      setGenerateForm({
+                        ...generateForm,
+                        difficulty: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  >
+                    <option value="">自动分配</option>
+                    <option value="easy">简单 (easy)</option>
+                    <option value="medium">中等 (medium)</option>
+                    <option value="hard">困难 (hard)</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* 生成统计 */}
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                  <p className="text-sm text-gray-600">预期题目数量</p>
+                  <p className="mt-2 text-2xl font-bold text-gray-900">{generateForm.count}</p>
+                </div>
+                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                  <p className="text-sm text-gray-600">已生成题目</p>
+                  <p className="mt-2 text-2xl font-bold text-blue-600">{generatedQuestions.length}</p>
+                </div>
+                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                  <p className="text-sm text-gray-600">预计批次</p>
+                  <p className="mt-2 text-2xl font-bold text-gray-900">
+                    {Math.ceil(generateForm.count / generateForm.batchSize)}
+                  </p>
+                </div>
+              </div>
+
+              {/* 生成按钮 */}
+              <div className="flex items-center justify-end gap-4">
+                <button
+                  onClick={() => {
+                    setGeneratedQuestions([]);
+                    setImportResult(null);
+                  }}
+                  className="rounded-lg border border-gray-300 px-6 py-3 font-medium text-gray-700 hover:bg-gray-50"
+                  disabled={generating}
+                >
+                  清空
+                </button>
+                <button
+                  onClick={handleGenerate}
+                  disabled={generating}
+                  className={`flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-3 font-medium text-white transition-colors ${
+                    generating
+                      ? 'opacity-70 cursor-not-allowed'
+                      : 'hover:from-blue-700 hover:to-indigo-700'
+                  }`}
+                >
+                  {generating ? (
+                    <>
+                      <RefreshCw className="h-5 w-5 animate-spin" />
+                      生成中...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-5 w-5" />
+                      开始生成并导入
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* 生成结果展示 */}
+              {generatedQuestions.length > 0 && (
+                <div className="rounded-lg border border-gray-200">
+                  <div className="border-b border-gray-200 bg-gray-50 p-4">
+                    <p className="font-medium text-gray-900">生成的题目预览（前5道）</p>
+                  </div>
+                  <div className="p-4 space-y-4">
+                    {generatedQuestions.slice(0, 5).map((q, index) => (
+                      <div key={q.id} className="rounded-lg border border-gray-200 p-4">
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
+                              {index + 1}
+                            </span>
+                            <span className="text-sm font-medium text-gray-900">{q.category}</span>
+                            <span className={`text-xs px-2 py-1 rounded ${
+                              q.difficulty === 'easy' ? 'bg-green-100 text-green-700' :
+                              q.difficulty === 'medium' ? 'bg-yellow-100 text-yellow-700' :
+                              'bg-red-100 text-red-700'
+                            }`}>
+                              {q.difficulty}
+                            </span>
+                          </div>
+                          <span className="text-sm text-gray-500">{q.score}分</span>
+                        </div>
+                        <p className="text-sm text-gray-800 mb-2">{q.content}</p>
+                        <p className="text-xs text-gray-500">
+                          正确答案: <span className="font-semibold text-green-600">{q.correctAnswer}</span>
+                        </p>
+                      </div>
+                    ))}
+                    {generatedQuestions.length > 5 && (
+                      <p className="text-center text-sm text-gray-500 py-2">
+                        还有 {generatedQuestions.length - 5} 道题目...
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
