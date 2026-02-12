@@ -1,0 +1,75 @@
+<svg width="700" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="350" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">区域年降水量空间分布示意图</text>
+  
+  <!-- 地形背景 -->
+  <rect x="50" y="60" width="600" height="380" fill="#e8dcc5" stroke="#8B7355" stroke-width="2"/>
+  
+  <!-- 等降水量线 -->
+  <g fill="none" stroke="#666" stroke-width="2">
+    <!-- 400mm线 -->
+    <path d="M 500 100 Q 400 120 300 150 T 100 200"/>
+    <!-- 600mm线 -->
+    <path d="M 550 150 Q 450 170 350 200 T 150 250"/>
+    <!-- 800mm线 -->
+    <path d="M 600 200 Q 500 220 400 250 T 200 300"/>
+    <!-- 1000mm线 -->
+    <path d="M 620 250 Q 520 270 420 300 T 220 350"/>
+    <!-- 1200mm线 -->
+    <path d="M 640 300 Q 540 320 440 350 T 240 400"/>
+  </g>
+  
+  <!-- 等降水量线标注 -->
+  <text x="400" y="115" font-size="12" fill="#666">400mm</text>
+  <text x="450" y="165" font-size="12" fill="#666">600mm</text>
+  <text x="500" y="215" font-size="12" fill="#666">800mm</text>
+  <text x="520" y="265" font-size="12" fill="#666">1000mm</text>
+  <text x="540" y="315" font-size="12" fill="#666">1200mm</text>
+  
+  <!-- 降水量填充区域 -->
+  <path d="M 500 100 Q 400 120 300 150 T 100 200 L 100 440 L 640 440 L 640 300 Q 540 320 440 350 T 240 400 L 200 300 T 400 250 T 600 200 T 550 150 Q 450 170 350 200 T 150 250 T 100 200" 
+        fill="#fff9c4" fill-opacity="0.3"/>
+  
+  <!-- 趋势箭头 -->
+  <defs>
+    <marker id="trendArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L0,12 L12,6 z" fill="#dc3545"/>
+    </marker>
+  </defs>
+  
+  <line x1="80" y1="150" x2="180" y2="380" stroke="#dc3545" stroke-width="4" marker-end="url(#trendArrow)"/>
+  <line x1="280" y1="120" x2="380" y2="400" stroke="#dc3545" stroke-width="4" marker-end="url(#trendArrow)"/>
+  <line x1="480" y1="100" x2="580" y2="420" stroke="#dc3545" stroke-width="4" marker-end="url(#trendArrow)"/>
+  
+  <!-- 趋势说明 -->
+  <rect x="520" y="100" width="110" height="80" fill="white" stroke="#dc3545" stroke-width="2"/>
+  <text x="575" y="125" text-anchor="middle" font-size="13" fill="#dc3545" font-weight="bold">总趋势</text>
+  <text x="575" y="145" text-anchor="middle" font-size="11" fill="#333">从西北向东南</text>
+  <text x="575" y="165" text-anchor="middle" font-size="11" fill="#333">逐渐增加</text>
+  
+  <!-- 主要地名标注 -->
+  <circle cx="100" cy="180" r="6" fill="#dc3545"/>
+  <text x="100" y="170" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">西北地区</text>
+  <text x="100" y="200" text-anchor="middle" font-size="10" fill="#666">&lt;400mm</text>
+  
+  <circle cx="350" cy="300" r="6" fill="#ff9800"/>
+  <text x="350" y="290" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">中部地区</text>
+  <text x="350" y="320" text-anchor="middle" font-size="10" fill="#666">600-800mm</text>
+  
+  <circle cx="600" cy="380" r="6" fill="#28a745"/>
+  <text x="600" y="370" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">东南地区</text>
+  <text x="600" y="400" text-anchor="middle" font-size="10" fill="#666">&gt;1200mm</text>
+  
+  <!-- 指南针 -->
+  <g transform="translate(600, 480)">
+    <circle cx="0" cy="0" r="20" fill="white" stroke="#333" stroke-width="1"/>
+    <path d="M 0 -14 L 4 4 L 0 2 L -4 4 Z" fill="#333"/>
+    <path d="M 0 14 L 4 -4 L 0 -2 L -4 -4 Z" fill="#999"/>
+    <text x="0" y="-17" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">N</text>
+  </g>
+  
+  <!-- 图例 -->
+  <rect x="50" y="445" width="600" height="45" fill="white" stroke="#333"/>
+  <text x="350" y="465" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">分布规律：等降水量线大致呈东北-西南走向</text>
+  <text x="350" y="482" text-anchor="middle" font-size="11" fill="#666">降水量从西北向东南递增</text>
+</svg>
