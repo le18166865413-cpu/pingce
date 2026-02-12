@@ -1,0 +1,411 @@
+{
+  "questions": [
+    {
+      "id": "geo-101",
+      "questionNumber": 1,
+      "content": "读图分析：图中为某地区等高线地形图，等高距为50米。图中A、B、C、D四地中，最适合建水库大坝的是",
+      "options": [
+        "A地",
+        "B地",
+        "C地",
+        "D地"
+      ],
+      "difficulty": "hard",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-contour-map.jpg"
+    },
+    {
+      "id": "geo-102",
+      "questionNumber": 2,
+      "content": "（接上题）水库建成后，图中E地（位于大坝下游）的生态环境可能发生的变化是",
+      "options": [
+        "气候变得更加湿润",
+        "河流流量季节变化增大",
+        "生物多样性减少",
+        "土壤肥力下降"
+      ],
+      "difficulty": "hard",
+      "category": "地球与地图",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-103",
+      "questionNumber": 3,
+      "content": "读图分析：图中为我国某地区气候资料统计图，该地区最可能是",
+      "options": [
+        "东北地区",
+        "华北地区",
+        "西北地区",
+        "青藏地区"
+      ],
+      "difficulty": "medium",
+      "category": "区域地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-climate-chart.jpg"
+    },
+    {
+      "id": "geo-104",
+      "questionNumber": 4,
+      "content": "图中该地区气候特征对农业生产的有利影响是",
+      "options": [
+        "生长期长，一年三熟",
+        "夏季高温多雨，雨热同期",
+        "光照充足，昼夜温差大",
+        "冬季温和，作物可越冬"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-105",
+      "questionNumber": 5,
+      "content": "读图分析：图中为世界某区域洋流分布示意图，图中①②③④四处中，形成渔场的是",
+      "options": [
+        "①处",
+        "②处",
+        "③处",
+        "④处"
+      ],
+      "difficulty": "medium",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-ocean-currents.jpg"
+    },
+    {
+      "id": "geo-106",
+      "questionNumber": 6,
+      "content": "（接上题）②处洋流对沿岸气候的影响是",
+      "options": [
+        "增温增湿",
+        "降温增湿",
+        "增温减湿",
+        "降温减湿"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-107",
+      "questionNumber": 7,
+      "content": "读图分析：图中为我国某省人口年龄结构变化图，该省人口老龄化趋势明显，其应对措施合理的是",
+      "options": [
+        "鼓励人口外流",
+        "提高退休年龄",
+        "限制生育政策",
+        "引进高新技术人才"
+      ],
+      "difficulty": "hard",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-population-structure.jpg"
+    },
+    {
+      "id": "geo-108",
+      "questionNumber": 8,
+      "content": "该省人口老龄化带来的主要影响是",
+      "options": [
+        "劳动力供给增加",
+        "社会保障负担加重",
+        "科技创新能力提升",
+        "消费结构年轻化"
+      ],
+      "difficulty": "medium",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-109",
+      "questionNumber": 9,
+      "content": "读图分析：图中为某城市功能区分布示意图，图中甲功能区最可能是",
+      "options": [
+        "商业区",
+        "住宅区",
+        "工业区",
+        "文化区"
+      ],
+      "difficulty": "medium",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-urban-function.jpg"
+    },
+    {
+      "id": "geo-110",
+      "questionNumber": 10,
+      "content": "（接上题）图中乙功能区布局的主要区位因素是",
+      "options": [
+        "地租水平",
+        "人口分布",
+        "交通通达度",
+        "环境质量"
+      ],
+      "difficulty": "hard",
+      "category": "人文地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-111",
+      "questionNumber": 11,
+      "content": "利用GIS技术分析城市交通拥堵状况，需要输入的主要图层是",
+      "options": [
+        "交通线路图和人口分布图",
+        "土地利用图和地形图",
+        "交通线路图和实时车流量数据",
+        "气候图和水系图"
+      ],
+      "difficulty": "medium",
+      "category": "地理信息技术",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-112",
+      "questionNumber": 12,
+      "content": "在农业生产中，利用遥感技术可以",
+      "options": [
+        "规划农田灌溉系统",
+        "监测作物长势和病虫害",
+        "预测农产品市场价格",
+        "分析土壤成分"
+      ],
+      "difficulty": "medium",
+      "category": "地理信息技术",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-113",
+      "questionNumber": 13,
+      "content": "读图分析：图中为某区域等降水量线分布图，导致图中甲地降水比乙地多的主要原因是",
+      "options": [
+        "纬度位置差异",
+        "海陆位置差异",
+        "地形抬升作用",
+        "洋流影响"
+      ],
+      "difficulty": "hard",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国甲卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/geo-precipitation.jpg"
+    },
+    {
+      "id": "geo-114",
+      "questionNumber": 14,
+      "content": "该区域年降水量空间分布的总趋势是",
+      "options": [
+        "自东南向西北递减",
+        "自西北向东南递减",
+        "自西南向东北递减",
+        "自东北向西南递减"
+      ],
+      "difficulty": "medium",
+      "category": "自然地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "A",
+      "questionTag": "real",
+      "year": "2021",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-115",
+      "questionNumber": 15,
+      "content": "某旅游城市以'山水甲天下'闻名，该城市发展旅游业的优势条件不包括",
+      "options": [
+        "独特的自然景观",
+        "丰富的文化底蕴",
+        "优越的地理位置",
+        "完善的高铁网络"
+      ],
+      "difficulty": "medium",
+      "category": "旅游地理",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-116",
+      "questionNumber": 16,
+      "content": "该城市旅游可持续发展面临的主要问题是",
+      "options": [
+        "旅游资源不足",
+        "旅游品牌知名度低",
+        "旅游旺季环境承载力不足",
+        "交通条件落后"
+      ],
+      "difficulty": "hard",
+      "category": "旅游地理",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-117",
+      "questionNumber": 17,
+      "content": "我国'南水北调'工程的主要生态效益是",
+      "options": [
+        "促进受水区经济发展",
+        "缓解受水区水资源短缺",
+        "改善受水区生态环境",
+        "增加调水区水能资源"
+      ],
+      "difficulty": "medium",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "5",
+      "correctAnswer": "C",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-118",
+      "questionNumber": 18,
+      "content": "读图分析：图中为某生态脆弱区分布示意图，该区域生态脆弱的主要原因是",
+      "options": [
+        "过度放牧和樵采",
+        "降水稀少，蒸发旺盛",
+        "地形崎岖，水土流失严重",
+        "工业污染严重"
+      ],
+      "difficulty": "hard",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice",
+      "imageUrl": "https://example.com/eco-fragile-zone.jpg"
+    },
+    {
+      "id": "geo-119",
+      "questionNumber": 19,
+      "content": "（接上题）该区域生态恢复的有效措施是",
+      "options": [
+        "大规模退耕还林",
+        "实施生态移民",
+        "发展节水农业",
+        "建设防护林体系"
+      ],
+      "difficulty": "hard",
+      "category": "环境保护与可持续发展",
+      "subject": "地理",
+      "score": "6",
+      "correctAnswer": "D",
+      "questionTag": "real",
+      "year": "2023",
+      "province": "全国甲卷",
+      "questionType": "single_choice"
+    },
+    {
+      "id": "geo-120",
+      "questionNumber": 20,
+      "content": "某城市在城市规划中，将钢铁厂布局在城市主导风向的下风向，主要目的是",
+      "options": [
+        "减少对城市水源的污染",
+        "减少对城市空气的污染",
+        "便于原料和产品的运输",
+        "减少城市交通压力"
+      ],
+      "difficulty": "easy",
+      "category": "城乡规划",
+      "subject": "地理",
+      "score": "4",
+      "correctAnswer": "B",
+      "questionTag": "real",
+      "year": "2022",
+      "province": "全国乙卷",
+      "questionType": "single_choice"
+    }
+  ]
+}
