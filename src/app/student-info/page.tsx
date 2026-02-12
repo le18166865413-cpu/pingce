@@ -21,48 +21,6 @@ function StudentInfoContent() {
     recentScore: '',
     scoreType: '期中考试',
   });
-
-  // 页面加载时自动获取省份
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const response = await fetch('/api/location');
-        const result = await response.json();
-        
-        console.log('定位API返回:', result);
-        
-        if (result.success && result.data.province) {
-          setFormData(prev => ({
-            ...prev,
-            province: result.data.province,
-          }));
-          
-          setLocationInfo({
-            ip: result.data.ip,
-            message: result.data.message
-          });
-          
-          console.log('自动定位省份:', result.data.province, 'IP:', result.data.ip);
-          
-          // 在控制台显示详细信息
-          if (result.data.message) {
-            console.log('定位消息:', result.data.message);
-          }
-        } else if (result.data.message) {
-          // 即使没有定位到省份，也保存消息
-          setLocationInfo({
-            ip: result.data.ip,
-            message: result.data.message
-          });
-          console.log('定位消息:', result.data.message);
-        }
-      } catch (error) {
-        console.error('获取位置失败:', error);
-      }
-    };
-
-    fetchLocation();
-  }, []);
   
   const grades = ['高一', '高二', '高三'];
   const subjects = ['数学', '物理', '化学', '英语', '地理'];
@@ -102,6 +60,67 @@ function StudentInfoContent() {
     '宁夏': ['银川', '石嘴山', '吴忠', '固原', '中卫'],
     '新疆': ['乌鲁木齐', '克拉玛依', '吐鲁番', '哈密', '昌吉回族自治州', '博尔塔拉蒙古自治州', '巴音郭楞蒙古自治州', '阿克苏地区', '克孜勒苏柯尔克孜自治州', '喀什地区', '和田地区', '伊犁哈萨克自治州', '塔城地区', '阿勒泰地区'],
   };
+  
+  // 页面加载时自动获取省份和城市
+  useEffect(() => {
+    const fetchLocation = async () => {
+      try {
+        const response = await fetch('/api/location');
+        const result = await response.json();
+        
+        console.log('定位API返回:', result);
+        
+        if (result.success && result.data.province) {
+          const province = result.data.province;
+          const apiCity = result.data.city || '';
+          
+          // 检查API返回的城市是否在我们的cities列表中
+          const cityList = cities[province] || [];
+          let selectedCity = '';
+          
+          if (apiCity && cityList.includes(apiCity)) {
+            // API返回的城市在列表中，使用它
+            selectedCity = apiCity;
+          } else if (cityList.length > 0) {
+            // 不在列表中，选择第一个城市
+            selectedCity = cityList[0];
+          }
+          
+          setFormData(prev => ({
+            ...prev,
+            province: province,
+            city: selectedCity,
+          }));
+          
+          setLocationInfo({
+            ip: result.data.ip,
+            message: result.data.message
+          });
+          
+          console.log('自动定位省份:', province, '城市:', selectedCity, 'IP:', result.data.ip);
+          if (apiCity !== selectedCity) {
+            console.log('API返回城市:', apiCity, '已调整为:', selectedCity);
+          }
+          
+          // 在控制台显示详细信息
+          if (result.data.message) {
+            console.log('定位消息:', result.data.message);
+          }
+        } else if (result.data.message) {
+          // 即使没有定位到省份，也保存消息
+          setLocationInfo({
+            ip: result.data.ip,
+            message: result.data.message
+          });
+          console.log('定位消息:', result.data.message);
+        }
+      } catch (error) {
+        console.error('获取位置失败:', error);
+      }
+    };
+
+    fetchLocation();
+  }, []);
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -237,33 +256,9 @@ function StudentInfoContent() {
               {/* 省市 */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="flex items-center justify-between text-sm font-medium text-gray-700 mb-2">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" />
-                      省份
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {formData.province && (
-                        <span className="text-xs text-green-600 font-normal">已自动定位</span>
-                      )}
-                      {locationInfo && locationInfo.message && (
-                        <span className="text-xs text-gray-500 font-normal">({locationInfo.message})</span>
-                      )}
-                      {locationInfo && locationInfo.ip && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleChange('province', '');
-                            handleChange('city', '');
-                            setLocationInfo(null);
-                          }}
-                          className="text-xs text-red-500 hover:text-red-700 font-normal underline"
-                          title={`当前IP: ${locationInfo.ip}`}
-                        >
-                          清除定位
-                        </button>
-                      )}
-                    </div>
+                  <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                    <MapPin className="h-4 w-4 text-blue-600" />
+                    省份
                   </label>
                   <select
                     value={formData.province}
