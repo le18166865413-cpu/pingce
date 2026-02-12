@@ -15,6 +15,8 @@ interface Question {
   score: string;
   correctAnswer: string | null;
   imageUrl: string | null;
+  readingMaterial?: string;  // 阅读材料
+  passageId?: string;  // 阅读理解文章ID
   explanation: string | null;
   questionType?: 'single_choice' | 'multiple_choice';
   createdAt: string | Date;
@@ -269,6 +271,19 @@ export default function QuestionDetailPage({
               const parsedQuestion = parseQuestion(question);
               return (
                 <>
+                  {/* Reading Material (for English reading comprehension) */}
+                  {question.readingMaterial && (
+                    <div className="mb-6 rounded-lg bg-gray-50 p-4 border border-gray-200">
+                      <div className="flex items-center gap-2 mb-2">
+                        <BookOpen className="h-4 w-4 text-gray-600" />
+                        <h3 className="text-sm font-semibold text-gray-900">阅读材料</h3>
+                      </div>
+                      <div className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed max-h-96 overflow-y-auto">
+                        {question.readingMaterial}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="prose max-w-none">
                     <p className="text-base leading-relaxed text-gray-900 whitespace-pre-wrap">
                       {parsedQuestion.content}

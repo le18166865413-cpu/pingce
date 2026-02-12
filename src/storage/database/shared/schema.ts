@@ -14,6 +14,8 @@ export const questions = pgTable("questions", {
 	score: numeric({ precision: 4, scale:  1 }).notNull(),
 	correctAnswer: varchar("correct_answer", { length: 10 }),
 	imageUrl: text("image_url"),
+	readingMaterial: text("reading_material"), // 阅读材料/文章内容
+	passageId: varchar("passage_id", { length: 100 }), // 阅读理解文章ID
 	year: integer(),
 	province: varchar({ length: 50 }),
 	questionType: varchar("question_type", { length: 20 }).default("single_choice").notNull(),
