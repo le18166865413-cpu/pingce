@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft, ChevronRight } from 'lucide-react';
+import { Search, Filter, Layers, Target, BookOpen, Clock, Upload, Loader2, ArrowLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
 import UploadDialog from '@/components/UploadDialog';
 
 interface Question {
@@ -87,6 +87,32 @@ export default function QuestionsPage() {
     console.log('上传成功:', { imageUrl, fileKey, extractedCount });
     // 重新加载题库
     await loadQuestions();
+  };
+
+  // 删除题目
+  const handleDeleteQuestion = async (e: React.MouseEvent, questionId: string) => {
+    e.stopPropagation(); // 阻止事件冒泡，避免触发点击卡片查看详情
+
+    if (!confirm('确定要删除这道题目吗？此操作不可恢复。')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/questions/${questionId}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        // 删除成功，重新加载题目列表
+        await loadQuestions();
+      } else {
+        const error = await response.json();
+        alert(`删除失败: ${error.error}`);
+      }
+    } catch (error) {
+      console.error('删除题目失败:', error);
+      alert('删除失败，请重试');
+    }
   };
 
   const formatDate = (date: Date | string) => {
@@ -302,9 +328,28 @@ export default function QuestionsPage() {
                         {question.score} 分
                       </span>
                     </div>
-                    <span className="text-xs text-gray-400">
-                      {formatDate(question.createdAt)}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          router.push(`/questions/${question.id}/edit`);
+                        }}
+                        className="rounded-lg p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                        title="编辑题目"
+                      >
+                        <Edit className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={(e) => handleDeleteQuestion(e, question.id)}
+                        className="rounded-lg p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        title="删除题目"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                      <span className="text-xs text-gray-400">
+                        {formatDate(question.createdAt)}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
