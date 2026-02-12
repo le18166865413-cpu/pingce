@@ -1,0 +1,39 @@
+<svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f5f5dc"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">等高线地形图</text>
+  
+  <!-- 等高线 -->
+  <g fill="none" stroke="#666" stroke-width="1">
+    <ellipse cx="300" cy="200" rx="250" ry="150" />
+    <ellipse cx="300" cy="200" rx="200" ry="120" />
+    <ellipse cx="300" cy="200" rx="150" ry="90" />
+    <ellipse cx="300" cy="200" rx="100" ry="60" />
+    <ellipse cx="300" cy="200" rx="50" ry="30" />
+  </g>
+  
+  <!-- 河流 -->
+  <path d="M 300 200 Q 320 180 340 200 T 380 220 T 420 200" fill="none" stroke="#4a90d9" stroke-width="3"/>
+  
+  <!-- 标注点 -->
+  <circle cx="200" cy="280" r="5" fill="#ff0000"/>
+  <text x="200" y="300" text-anchor="middle" font-size="14" fill="#000">A</text>
+  
+  <circle cx="350" cy="250" r="5" fill="#ff0000"/>
+  <text x="350" y="270" text-anchor="middle" font-size="14" fill="#000">B</text>
+  
+  <circle cx="250" cy="150" r="5" fill="#ff0000"/>
+  <text x="250" y="135" text-anchor="middle" font-size="14" fill="#000">C</text>
+  
+  <circle cx="400" cy="180" r="5" fill="#ff0000"/>
+  <text x="400" y="165" text-anchor="middle" font-size="14" fill="#000">D</text>
+  
+  <!-- 标注E点 -->
+  <circle cx="450" cy="220" r="5" fill="#0000ff"/>
+  <text x="450" y="240" text-anchor="middle" font-size="14" fill="#000">E</text>
+  
+  <!-- 图例 -->
+  <rect x="450" y="340" width="140" height="50" fill="white" stroke="#666"/>
+  <text x="520" y="360" text-anchor="middle" font-size="12" fill="#333">等高距：50米</text>
+  <line x1="460" y1="375" x2="490" y2="375" stroke="#4a90d9" stroke-width="3"/>
+  <text x="500" y="380" font-size="12" fill="#333">河流</text>
+</svg>
