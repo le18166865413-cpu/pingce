@@ -44,9 +44,14 @@ export class OptimizedQuestionAllocator {
     const issues: string[] = [];
 
     // 获取标准模式配置
-    const assessmentMode = mode
-      ? this.findModeById(mode)
-      : getStandardModeForSubject(subject);
+    // 优先通过 mode ID 查找，如果找不到则通过 subject 查找
+    let assessmentMode: AssessmentMode | null = null;
+    if (mode) {
+      assessmentMode = this.findModeById(mode);
+    }
+    if (!assessmentMode) {
+      assessmentMode = getStandardModeForSubject(subject);
+    }
 
     if (!assessmentMode) {
       return {
