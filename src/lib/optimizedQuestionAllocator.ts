@@ -424,9 +424,44 @@ export class OptimizedQuestionAllocator {
       ...this.getSubject100Modes(),
       ...this.getPracticeModes(),
       ...this.getLegacyModes(),
+      ...this.getFullAssessmentModes(),
     ];
 
     return allModes.find(m => m.id === modeId) || null;
+  }
+
+  /**
+   * 获取40题完整评测模式
+   */
+  private getFullAssessmentModes() {
+    return [
+      {
+        id: 'full-assessment-40',
+        name: '完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 300,  // 调整为300分以适应40题的实际分值
+        subject: '通用',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,  // 40%基础题
+            scoreRange: [3, 6] as [number, number],
+            percentage: 0.3, // 90分
+          },
+          medium: {
+            count: 14,  // 35%中等题
+            scoreRange: [4, 10] as [number, number],
+            percentage: 0.4, // 120分
+          },
+          hard: {
+            count: 10,  // 25%难题
+            scoreRange: [6, 15] as [number, number],
+            percentage: 0.3, // 90分
+          },
+        },
+        timeLimit: 120,
+      },
+    ];
   }
 
   /**

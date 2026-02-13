@@ -257,6 +257,37 @@ export const PRACTICE_MODES: AssessmentMode[] = [
 ];
 
 /**
+ * 40题标准评测模式（完整评测）
+ * 适用于所有科目的完整测评，全面覆盖知识点
+ */
+export const FULL_ASSESSMENT_MODE: AssessmentMode = {
+  id: 'full-assessment-40',
+  name: '完整测评（40题）',
+  description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+  totalScore: 200,  // 调整为200分以适应实际题目分值
+  subject: '通用',
+  questionCount: 40,
+  distribution: {
+    easy: {
+      count: 16,  // 40%基础题
+      scoreRange: [3, 6],
+      percentage: 0.4, // 80分
+    },
+    medium: {
+      count: 14,  // 35%中等题
+      scoreRange: [4, 10],
+      percentage: 0.35, // 70分
+    },
+    hard: {
+      count: 10,  // 25%难题
+      scoreRange: [6, 15],
+      percentage: 0.25, // 50分
+    },
+  },
+  timeLimit: 120,
+};
+
+/**
  * 根据科目获取标准模式
  */
 export function getStandardModeForSubject(subject: string): AssessmentMode | null {
@@ -269,7 +300,7 @@ export function getStandardModeForSubject(subject: string): AssessmentMode | nul
  * 获取所有可用模式
  */
 export function getAllModes(): AssessmentMode[] {
-  return [...SUBJECT_150_MODES, ...SUBJECT_100_MODES, ...PRACTICE_MODES];
+  return [...SUBJECT_150_MODES, ...SUBJECT_100_MODES, ...PRACTICE_MODES, FULL_ASSESSMENT_MODE];
 }
 
 /**
