@@ -3,7 +3,7 @@
  * 基于新分值体系（150分/100分）实现智能题目分配
  */
 
-import { getStandardModeForSubject, AssessmentMode } from '@/config/assessmentModes';
+import { getStandardModeForSubject, getFullAssessmentModeForSubject, AssessmentMode } from '@/config/assessmentModes';
 
 export interface Question {
   id: string;
@@ -45,7 +45,7 @@ export class IntelligentQuestionAllocator {
     // 优先通过 mode ID 查找，如果找不到则通过 subject 查找
     let assessmentMode: AssessmentMode | null = null;
     if (mode) {
-      assessmentMode = this.findModeById(mode);
+      assessmentMode = this.findModeById(mode, subject);
     }
     if (!assessmentMode) {
       assessmentMode = getStandardModeForSubject(subject);
@@ -99,7 +99,8 @@ export class IntelligentQuestionAllocator {
       easyQuestions,
       targetEasyScore,
       distribution.easy.scoreRange,
-      0.05 // 允许5%的误差（提高准确性以接近目标题目数量）
+      0.3, // 允许30%的误差
+      distribution.easy.count  // 传入目标题目数量
     );
     selected.push(...easyAllocation.questions);
     issues.push(...easyAllocation.issues);
@@ -110,7 +111,8 @@ export class IntelligentQuestionAllocator {
       mediumQuestions,
       targetMediumScore,
       distribution.medium.scoreRange,
-      0.05
+      0.3,
+      distribution.medium.count
     );
     selected.push(...mediumAllocation.questions);
     issues.push(...mediumAllocation.issues);
@@ -121,7 +123,8 @@ export class IntelligentQuestionAllocator {
       hardQuestions,
       targetHardScore,
       distribution.hard.scoreRange,
-      0.05
+      0.3,
+      distribution.hard.count
     );
     selected.push(...hardAllocation.questions);
     issues.push(...hardAllocation.issues);
@@ -180,7 +183,8 @@ export class IntelligentQuestionAllocator {
     questions: Question[],
     targetScore: number,
     scoreRange: [number, number],
-    tolerance: number
+    tolerance: number,
+    targetCount?: number  // 新增参数：目标题目数量
   ): { questions: Question[]; issues: string[] } {
     const issues: string[] = [];
     const selected: Question[] = [];
@@ -193,7 +197,18 @@ export class IntelligentQuestionAllocator {
     const categories = Object.keys(questionsByCategory);
     let categoryIndex = 0;
 
-    while (currentScore < targetScore * (1 - tolerance) && selected.length < questions.length) {
+    // 计算目标题目数量
+    let targetQuestionCount: number;
+    if (targetCount) {
+      targetQuestionCount = targetCount;
+    } else {
+      // 如果没有指定，基于分数和平均分值估算
+      const [minScore, maxScore] = scoreRange;
+      const avgScore = (minScore + maxScore) / 2;
+      targetQuestionCount = Math.ceil(targetScore / avgScore);
+    }
+
+    while (selected.length < targetQuestionCount && selected.length < questions.length) {
       const category = categories[categoryIndex % categories.length];
       const categoryQuestions = questionsByCategory[category];
 
@@ -213,28 +228,26 @@ export class IntelligentQuestionAllocator {
       categoryIndex++;
     }
 
-    // 策略2：如果分值不够，添加更多题目
-    if (currentScore < targetScore * (1 - tolerance)) {
+    // 策略2：如果题目数量不够，从剩余题目中选择
+    if (selected.length < targetQuestionCount) {
       const remainingQuestions = questions.filter(q => !selected.includes(q));
 
       for (const q of remainingQuestions) {
-        if (currentScore + parseFloat(q.score) <= targetScore * (1 + tolerance)) {
-          selected.push(q);
-          currentScore += parseFloat(q.score);
+        selected.push(q);
+        currentScore += parseFloat(q.score);
 
-          if (currentScore >= targetScore * (1 - tolerance)) {
-            break;
-          }
+        if (selected.length >= targetQuestionCount) {
+          break;
         }
       }
     }
 
     // 检查是否达标
-    if (currentScore < targetScore * (1 - tolerance)) {
+    if (selected.length < targetQuestionCount * (1 - tolerance)) {
       issues.push(
-        `${questions[0].difficulty}题目分值不足（需要${targetScore.toFixed(1)}分，实际${currentScore.toFixed(1)}分）`
+        `${questions[0].difficulty}题目数量不足（需要${targetQuestionCount}道，实际${selected.length}道）`
       );
-    } else if (currentScore > targetScore * (1 + tolerance)) {
+    } else if (currentScore > targetScore * (1 + tolerance) && targetCount) {
       issues.push(
         `${questions[0].difficulty}题目分值超限（需要${targetScore.toFixed(1)}分，实际${currentScore.toFixed(1)}分）`
       );
@@ -365,13 +378,13 @@ export class IntelligentQuestionAllocator {
   /**
    * 根据ID查找模式
    */
-  private findModeById(modeId: string): AssessmentMode | null {
+  private findModeById(modeId: string, subject?: string): AssessmentMode | null {
     const allModes = [
       ...this.getSubject150Modes(),
       ...this.getSubject100Modes(),
       ...this.getPracticeModes(),
       ...this.getLegacyModes(),
-      ...this.getFullAssessmentModes(),
+      ...this.getFullAssessmentModes(subject),
     ];
 
     return allModes.find(m => m.id === modeId) || null;
@@ -380,30 +393,140 @@ export class IntelligentQuestionAllocator {
   /**
    * 获取40题完整评测模式
    */
-  private getFullAssessmentModes() {
+  private getFullAssessmentModes(subject?: string) {
+    if (subject) {
+      const mode = getFullAssessmentModeForSubject(subject);
+      return mode ? [mode] : [];
+    }
+
+    // 如果没有指定科目，返回所有40题模式
     return [
       {
-        id: 'full-assessment-40',
-        name: '完整测评（40题）',
+        id: 'math-40-full',
+        name: '数学完整测评（40题）',
         description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
-        totalScore: 300,  // 调整为300分以适应40题的实际分值
-        subject: '通用',
+        totalScore: 310,
+        subject: '数学',
         questionCount: 40,
         distribution: {
           easy: {
-            count: 16,  // 40%基础题
-            scoreRange: [3, 6] as [number, number],
-            percentage: 0.3, // 90分
+            count: 16,
+            scoreRange: [4, 5] as [number, number],
+            percentage: 0.23,
           },
           medium: {
-            count: 14,  // 35%中等题
-            scoreRange: [4, 10] as [number, number],
-            percentage: 0.4, // 120分
+            count: 14,
+            scoreRange: [5, 10] as [number, number],
+            percentage: 0.34,
           },
           hard: {
-            count: 10,  // 25%难题
-            scoreRange: [6, 15] as [number, number],
-            percentage: 0.3, // 90分
+            count: 10,
+            scoreRange: [10, 17] as [number, number],
+            percentage: 0.43,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'physics-40-full',
+        name: '物理完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 310,
+        subject: '物理',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [4, 6] as [number, number],
+            percentage: 0.26,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [6, 10] as [number, number],
+            percentage: 0.36,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [8, 15] as [number, number],
+            percentage: 0.38,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'chemistry-40-full',
+        name: '化学完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 280,
+        subject: '化学',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 20,
+            scoreRange: [4, 6] as [number, number],
+            percentage: 0.43,
+          },
+          medium: {
+            count: 16,
+            scoreRange: [6, 10] as [number, number],
+            percentage: 0.46,
+          },
+          hard: {
+            count: 4,
+            scoreRange: [8, 15] as [number, number],
+            percentage: 0.11,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'geography-40-full',
+        name: '地理完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 175,
+        subject: '地理',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [3, 4] as [number, number],
+            percentage: 0.32,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [4, 5] as [number, number],
+            percentage: 0.36,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [5, 6] as [number, number],
+            percentage: 0.32,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'english-40-full',
+        name: '英语完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 80,
+        subject: '英语',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [1, 2] as [number, number],
+            percentage: 0.4,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [1.5, 3] as [number, number],
+            percentage: 0.35,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [2, 5] as [number, number],
+            percentage: 0.25,
           },
         },
         timeLimit: 120,

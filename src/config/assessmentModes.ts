@@ -257,35 +257,147 @@ export const PRACTICE_MODES: AssessmentMode[] = [
 ];
 
 /**
- * 40题标准评测模式（完整评测）
+ * 40题完整评测模式（固定40题，分数根据科目变化）
  * 适用于所有科目的完整测评，全面覆盖知识点
+ * 注意：难度分布根据实际题库情况调整
  */
-export const FULL_ASSESSMENT_MODE: AssessmentMode = {
-  id: 'full-assessment-40',
-  name: '完整测评（40题）',
-  description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
-  totalScore: 200,  // 调整为200分以适应实际题目分值
-  subject: '通用',
-  questionCount: 40,
-  distribution: {
-    easy: {
-      count: 16,  // 40%基础题
-      scoreRange: [3, 6],
-      percentage: 0.4, // 80分
+export const FULL_ASSESSMENT_MODES: AssessmentMode[] = [
+  // 数学 40题 - 目标310分
+  {
+    id: 'math-40-full',
+    name: '数学完整测评（40题）',
+    description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+    totalScore: 310,
+    subject: '数学',
+    questionCount: 40,
+    distribution: {
+      easy: {
+        count: 16,  // 40%基础题
+        scoreRange: [4, 5],
+        percentage: 0.23, // 72分
+      },
+      medium: {
+        count: 16,  // 40%中等题（调整以适应题库）
+        scoreRange: [5, 10],
+        percentage: 0.39, // 120分
+      },
+      hard: {
+        count: 8,   // 20%难题（调整以适应题库）
+        scoreRange: [10, 17],
+        percentage: 0.38, // 118分
+      },
     },
-    medium: {
-      count: 14,  // 35%中等题
-      scoreRange: [4, 10],
-      percentage: 0.35, // 70分
-    },
-    hard: {
-      count: 10,  // 25%难题
-      scoreRange: [6, 15],
-      percentage: 0.25, // 50分
-    },
+    timeLimit: 120,
   },
-  timeLimit: 120,
-};
+  // 物理 40题 - 目标310分
+  {
+    id: 'physics-40-full',
+    name: '物理完整测评（40题）',
+    description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+    totalScore: 310,
+    subject: '物理',
+    questionCount: 40,
+    distribution: {
+      easy: {
+        count: 16,  // 40%基础题
+        scoreRange: [4, 6],
+        percentage: 0.26, // 80分
+      },
+      medium: {
+        count: 16,  // 40%中等题（调整以适应题库）
+        scoreRange: [6, 10],
+        percentage: 0.41, // 128分
+      },
+      hard: {
+        count: 8,   // 20%难题（调整以适应题库）
+        scoreRange: [8, 15],
+        percentage: 0.33, // 102分
+      },
+    },
+    timeLimit: 120,
+  },
+  // 化学 40题 - 目标280分（调整难度分布以适应实际题库）
+  {
+    id: 'chemistry-40-full',
+    name: '化学完整测评（40题）',
+    description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+    totalScore: 280,
+    subject: '化学',
+    questionCount: 40,
+    distribution: {
+      easy: {
+        count: 20,  // 50%基础题（根据实际题库调整）
+        scoreRange: [4, 6],
+        percentage: 0.43, // 120分
+      },
+      medium: {
+        count: 16,  // 40%中等题（根据实际题库调整）
+        scoreRange: [6, 10],
+        percentage: 0.46, // 128分
+      },
+      hard: {
+        count: 4,   // 10%难题（根据实际题库调整）
+        scoreRange: [8, 15],
+        percentage: 0.11, // 32分
+      },
+    },
+    timeLimit: 120,
+  },
+  // 地理 40题 - 目标175分
+  {
+    id: 'geography-40-full',
+    name: '地理完整测评（40题）',
+    description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+    totalScore: 175,
+    subject: '地理',
+    questionCount: 40,
+    distribution: {
+      easy: {
+        count: 16,  // 40%基础题
+        scoreRange: [3, 4],
+        percentage: 0.32, // 56分
+      },
+      medium: {
+        count: 14,  // 35%中等题
+        scoreRange: [4, 5],
+        percentage: 0.36, // 63分
+      },
+      hard: {
+        count: 10,  // 25%难题
+        scoreRange: [5, 6],
+        percentage: 0.32, // 56分
+      },
+    },
+    timeLimit: 120,
+  },
+  // 英语 40题 - 目标80分（英语题目分值小）
+  {
+    id: 'english-40-full',
+    name: '英语完整测评（40题）',
+    description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+    totalScore: 80,
+    subject: '英语',
+    questionCount: 40,
+    distribution: {
+      easy: {
+        count: 16,  // 40%基础题
+        scoreRange: [1, 2],
+        percentage: 0.4, // 32分
+      },
+      medium: {
+        count: 14,  // 35%中等题
+        scoreRange: [1.5, 3],
+        percentage: 0.35, // 28分
+      },
+      hard: {
+        count: 10,  // 25%难题
+        scoreRange: [2, 5],
+        percentage: 0.25, // 20分
+      },
+    },
+    timeLimit: 120,
+  },
+];
 
 /**
  * 根据科目获取标准模式
@@ -297,10 +409,17 @@ export function getStandardModeForSubject(subject: string): AssessmentMode | nul
 }
 
 /**
+ * 根据科目获取40题完整评测模式
+ */
+export function getFullAssessmentModeForSubject(subject: string): AssessmentMode | null {
+  return FULL_ASSESSMENT_MODES.find(m => m.subject === subject) || null;
+}
+
+/**
  * 获取所有可用模式
  */
 export function getAllModes(): AssessmentMode[] {
-  return [...SUBJECT_150_MODES, ...SUBJECT_100_MODES, ...PRACTICE_MODES, FULL_ASSESSMENT_MODE];
+  return [...SUBJECT_150_MODES, ...SUBJECT_100_MODES, ...PRACTICE_MODES, ...FULL_ASSESSMENT_MODES];
 }
 
 /**

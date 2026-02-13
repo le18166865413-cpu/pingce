@@ -2,7 +2,7 @@
  * 优化的智能题目分配器 - 提升准确率版本
  */
 
-import { getStandardModeForSubject, AssessmentMode } from '@/config/assessmentModes';
+import { getStandardModeForSubject, getFullAssessmentModeForSubject, AssessmentMode } from '@/config/assessmentModes';
 
 export interface Question {
   id: string;
@@ -47,7 +47,7 @@ export class OptimizedQuestionAllocator {
     // 优先通过 mode ID 查找，如果找不到则通过 subject 查找
     let assessmentMode: AssessmentMode | null = null;
     if (mode) {
-      assessmentMode = this.findModeById(mode);
+      assessmentMode = this.findModeById(mode, subject);
     }
     if (!assessmentMode) {
       assessmentMode = getStandardModeForSubject(subject);
@@ -418,13 +418,13 @@ export class OptimizedQuestionAllocator {
   /**
    * 根据ID查找模式
    */
-  private findModeById(modeId: string): AssessmentMode | null {
+  private findModeById(modeId: string, subject?: string): AssessmentMode | null {
     const allModes = [
       ...this.getSubject150Modes(),
       ...this.getSubject100Modes(),
       ...this.getPracticeModes(),
       ...this.getLegacyModes(),
-      ...this.getFullAssessmentModes(),
+      ...this.getFullAssessmentModes(subject),
     ];
 
     return allModes.find(m => m.id === modeId) || null;
@@ -433,30 +433,140 @@ export class OptimizedQuestionAllocator {
   /**
    * 获取40题完整评测模式
    */
-  private getFullAssessmentModes() {
+  private getFullAssessmentModes(subject?: string) {
+    if (subject) {
+      const mode = getFullAssessmentModeForSubject(subject);
+      return mode ? [mode] : [];
+    }
+
+    // 如果没有指定科目，返回所有40题模式
     return [
       {
-        id: 'full-assessment-40',
-        name: '完整测评（40题）',
+        id: 'math-40-full',
+        name: '数学完整测评（40题）',
         description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
-        totalScore: 300,  // 调整为300分以适应40题的实际分值
-        subject: '通用',
+        totalScore: 310,
+        subject: '数学',
         questionCount: 40,
         distribution: {
           easy: {
-            count: 16,  // 40%基础题
-            scoreRange: [3, 6] as [number, number],
-            percentage: 0.3, // 90分
+            count: 16,
+            scoreRange: [4, 5] as [number, number],
+            percentage: 0.23,
           },
           medium: {
-            count: 14,  // 35%中等题
-            scoreRange: [4, 10] as [number, number],
-            percentage: 0.4, // 120分
+            count: 14,
+            scoreRange: [5, 10] as [number, number],
+            percentage: 0.34,
           },
           hard: {
-            count: 10,  // 25%难题
-            scoreRange: [6, 15] as [number, number],
-            percentage: 0.3, // 90分
+            count: 10,
+            scoreRange: [10, 17] as [number, number],
+            percentage: 0.43,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'physics-40-full',
+        name: '物理完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 310,
+        subject: '物理',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [4, 6] as [number, number],
+            percentage: 0.26,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [6, 10] as [number, number],
+            percentage: 0.36,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [8, 15] as [number, number],
+            percentage: 0.38,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'chemistry-40-full',
+        name: '化学完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 280,
+        subject: '化学',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 20,
+            scoreRange: [4, 6] as [number, number],
+            percentage: 0.43,
+          },
+          medium: {
+            count: 16,
+            scoreRange: [6, 10] as [number, number],
+            percentage: 0.46,
+          },
+          hard: {
+            count: 4,
+            scoreRange: [8, 15] as [number, number],
+            percentage: 0.11,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'geography-40-full',
+        name: '地理完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 175,
+        subject: '地理',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [3, 4] as [number, number],
+            percentage: 0.32,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [4, 5] as [number, number],
+            percentage: 0.36,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [5, 6] as [number, number],
+            percentage: 0.32,
+          },
+        },
+        timeLimit: 120,
+      },
+      {
+        id: 'english-40-full',
+        name: '英语完整测评（40题）',
+        description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
+        totalScore: 80,
+        subject: '英语',
+        questionCount: 40,
+        distribution: {
+          easy: {
+            count: 16,
+            scoreRange: [1, 2] as [number, number],
+            percentage: 0.4,
+          },
+          medium: {
+            count: 14,
+            scoreRange: [1.5, 3] as [number, number],
+            percentage: 0.35,
+          },
+          hard: {
+            count: 10,
+            scoreRange: [2, 5] as [number, number],
+            percentage: 0.25,
           },
         },
         timeLimit: 120,
