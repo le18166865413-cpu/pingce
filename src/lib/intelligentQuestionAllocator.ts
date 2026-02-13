@@ -403,6 +403,32 @@ export class IntelligentQuestionAllocator {
           hard: { count: 3, scoreRange: [8, 15] as [number, number], percentage: 0.25 },
         },
       },
+      {
+        id: 'chemistry-100-standard',
+        name: '化学标准测试（100分）',
+        description: '包含选择题、实验题和推断题，覆盖所有化学模块',
+        totalScore: 100,
+        subject: '化学',
+        questionCount: 14,
+        distribution: {
+          easy: { count: 5, scoreRange: [4, 6] as [number, number], percentage: 0.4 },
+          medium: { count: 6, scoreRange: [6, 10] as [number, number], percentage: 0.35 },
+          hard: { count: 3, scoreRange: [8, 15] as [number, number], percentage: 0.25 },
+        },
+      },
+      {
+        id: 'geography-100-standard',
+        name: '地理标准测试（100分）',
+        description: '包含选择题和综合题，覆盖自然地理、人文地理、区域地理等模块',
+        totalScore: 100,
+        subject: '地理',
+        questionCount: 25,
+        distribution: {
+          easy: { count: 11, scoreRange: [3, 4] as [number, number], percentage: 0.4 },
+          medium: { count: 10, scoreRange: [4, 6] as [number, number], percentage: 0.35 },
+          hard: { count: 4, scoreRange: [6, 12] as [number, number], percentage: 0.25 },
+        },
+      },
     ];
   }
 
