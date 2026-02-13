@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+// 简单的内存缓存（用于减少API调用）
+const locationCache = new Map<string, { data: any, timestamp: number }>();
+const CACHE_TTL = 24 * 60 * 60 * 1000; // 24小时缓存
+
 export async function GET(request: NextRequest) {
   try {
     // 获取客户端IP地址
@@ -23,13 +27,58 @@ export async function GET(request: NextRequest) {
 
     console.log('获取位置信息，IP:', ip);
 
+    // 检查缓存
+    const cached = locationCache.get(ip);
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
+      console.log('使用缓存的IP位置信息:', cached.data);
+      return NextResponse.json({
+        success: true,
+        data: cached.data
+      });
+    }
+
     // 使用淘宝IP查询接口（更准确）
-    const response = await fetch(`https://ip.taobao.com/outGetIpInfo?ip=${ip}&accessKey=alibaba-inc`, {
-      next: { revalidate: 3600 } // 缓存1小时
-    });
-    const data = await response.json();
+    let response;
+    let data;
+    
+    try {
+      response = await fetch(`https://ip.taobao.com/outGetIpInfo?ip=${ip}&accessKey=alibaba-inc`, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        }
+      });
+      data = await response.json();
+    } catch (fetchError) {
+      console.error('淘宝IP接口调用失败:', fetchError);
+      // 返回成功但为空的数据
+      return NextResponse.json({
+        success: true,
+        data: {
+          ip: ip,
+          country: '',
+          province: '',
+          city: '',
+          message: '网络异常，请稍后重试'
+        }
+      });
+    }
 
     console.log('IP查询结果:', JSON.stringify(data));
+
+    // 检查是否超限
+    if (data.msg && data.msg.includes('over max qps')) {
+      console.warn('淘宝IP接口QPS超限');
+      return NextResponse.json({
+        success: true,
+        data: {
+          ip: ip,
+          country: '',
+          province: '',
+          city: '',
+          message: '查询频率过高，请稍后再试'
+        }
+      });
+    }
 
     if (data.code === 0 && data.data) {
       // 淘宝API返回的数据结构
@@ -115,14 +164,22 @@ export async function GET(request: NextRequest) {
         console.log('映射后省份:', province);
       }
 
+      const result = {
+        ip: ip,
+        country: country,
+        province: province,
+        city: city,
+      };
+
+      // 缓存结果
+      locationCache.set(ip, {
+        data: result,
+        timestamp: Date.now()
+      });
+
       return NextResponse.json({
         success: true,
-        data: {
-          ip: ip,
-          country: country,
-          province: province,
-          city: city,
-        }
+        data: result
       });
     } else {
       // 如果查询失败，返回成功但为空的数据

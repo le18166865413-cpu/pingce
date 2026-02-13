@@ -61,10 +61,48 @@ function StudentInfoContent() {
     '新疆': ['乌鲁木齐', '克拉玛依', '吐鲁番', '哈密', '昌吉回族自治州', '博尔塔拉蒙古自治州', '巴音郭楞蒙古自治州', '阿克苏地区', '克孜勒苏柯尔克孜自治州', '喀什地区', '和田地区', '伊犁哈萨克自治州', '塔城地区', '阿勒泰地区'],
   };
   
-  // 页面加载时自动获取省份和城市
+  // 页面加载时自动获取省份和城市（带缓存）
   useEffect(() => {
     const fetchLocation = async () => {
       try {
+        // 先检查缓存
+        const cachedLocation = localStorage.getItem('userLocation');
+        const cacheTime = localStorage.getItem('userLocationTime');
+        
+        // 如果缓存存在且未过期（24小时），直接使用
+        if (cachedLocation && cacheTime) {
+          const cacheAge = Date.now() - parseInt(cacheTime);
+          if (cacheAge < 24 * 60 * 60 * 1000) { // 24小时内
+            const location = JSON.parse(cachedLocation);
+            console.log('使用缓存的定位信息:', location);
+            
+            if (location.province) {
+              const province = location.province;
+              const cityList = cities[province] || [];
+              let selectedCity = '';
+              
+              if (location.city && cityList.includes(location.city)) {
+                selectedCity = location.city;
+              } else if (cityList.length > 0) {
+                selectedCity = cityList[0];
+              }
+              
+              setFormData(prev => ({
+                ...prev,
+                province: province,
+                city: selectedCity,
+              }));
+              
+              setLocationInfo({
+                ip: location.ip,
+                message: location.message
+              });
+            }
+            return;
+          }
+        }
+        
+        // 缓存过期或不存在，请求新数据
         const response = await fetch('/api/location');
         const result = await response.json();
         
@@ -92,10 +130,18 @@ function StudentInfoContent() {
             city: selectedCity,
           }));
           
-          setLocationInfo({
+          const locationData = {
             ip: result.data.ip,
+            province: province,
+            city: apiCity,
             message: result.data.message
-          });
+          };
+          
+          setLocationInfo(locationData);
+          
+          // 缓存结果
+          localStorage.setItem('userLocation', JSON.stringify(locationData));
+          localStorage.setItem('userLocationTime', Date.now().toString());
           
           console.log('自动定位省份:', province, '城市:', selectedCity, 'IP:', result.data.ip);
           if (apiCity !== selectedCity) {
