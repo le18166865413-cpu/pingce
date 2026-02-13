@@ -85,19 +85,22 @@ export class OptimizedQuestionAllocator {
     const selectedEasy = this.selectQuestionsWithTargetScore(
       easyQuestions,
       targetEasyScore,
-      assessmentMode.distribution.easy.scoreRange
+      assessmentMode.distribution.easy.scoreRange,
+      assessmentMode.distribution.easy.count
     );
 
     const selectedMedium = this.selectQuestionsWithTargetScore(
       mediumQuestions,
       targetMediumScore,
-      assessmentMode.distribution.medium.scoreRange
+      assessmentMode.distribution.medium.scoreRange,
+      assessmentMode.distribution.medium.count
     );
 
     const selectedHard = this.selectQuestionsWithTargetScore(
       hardQuestions,
       targetHardScore,
-      assessmentMode.distribution.hard.scoreRange
+      assessmentMode.distribution.hard.scoreRange,
+      assessmentMode.distribution.hard.count
     );
 
     const selected = [...selectedEasy, ...selectedMedium, ...selectedHard];
@@ -165,7 +168,8 @@ export class OptimizedQuestionAllocator {
   private selectQuestionsWithTargetScore(
     questions: Question[],
     targetScore: number,
-    scoreRange: [number, number]
+    scoreRange: [number, number],
+    targetQuestionCount?: number  // 新增参数：目标题目数量
   ): Question[] {
     const selected: Question[] = [];
     let currentScore = 0;
@@ -173,23 +177,40 @@ export class OptimizedQuestionAllocator {
     // 复制题目列表，避免修改原数组
     const availableQuestions = [...questions];
 
-    // 贪心选择 - 修改循环条件，确保能选择足够的题目
-    // 使用 targetScore * 0.8 作为停止条件，避免过早退出
-    const stopScore = targetScore * 0.8;
-    while (currentScore < stopScore && availableQuestions.length > 0) {
-      const remainingScore = targetScore - currentScore;
+    // 如果指定了目标题目数量，优先保证数量
+    if (targetQuestionCount) {
+      while (selected.length < targetQuestionCount && availableQuestions.length > 0) {
+        const remainingScore = targetScore - currentScore;
 
-      // 选择最合适的题目
-      const bestQuestion = this.selectBestQuestionGreedy(availableQuestions, remainingScore, scoreRange);
+        // 选择最合适的题目
+        const bestQuestion = this.selectBestQuestionGreedy(availableQuestions, remainingScore, scoreRange);
 
-      if (!bestQuestion) break;
+        if (!bestQuestion) break;
 
-      // 移除已选择的题目
-      const index = availableQuestions.indexOf(bestQuestion);
-      availableQuestions.splice(index, 1);
+        // 移除已选择的题目
+        const index = availableQuestions.indexOf(bestQuestion);
+        availableQuestions.splice(index, 1);
 
-      selected.push(bestQuestion);
-      currentScore += parseFloat(bestQuestion.score);
+        selected.push(bestQuestion);
+        currentScore += parseFloat(bestQuestion.score);
+      }
+    } else {
+      // 没有指定目标题目数量，使用分数作为目标
+      while (currentScore < targetScore * 0.9 && availableQuestions.length > 0) {
+        const remainingScore = targetScore - currentScore;
+
+        // 选择最合适的题目
+        const bestQuestion = this.selectBestQuestionGreedy(availableQuestions, remainingScore, scoreRange);
+
+        if (!bestQuestion) break;
+
+        // 移除已选择的题目
+        const index = availableQuestions.indexOf(bestQuestion);
+        availableQuestions.splice(index, 1);
+
+        selected.push(bestQuestion);
+        currentScore += parseFloat(bestQuestion.score);
+      }
     }
 
     return selected;

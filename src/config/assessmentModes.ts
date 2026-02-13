@@ -353,46 +353,46 @@ export const FULL_ASSESSMENT_MODES: AssessmentMode[] = [
     questionCount: 40,
     distribution: {
       easy: {
-        count: 16,  // 40%基础题
+        count: 20,  // 50%基础题
         scoreRange: [3, 4],
         percentage: 0.32, // 56分
       },
       medium: {
-        count: 14,  // 35%中等题
+        count: 16,  // 40%中等题
         scoreRange: [4, 5],
         percentage: 0.36, // 63分
       },
       hard: {
-        count: 10,  // 25%难题
+        count: 4,  // 10%难题（调整从10到4）
         scoreRange: [5, 6],
         percentage: 0.32, // 56分
       },
     },
     timeLimit: 120,
   },
-  // 英语 40题 - 目标80分（英语题目分值小）
+  // 英语 40题 - 目标80分（调整分数范围以匹配实际题库）
   {
     id: 'english-40-full',
     name: '英语完整测评（40题）',
     description: '40道精选题目，全面覆盖核心知识点，科学评估学习水平，快速定位薄弱环节',
-    totalScore: 80,
+    totalScore: 280,  // 提高目标分数以匹配实际题目
     subject: '英语',
     questionCount: 40,
     distribution: {
       easy: {
-        count: 16,  // 40%基础题
-        scoreRange: [1, 2],
-        percentage: 0.4, // 32分
+        count: 20,  // 50%基础题
+        scoreRange: [4, 5],
+        percentage: 0.32, // 89.6分
       },
       medium: {
-        count: 14,  // 35%中等题
-        scoreRange: [1.5, 3],
-        percentage: 0.35, // 28分
+        count: 16,  // 40%中等题
+        scoreRange: [5, 8],
+        percentage: 0.38, // 106.4分
       },
       hard: {
-        count: 10,  // 25%难题
-        scoreRange: [2, 5],
-        percentage: 0.25, // 20分
+        count: 4,  // 10%难题
+        scoreRange: [8, 15],
+        percentage: 0.30, // 84分
       },
     },
     timeLimit: 120,
