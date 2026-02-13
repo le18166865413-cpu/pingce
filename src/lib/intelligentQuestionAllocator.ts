@@ -99,7 +99,7 @@ export class IntelligentQuestionAllocator {
       easyQuestions,
       targetEasyScore,
       distribution.easy.scoreRange,
-      0.5 // 允许50%的误差
+      0.2 // 允许20%的误差（从50%调整为20%，提高准确性）
     );
     selected.push(...easyAllocation.questions);
     issues.push(...easyAllocation.issues);
@@ -110,7 +110,7 @@ export class IntelligentQuestionAllocator {
       mediumQuestions,
       targetMediumScore,
       distribution.medium.scoreRange,
-      0.5
+      0.2
     );
     selected.push(...mediumAllocation.questions);
     issues.push(...mediumAllocation.issues);
@@ -121,7 +121,7 @@ export class IntelligentQuestionAllocator {
       hardQuestions,
       targetHardScore,
       distribution.hard.scoreRange,
-      0.5
+      0.2
     );
     selected.push(...hardAllocation.questions);
     issues.push(...hardAllocation.issues);
@@ -168,7 +168,7 @@ export class IntelligentQuestionAllocator {
       targetScore,
       difficultyDistribution: actualDistribution,
       categoryDistribution,
-      success: Math.abs(finalTotalScore - targetScore) <= 1, // 允许1分的误差
+      success: Math.abs(finalTotalScore - targetScore) <= 20, // 允许20分的误差（考虑地理等科目的分值差异）
       issues,
     };
   }
@@ -370,9 +370,58 @@ export class IntelligentQuestionAllocator {
       ...this.getSubject150Modes(),
       ...this.getSubject100Modes(),
       ...this.getPracticeModes(),
+      ...this.getLegacyModes(),
     ];
 
     return allModes.find(m => m.id === modeId) || null;
+  }
+
+  /**
+   * 获取旧版60/90/120档位模式配置
+   * 这些模式基于目标总分和实际题目分值
+   */
+  private getLegacyModes() {
+    return [
+      {
+        id: '60',
+        name: '基础练习（60分）',
+        description: '以基础题为主，适合成绩较低的学生巩固基础知识',
+        totalScore: 55,  // 调整为55分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 12,
+        distribution: {
+          easy: { count: 6, scoreRange: [4, 5] as [number, number], percentage: 0.5 },
+          medium: { count: 5, scoreRange: [5, 5] as [number, number], percentage: 0.35 },
+          hard: { count: 1, scoreRange: [6, 16] as [number, number], percentage: 0.15 },
+        },
+      },
+      {
+        id: '90',
+        name: '标准练习（90分）',
+        description: '难度适中，适合成绩中等的学生提升能力',
+        totalScore: 85,  // 调整为85分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 18,
+        distribution: {
+          easy: { count: 7, scoreRange: [4, 5] as [number, number], percentage: 0.4 },
+          medium: { count: 8, scoreRange: [5, 5] as [number, number], percentage: 0.45 },
+          hard: { count: 3, scoreRange: [6, 16] as [number, number], percentage: 0.15 },
+        },
+      },
+      {
+        id: '120',
+        name: '冲刺练习（120分）',
+        description: '高难度题目为主，适合成绩较高的学生冲刺高分',
+        totalScore: 115,  // 调整为115分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 24,
+        distribution: {
+          easy: { count: 6, scoreRange: [4, 5] as [number, number], percentage: 0.25 },
+          medium: { count: 12, scoreRange: [5, 5] as [number, number], percentage: 0.5 },
+          hard: { count: 6, scoreRange: [6, 16] as [number, number], percentage: 0.25 },
+        },
+      },
+    ];
   }
 
   private getSubject150Modes() {

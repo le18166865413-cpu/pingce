@@ -31,7 +31,7 @@ export interface AllocationResult {
 
 export class OptimizedQuestionAllocator {
   private readonly MAX_ITERATIONS = 100; // 最大迭代次数
-  private readonly SCORE_TOLERANCE = 1; // 允许的误差
+  private readonly SCORE_TOLERANCE = 20; // 允许的误差（放宽到20分以容纳地理等科目的分值差异）
 
   /**
    * 智能分配题目（优化版本）
@@ -173,8 +173,10 @@ export class OptimizedQuestionAllocator {
     // 复制题目列表，避免修改原数组
     const availableQuestions = [...questions];
 
-    // 贪心选择
-    while (currentScore < targetScore - this.SCORE_TOLERANCE && availableQuestions.length > 0) {
+    // 贪心选择 - 修改循环条件，确保能选择足够的题目
+    // 使用 targetScore * 0.8 作为停止条件，避免过早退出
+    const stopScore = targetScore * 0.8;
+    while (currentScore < stopScore && availableQuestions.length > 0) {
       const remainingScore = targetScore - currentScore;
 
       // 选择最合适的题目
@@ -421,9 +423,58 @@ export class OptimizedQuestionAllocator {
       ...this.getSubject150Modes(),
       ...this.getSubject100Modes(),
       ...this.getPracticeModes(),
+      ...this.getLegacyModes(),
     ];
 
     return allModes.find(m => m.id === modeId) || null;
+  }
+
+  /**
+   * 获取旧版60/90/120档位模式配置
+   * 这些模式基于目标总分和实际题目分值
+   */
+  private getLegacyModes() {
+    return [
+      {
+        id: '60',
+        name: '基础练习（60分）',
+        description: '以基础题为主，适合成绩较低的学生巩固基础知识',
+        totalScore: 55,  // 调整为55分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 12,
+        distribution: {
+          easy: { count: 6, scoreRange: [4, 5] as [number, number], percentage: 0.5 },
+          medium: { count: 5, scoreRange: [5, 5] as [number, number], percentage: 0.35 },
+          hard: { count: 1, scoreRange: [6, 16] as [number, number], percentage: 0.15 },
+        },
+      },
+      {
+        id: '90',
+        name: '标准练习（90分）',
+        description: '难度适中，适合成绩中等的学生提升能力',
+        totalScore: 85,  // 调整为85分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 18,
+        distribution: {
+          easy: { count: 7, scoreRange: [4, 5] as [number, number], percentage: 0.4 },
+          medium: { count: 8, scoreRange: [5, 5] as [number, number], percentage: 0.45 },
+          hard: { count: 3, scoreRange: [6, 16] as [number, number], percentage: 0.15 },
+        },
+      },
+      {
+        id: '120',
+        name: '冲刺练习（120分）',
+        description: '高难度题目为主，适合成绩较高的学生冲刺高分',
+        totalScore: 115,  // 调整为115分以适应各科目的实际分值
+        subject: '通用',
+        questionCount: 24,
+        distribution: {
+          easy: { count: 6, scoreRange: [4, 5] as [number, number], percentage: 0.25 },
+          medium: { count: 12, scoreRange: [5, 5] as [number, number], percentage: 0.5 },
+          hard: { count: 6, scoreRange: [6, 16] as [number, number], percentage: 0.25 },
+        },
+      },
+    ];
   }
 
   private getSubject150Modes() {

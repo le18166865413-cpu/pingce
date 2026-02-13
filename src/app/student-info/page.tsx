@@ -168,6 +168,31 @@ function StudentInfoContent() {
     fetchLocation();
   }, []);
   
+  /**
+   * 根据学生成绩自动选择合适的档位
+   * @param subject 科目
+   * @param score 学生成绩（满分150分）
+   * @returns 60/90/120 档位
+   */
+  const selectModeByScore = (subject: string, score: number | null): string => {
+    // 如果没有成绩，默认使用60档位
+    if (!score) return '60';
+    
+    // 根据成绩选择档位
+    // 0-50分：60档位（基础题为主，适合巩固基础）
+    // 50-100分：90档位（中等难度，适合提升）
+    // 100-150分：120档位（高难度，适合冲刺高分）
+    const scoreRatio = score / 150;
+    
+    if (scoreRatio < 0.33) {
+      return '60';  // 成绩低于50分（33%）
+    } else if (scoreRatio < 0.67) {
+      return '90';  // 成绩50-100分（33%-67%）
+    } else {
+      return '120'; // 成绩高于100分（67%以上）
+    }
+  };
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -191,8 +216,14 @@ function StudentInfoContent() {
       
       const result = await response.json();
       if (result.success) {
-        // 跳转到答题页面，带上学生ID和科目
-        router.push(`/quiz?mode=${mode}&studentId=${result.student.id}&subject=${formData.subject}`);
+        // 根据学生成绩自动选择合适的档位
+        const recentScore = formData.recentScore ? parseFloat(formData.recentScore) : null;
+        const selectedMode = selectModeByScore(formData.subject, recentScore);
+        
+        console.log(`学生成绩: ${recentScore}，自动选择档位: ${selectedMode}`);
+        
+        // 跳转到答题页面，带上学生ID、科目和自动选择的档位
+        router.push(`/quiz?mode=${selectedMode}&studentId=${result.student.id}&subject=${formData.subject}`);
       }
     } catch (error) {
       console.error('保存学生信息失败:', error);
