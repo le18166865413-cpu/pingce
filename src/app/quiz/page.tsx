@@ -50,6 +50,8 @@ function QuizContent() {
       });
 
       const result = await response.json();
+      console.log('智能分配器响应:', { success: result.success, issues: result.issues, selectedQuestionsCount: result.selectedQuestions?.length });
+
       if (result.success) {
         setQuestions(result.selectedQuestions);
         // 更新当前题目标题为实际模式
