@@ -75,6 +75,10 @@ export class IntelligentQuestionAllocator {
     const mediumQuestions = questions.filter(q => q.difficulty === 'medium');
     const hardQuestions = questions.filter(q => q.difficulty === 'hard');
 
+    console.log(`[allocateIntelligentByMode] ${subject} - 题库: easy=${easyQuestions.length}, medium=${mediumQuestions.length}, hard=${hardQuestions.length}, 模式=${mode}`);
+    const fs = require('fs');
+    fs.appendFileSync('/tmp/allocate.log', `[${new Date().toISOString()}] ${subject} - 题库: easy=${easyQuestions.length}, medium=${mediumQuestions.length}, hard=${hardQuestions.length}, 模式=${mode}\n`);
+
     // 检查是否有足够的题目
     const requiredEasyCount = Math.ceil(assessmentMode.questionCount * distribution.easy.percentage);
     const requiredMediumCount = Math.ceil(assessmentMode.questionCount * distribution.medium.percentage);
@@ -95,47 +99,55 @@ export class IntelligentQuestionAllocator {
 
     // 1. 分配Easy题目
     const targetEasyScore = targetScore * distribution.easy.percentage;
+    console.log(`[allocateIntelligentByMode] 开始分配Easy: 目标${distribution.easy.count}题, ${targetEasyScore}分, 可用${easyQuestions.length}题`);
     const easyAllocation = this.allocateByDifficulty(
       easyQuestions,
       targetEasyScore,
       distribution.easy.scoreRange,
-      0.3, // 允许30%的误差
+      0.05, // 降低tolerance到0.05，更严格要求题目数量
       distribution.easy.count  // 传入目标题目数量
     );
+    console.log(`[allocateIntelligentByMode] Easy分配完成: ${easyAllocation.questions.length}题`);
     selected.push(...easyAllocation.questions);
     issues.push(...easyAllocation.issues);
 
     // 2. 分配Medium题目
     const targetMediumScore = targetScore * distribution.medium.percentage;
+    console.log(`[allocateIntelligentByMode] 开始分配Medium: 目标${distribution.medium.count}题, ${targetMediumScore}分, 可用${mediumQuestions.length}题`);
     const mediumAllocation = this.allocateByDifficulty(
       mediumQuestions,
       targetMediumScore,
       distribution.medium.scoreRange,
-      0.3,
+      0.05,
       distribution.medium.count
     );
+    console.log(`[allocateIntelligentByMode] Medium分配完成: ${mediumAllocation.questions.length}题`);
     selected.push(...mediumAllocation.questions);
     issues.push(...mediumAllocation.issues);
 
     // 3. 分配Hard题目
     const targetHardScore = targetScore * distribution.hard.percentage;
+    console.log(`[allocateIntelligentByMode] 开始分配Hard: 目标${distribution.hard.count}题, ${targetHardScore}分, 可用${hardQuestions.length}题`);
     const hardAllocation = this.allocateByDifficulty(
       hardQuestions,
       targetHardScore,
       distribution.hard.scoreRange,
-      0.3,
+      0.05,
       distribution.hard.count
     );
+    console.log(`[allocateIntelligentByMode] Hard分配完成: ${hardAllocation.questions.length}题`);
     selected.push(...hardAllocation.questions);
     issues.push(...hardAllocation.issues);
 
     // 4. 计算总分
     const totalScore = selected.reduce((sum, q) => sum + parseFloat(q.score), 0);
 
-    // 5. 精细调整（确保总分准确）
-    const finalSelection = this.fineTuneScore(selected, targetScore, issues);
+    console.log(`[allocateIntelligentByMode] ${subject} - 分配完成: ${selected.length}题, ${totalScore}分`);
+    // 暂时禁用精细调整
+    // const finalSelection = this.fineTuneScore(selected, targetScore, issues);
+    const finalSelection = selected;
 
-    // 6. 按题目编号排序
+    // 5. 按题目编号排序
     finalSelection.sort((a, b) => a.questionNumber - b.questionNumber);
 
     // 7. 统计分类分布
@@ -190,13 +202,6 @@ export class IntelligentQuestionAllocator {
     const selected: Question[] = [];
     let currentScore = 0;
 
-    // 按知识点分组，确保多样性
-    const questionsByCategory = this.groupByCategory(questions);
-
-    // 策略1：从每个知识点选择题目
-    const categories = Object.keys(questionsByCategory);
-    let categoryIndex = 0;
-
     // 计算目标题目数量
     let targetQuestionCount: number;
     if (targetCount) {
@@ -208,41 +213,101 @@ export class IntelligentQuestionAllocator {
       targetQuestionCount = Math.ceil(targetScore / avgScore);
     }
 
-    while (selected.length < targetQuestionCount && selected.length < questions.length) {
-      const category = categories[categoryIndex % categories.length];
-      const categoryQuestions = questionsByCategory[category];
+    // 如果有目标题目数量，优先选择低分题目，确保能够分配到目标数量
+    if (targetCount) {
+      // 按分值排序，优先选择低分题目
+      const sortedQuestions = [...questions].sort((a, b) => parseFloat(a.score) - parseFloat(b.score));
 
-      // 选择该知识点中未选过的题目
-      const availableQuestions = categoryQuestions.filter(q => !selected.includes(q));
-
-      if (availableQuestions.length === 0) {
-        categoryIndex++;
-        continue;
+      for (let i = 0; i < targetCount && i < sortedQuestions.length; i++) {
+        selected.push(sortedQuestions[i]);
+        currentScore += parseFloat(sortedQuestions[i].score);
       }
 
-      // 选择分值最合适的题目
-      const bestQuestion = this.selectBestQuestion(availableQuestions, targetScore - currentScore, scoreRange);
-      selected.push(bestQuestion);
-      currentScore += parseFloat(bestQuestion.score);
+      console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 按分数分配: 已选${selected.length}题, ${currentScore}分`);
+    } else {
+      // 没有目标题目数量，使用原来的逻辑
+      // 按知识点分组，确保多样性
+      const questionsByCategory = this.groupByCategory(questions);
 
-      categoryIndex++;
+      // 策略1：从每个知识点选择题目
+      const categories = Object.keys(questionsByCategory);
+      let categoryIndex = 0;
+
+      console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 开始分配: 目标${targetQuestionCount}题, 可用${questions.length}题`);
+
+      let iterationCount = 0;
+      let categoriesExhaustedCount = 0;
+      while (selected.length < targetQuestionCount) {
+        iterationCount++;
+        const category = categories[categoryIndex % categories.length];
+        const categoryQuestions = questionsByCategory[category];
+
+        // 选择该知识点中未选过的题目
+        const availableQuestions = categoryQuestions.filter(q => !selected.includes(q));
+
+        if (availableQuestions.length === 0) {
+          categoryIndex++;
+          // 检查是否所有知识点的题目都已被选中
+          const allCategoriesExhausted = categories.every(cat =>
+            questionsByCategory[cat].every(q => selected.includes(q))
+          );
+          if (allCategoriesExhausted) {
+            // 从全局剩余题目中选择
+            const globalRemainingQuestions = questions.filter(q => !selected.includes(q));
+            if (globalRemainingQuestions.length > 0) {
+              const bestQuestion = this.selectBestQuestion(globalRemainingQuestions, targetScore - currentScore, scoreRange);
+              if (bestQuestion) {
+                selected.push(bestQuestion);
+                currentScore += parseFloat(bestQuestion.score);
+                continue;
+              }
+            }
+            console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 所有题目已选完，已选${selected.length}题`);
+            break;
+          }
+          continue;
+        }
+
+        // 选择分值最合适的题目
+        const bestQuestion = this.selectBestQuestion(availableQuestions, targetScore - currentScore, scoreRange);
+        if (!bestQuestion) {
+          console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 无法选择题目: 可用题目${availableQuestions.length}个，剩余分数${targetScore - currentScore}`);
+          categoryIndex++;
+          continue;
+        }
+        selected.push(bestQuestion);
+        currentScore += parseFloat(bestQuestion.score);
+
+        categoryIndex++;
+        categoriesExhaustedCount = 0; // 重置计数器
+      }
+
+      console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 循环完成: 迭代${iterationCount}次，已选${selected.length}题，当前分数${currentScore}分`);
     }
+
+    console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 策略1完成: 已选${selected.length}题, ${currentScore}分 (目标${targetQuestionCount}题, ${targetScore}分)`);
 
     // 策略2：如果题目数量不够，从剩余题目中选择
     if (selected.length < targetQuestionCount) {
       const remainingQuestions = questions.filter(q => !selected.includes(q));
+      console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 策略2: 还需要${targetQuestionCount - selected.length}题, 剩余${remainingQuestions.length}题可用`);
 
+      // 强制添加题目，直到达到目标数量
+      let addedCount = 0;
       for (const q of remainingQuestions) {
         selected.push(q);
         currentScore += parseFloat(q.score);
+        addedCount++;
 
         if (selected.length >= targetQuestionCount) {
           break;
         }
       }
+      console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 策略2完成: 添加${addedCount}题, 总共${selected.length}题, ${currentScore}分`);
     }
 
     // 检查是否达标
+    console.log(`[allocateByDifficulty] ${questions[0]?.difficulty || 'unknown'} - 达标检查: 已选${selected.length}题 (目标${targetQuestionCount}题, 下限${Math.floor(targetQuestionCount * (1 - tolerance))}题)`);
     if (selected.length < targetQuestionCount * (1 - tolerance)) {
       issues.push(
         `${questions[0].difficulty}题目数量不足（需要${targetQuestionCount}道，实际${selected.length}道）`
@@ -289,7 +354,12 @@ export class IntelligentQuestionAllocator {
     }
 
     // 如果没有合适的，返回分值最小的
-    return sortedByScore[sortedByScore.length - 1];
+    if (sortedByScore.length > 0) {
+      return sortedByScore[sortedByScore.length - 1];
+    }
+
+    // 如果仍然没有题目，返回第一个题目
+    return questions[0];
   }
 
   /**
