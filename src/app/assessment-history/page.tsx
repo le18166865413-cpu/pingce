@@ -14,6 +14,7 @@ import {
   Download,
   RefreshCw,
   Filter,
+  Trash2,
 } from 'lucide-react';
 
 interface AssessmentRecord {
@@ -135,6 +136,43 @@ function AssessmentHistoryContent() {
       case '90': return 'bg-blue-100 text-blue-700';
       case '120': return 'bg-purple-100 text-purple-700';
       default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  const handleDeleteClick = (assessmentId: string) => {
+    setDeletingId(assessmentId);
+    setShowDeleteConfirm(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!deletingId) return;
+
+    try {
+      const response = await fetch(`/api/assessment/${deletingId}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('删除失败');
+      }
+
+      const result = await response.json();
+
+      if (result.success) {
+        // 重新加载记录
+        await loadRecords();
+      } else {
+        alert(result.error || '删除失败');
+      }
+    } catch (error) {
+      console.error('删除评测记录失败:', error);
+      alert('删除失败，请稍后重试');
+    } finally {
+      setShowDeleteConfirm(false);
+      setDeletingId(null);
     }
   };
 
@@ -359,6 +397,13 @@ function AssessmentHistoryContent() {
                         导出
                       </button>
                       <button
+                        onClick={() => handleDeleteClick(record.assessment.id)}
+                        className="inline-flex items-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        删除
+                      </button>
+                      <button
                         onClick={() => handleViewReport(record.assessment.id)}
                         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
                       >
@@ -394,6 +439,33 @@ function AssessmentHistoryContent() {
               </div>
             )}
           </>
+        )}
+
+        {/* Delete Confirmation Dialog */}
+        {showDeleteConfirm && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div className="fixed inset-0 bg-black/50" onClick={() => setShowDeleteConfirm(false)}></div>
+            <div className="relative z-10 rounded-lg bg-white p-6 shadow-xl max-w-md w-full mx-4">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">确认删除</h3>
+              <p className="text-gray-600 mb-6">
+                确定要删除这条评测记录吗？删除后将无法恢复。
+              </p>
+              <div className="flex justify-end gap-3">
+                <button
+                  onClick={() => setShowDeleteConfirm(false)}
+                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  取消
+                </button>
+                <button
+                  onClick={handleDeleteConfirm}
+                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                >
+                  确认删除
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </main>
     </div>
