@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from 'coze-coding-dev-sdk';
 import { questions } from '@/storage/database/shared/schema';
 import { ImportHistoryManager } from '@/storage/database/importHistoryManager';
+import { sql } from 'drizzle-orm';
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,6 +41,19 @@ export async function POST(request: NextRequest) {
           failedQuestions.push({
             id: q.id || '未提供',
             reason: '缺少必填字段',
+          });
+          continue;
+        }
+
+        // 检查内容是否已存在（防止重复导入）
+        const existingQuestion = await db.execute(
+          sql`SELECT id FROM questions WHERE content = ${q.content} AND correct_answer = ${q.correctAnswer || null} LIMIT 1`
+        );
+
+        if (existingQuestion.rows.length > 0) {
+          skippedQuestions.push({
+            id: q.id || '未提供',
+            reason: '内容已存在',
           });
           continue;
         }
