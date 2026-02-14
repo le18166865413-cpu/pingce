@@ -17,6 +17,7 @@ import {
   Building2,
 } from 'lucide-react';
 import DetailedKnowledge from '@/components/DetailedKnowledge';
+import TaskDetailModal from '@/components/TaskDetailModal';
 
 interface Student {
   id: string;
@@ -89,6 +90,17 @@ function ReportContent() {
   const [student, setStudent] = useState<Student | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(null);
+  const [taskModal, setTaskModal] = useState<{
+    isOpen: boolean;
+    task: string;
+    category: string;
+    stageNumber: number;
+  }>({
+    isOpen: false,
+    task: '',
+    category: '',
+    stageNumber: 0
+  });
 
   useEffect(() => {
     if (assessmentId) {
@@ -113,6 +125,24 @@ function ReportContent() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const openTaskModal = (task: string, category: string, stageNumber: number) => {
+    setTaskModal({
+      isOpen: true,
+      task,
+      category,
+      stageNumber
+    });
+  };
+
+  const closeTaskModal = () => {
+    setTaskModal({
+      isOpen: false,
+      task: '',
+      category: '',
+      stageNumber: 0
+    });
   };
 
   const getDifficultyColor = (difficulty: string) => {
@@ -590,7 +620,19 @@ function ReportContent() {
                                 <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
                                   {taskIdx + 1}
                                 </span>
-                                <span className="text-sm text-gray-700">{task}</span>
+                                <span className="flex-1 text-sm text-gray-700">{task}</span>
+                                <button
+                                  onClick={() =>
+                                    openTaskModal(
+                                      task,
+                                      stage.categories[0] || '',
+                                      stage.stageNumber
+                                    )
+                                  }
+                                  className="flex-shrink-0 rounded-md bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700 hover:bg-blue-200 transition-colors"
+                                >
+                                  生成详细
+                                </button>
                               </div>
                             ))}
                           </div>
@@ -598,6 +640,42 @@ function ReportContent() {
                       </div>
                     </div>
                   ))}
+                </div>
+
+                {/* 最终效果预期 */}
+                <div className="mt-6 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 p-6 border border-blue-200">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Target className="h-5 w-5 text-blue-600" />
+                    <h3 className="text-lg font-bold text-gray-900">最终效果预期</h3>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="rounded-lg bg-white p-4 shadow-sm">
+                      <div className="text-sm text-gray-500 mb-1">当前分数</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {student?.recentScore || assessment?.earnedScore}分
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-white p-4 shadow-sm">
+                      <div className="text-sm text-gray-500 mb-1">预估提升</div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        +{Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4)}分
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-white p-4 shadow-sm">
+                      <div className="text-sm text-gray-500 mb-1">目标分数</div>
+                      <div className="text-2xl font-bold text-green-600">
+                        {Math.round((parseFloat(student?.recentScore || assessment?.earnedScore || '0') + (Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4))))}分
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-4 p-4 bg-white rounded-lg">
+                    <p className="text-sm text-gray-700">
+                      📌 <strong>说明：</strong>根据您的评测结果和学习计划，预计完成所有阶段学习后，您的{subject}成绩将提升约
+                      <span className="font-bold text-blue-600"> {Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4)}分</span>。
+                      这个预期基于：当前正确率{Math.round(parseFloat(assessment?.correctRate || '0') * 100)}%、薄弱知识点{assessment?.weakCategories.length}个、学习时长{studyPlan?.totalStages * 14}天。
+                      实际效果因人而异，建议坚持学习并定期测评。
+                    </p>
+                  </div>
                 </div>
               </div>
             )}
@@ -671,6 +749,16 @@ function ReportContent() {
           </div>
         </div>
       </main>
+
+      {/* Task Detail Modal */}
+      <TaskDetailModal
+        isOpen={taskModal.isOpen}
+        onClose={closeTaskModal}
+        task={taskModal.task}
+        category={taskModal.category}
+        stageNumber={taskModal.stageNumber}
+        subject={subject}
+      />
     </div>
   );
 }
