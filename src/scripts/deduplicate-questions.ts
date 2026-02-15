@@ -8,7 +8,7 @@
 import { getDb } from 'coze-coding-dev-sdk';
 import { questions } from '@/storage/database/shared/schema';
 import { sql, eq, and } from 'drizzle-orm';
-import { LLM } from '@coze-coding-dev-sdk';
+import { LLMClient, Config } from 'coze-coding-dev-sdk';
 
 interface DeduplicationResult {
   totalProcessed: number;
@@ -128,11 +128,8 @@ async function resolveAnswerConflictsWithLLM(db: any, conflictGroups: DuplicateG
   let resolvedCount = 0;
   const errors: string[] = [];
 
-  const llm = new LLM({
-    apiKey: process.env.COZE_API_KEY || '',
-    baseURL: process.env.COZE_API_BASE_URL || '',
-    model: 'deepseek-chat',
-  });
+  const config = new Config();
+  const llm = new LLMClient(config);
 
   for (const group of conflictGroups.slice(0, 10)) { // 限制处理数量
     try {
@@ -166,8 +163,8 @@ ${group.questions.map((q, idx) => `
 }
 `;
 
-      const response = await llm.chat({
-        messages: [
+      const response = await llm.invoke(
+        [
           {
             role: 'system',
             content: '你是一位专业的教师，擅长判断题目的正确性和一致性。'
@@ -177,10 +174,13 @@ ${group.questions.map((q, idx) => `
             content: prompt
           }
         ],
-        stream: false,
-      });
+        {
+          model: 'deepseek-v3-2-251201',
+          temperature: 0.3,
+        }
+      );
 
-      let content = response?.output || response?.choices?.[0]?.message?.content || '';
+      let content = response.content || '';
 
       // 提取JSON
       const jsonMatch = content.match(/\{[\s\S]*\}/);
@@ -240,11 +240,8 @@ async function resolveCategoryConflictsWithLLM(db: any, conflictGroups: Duplicat
   let resolvedCount = 0;
   const errors: string[] = [];
 
-  const llm = new LLM({
-    apiKey: process.env.COZE_API_KEY || '',
-    baseURL: process.env.COZE_API_BASE_URL || '',
-    model: 'deepseek-chat',
-  });
+  const config = new Config();
+  const llm = new LLMClient(config);
 
   for (const group of conflictGroups.slice(0, 10)) { // 限制处理数量
     try {
@@ -276,8 +273,8 @@ ${[...new Set(group.questions.map(q => q.category))].join(', ')}
 }
 `;
 
-      const response = await llm.chat({
-        messages: [
+      const response = await llm.invoke(
+        [
           {
             role: 'system',
             content: '你是一位专业的化学教师，擅长题目知识点分类。'
@@ -287,10 +284,13 @@ ${[...new Set(group.questions.map(q => q.category))].join(', ')}
             content: prompt
           }
         ],
-        stream: false,
-      });
+        {
+          model: 'deepseek-v3-2-251201',
+          temperature: 0.3,
+        }
+      );
 
-      let content_llm = response?.output || response?.choices?.[0]?.message?.content || '';
+      let content_llm = response.content || '';
 
       // 提取JSON
       const jsonMatch = content_llm.match(/\{[\s\S]*\}/);

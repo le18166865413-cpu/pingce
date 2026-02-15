@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { LLM } from '@coze-coding-dev-sdk';
+import { LLMClient, Config } from 'coze-coding-dev-sdk';
 
 // 缓存机制，避免重复调用LLM
 const cache = new Map<string, {
@@ -25,12 +25,9 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // 初始化LLM
-    const llm = new LLM({
-      apiKey: process.env.COZE_API_KEY || '',
-      baseURL: process.env.COZE_API_BASE_URL || '',
-      model: 'deepseek-chat',
-    });
+    // 初始化LLMClient
+    const config = new Config();
+    const client = new LLMClient(config);
 
     // 构建提示词
     const prompt = `你是一位专业的${subject}教师，正在为学生制定详细的学习计划。
@@ -63,8 +60,8 @@ export async function POST(request: NextRequest) {
 现在开始生成：`;
 
     // 调用LLM生成内容
-    const response = await llm.chat({
-      messages: [
+    const response = await client.invoke(
+      [
         {
           role: 'system',
           content: '你是一位专业的高中教师，擅长制定详细的学习计划和教学方案。'
@@ -74,10 +71,13 @@ export async function POST(request: NextRequest) {
           content: prompt
         }
       ],
-      stream: false,
-    });
+      {
+        model: 'deepseek-v3-2-251201',
+        temperature: 0.7,
+      }
+    );
 
-    let content = response?.output || response?.choices?.[0]?.message?.content || '';
+    let content = response.content || '';
 
     // 提取JSON内容
     let details;
