@@ -84,7 +84,7 @@ async function findDuplicateQuestions() {
   }));
   report.stats.exactDuplicates = contentDuplicates.rows.length;
 
-  console.log(`   找到 ${contentDuplicates.length} 组完全重复的题目\n`);
+  console.log(`   找到 ${contentDuplicates.rows.length} 组完全重复的题目\n`);
 
   // 3. 查找内容相同但答案不同的题目
   console.log('📋 查找内容相同但答案不同的题目...');
@@ -117,7 +117,7 @@ async function findDuplicateQuestions() {
   }));
   report.stats.withDifferentAnswer = answerDuplicates.rows.length;
 
-  console.log(`   找到 ${answerDuplicates.length} 组内容相同但答案不同的题目\n`);
+  console.log(`   找到 ${answerDuplicates.rows.length} 组内容相同但答案不同的题目\n`);
 
   // 4. 查找内容相同但知识点不同的题目
   console.log('📋 查找内容相同但知识点不同的题目...');
@@ -149,7 +149,7 @@ async function findDuplicateQuestions() {
   }));
   report.stats.withDifferentCategory = categoryDuplicates.rows.length;
 
-  console.log(`   找到 ${categoryDuplicates.length} 组内容相同但知识点不同的题目\n`);
+  console.log(`   找到 ${categoryDuplicates.rows.length} 组内容相同但知识点不同的题目\n`);
 
   // 5. 按科目统计重复情况
   console.log('📊 按科目统计重复情况...');

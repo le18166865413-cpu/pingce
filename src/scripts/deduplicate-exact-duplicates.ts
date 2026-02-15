@@ -6,14 +6,14 @@ import { getDb } from 'coze-coding-dev-sdk';
 import { sql } from 'drizzle-orm';
 
 function selectQuestionToKeep(questionGroup: any[]): string {
-  const priority = {
+  const priority: Record<string, number> = {
     real: 3,
     simulation: 2,
     practice: 1,
   };
 
   questionGroup.sort((a, b) => {
-    const priorityDiff = priority[b.questionTag] - priority[a.questionTag];
+    const priorityDiff = priority[b.questionTag || 'practice'] - priority[a.questionTag || 'practice'];
     if (priorityDiff !== 0) return priorityDiff;
     return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
   });
@@ -71,8 +71,8 @@ async function removeExactDuplicates() {
     try {
       const keepId = selectQuestionToKeep(group.questions);
       const deleteIds = group.questions
-        .filter((q) => q.id !== keepId)
-        .map((q) => q.id);
+        .filter((q: any) => q.id !== keepId)
+        .map((q: any) => q.id);
 
       if (deleteIds.length === 0) continue;
 

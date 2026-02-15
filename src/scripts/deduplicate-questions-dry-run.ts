@@ -23,20 +23,20 @@ interface DuplicateGroup {
 }
 
 function selectQuestionToKeep(questionGroup: any[]): { id: string; reason: string } {
-  const priority = {
+  const priority: Record<string, number> = {
     real: 3,
     simulation: 2,
     practice: 1,
   };
 
   questionGroup.sort((a, b) => {
-    const priorityDiff = priority[b.questionTag] - priority[a.questionTag];
+    const priorityDiff = priority[b.questionTag || 'practice'] - priority[a.questionTag || 'practice'];
     if (priorityDiff !== 0) return priorityDiff;
     return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
   });
 
   const keep = questionGroup[0];
-  const reason = `题型标签: ${keep.questionTag} (优先级${priority[keep.questionTag]}), 创建时间: ${keep.createdAt}`;
+  const reason = `题型标签: ${keep.questionTag} (优先级${priority[keep.questionTag || 'practice']}), 创建时间: ${keep.createdAt}`;
 
   return { id: keep.id, reason };
 }
@@ -89,8 +89,8 @@ async function dryRunDeduplication() {
     console.log(`   🟢 保留: ${keep.id}`);
     console.log(`      原因: ${keep.reason}`);
 
-    const toDelete = group.questions.filter((q) => q.id !== keep.id);
-    console.log(`   🔴 删除: ${toDelete.map(q => q.id).join(', ')}`);
+    const toDelete = group.questions.filter((q: any) => q.id !== keep.id);
+    console.log(`   🔴 删除: ${toDelete.map((q: any) => q.id).join(', ')}`);
     console.log('');
   });
 
@@ -144,7 +144,7 @@ async function dryRunDeduplication() {
 
   answerConflicts.slice(0, 5).forEach((group, idx) => {
     console.log(`${idx + 1}. "${group.content.substring(0, 50)}..."`);
-    const answers = [...new Set(group.questions.map(q => q.correctAnswer).filter(Boolean))];
+    const answers = [...new Set(group.questions.map((q: any) => q.correctAnswer).filter(Boolean))];
     console.log(`   不同答案: ${answers.join(', ')}`);
     console.log(`   涉及题目: ${group.questions.length} 个`);
     console.log('');
@@ -190,7 +190,7 @@ async function dryRunDeduplication() {
 
   categoryConflicts.slice(0, 5).forEach((group, idx) => {
     console.log(`${idx + 1}. "${group.content.substring(0, 50)}..."`);
-    const categories = [...new Set(group.questions.map(q => q.category))];
+    const categories = [...new Set(group.questions.map((q: any) => q.category))];
     console.log(`   不同知识点: ${categories.join(', ')}`);
     console.log(`   涉及题目: ${group.questions.length} 个`);
     console.log('');

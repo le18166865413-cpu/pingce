@@ -31,6 +31,7 @@ interface DuplicateGroup {
     questionTag: string;
     createdAt: string;
     questionNumber: number;
+    options?: any;
   }>;
 }
 
@@ -72,7 +73,7 @@ async function getExactDuplicates(db: any) {
  * 同等条件下，保留创建时间较早的记录
  */
 function selectQuestionToKeep(questionGroup: any[]): string {
-  const priority = {
+  const priority: Record<string, number> = {
     real: 3,
     simulation: 2,
     practice: 1,
@@ -80,7 +81,7 @@ function selectQuestionToKeep(questionGroup: any[]): string {
 
   // 按优先级和创建时间排序
   questionGroup.sort((a, b) => {
-    const priorityDiff = priority[b.questionTag] - priority[a.questionTag];
+    const priorityDiff = priority[b.questionTag || 'practice'] - priority[a.questionTag || 'practice'];
     if (priorityDiff !== 0) return priorityDiff;
     return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
   });
