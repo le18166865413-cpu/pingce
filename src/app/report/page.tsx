@@ -658,21 +658,21 @@ function ReportContent() {
                     <div className="rounded-lg bg-white p-4 shadow-sm">
                       <div className="text-sm text-gray-500 mb-1">预估提升</div>
                       <div className="text-2xl font-bold text-blue-600">
-                        +{Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4)}分
+                        +{Math.round((parseFloat(String(assessment?.correctRate ?? '0')) * 100 + 15) * 0.4)}分
                       </div>
                     </div>
                     <div className="rounded-lg bg-white p-4 shadow-sm">
                       <div className="text-sm text-gray-500 mb-1">目标分数</div>
                       <div className="text-2xl font-bold text-green-600">
-                        {Math.round((parseFloat(student?.recentScore || assessment?.earnedScore || '0') + (Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4))))}分
+                        {Math.round((parseFloat(String(student?.recentScore ?? assessment?.earnedScore ?? '0')) + (Math.round((parseFloat(String(assessment?.correctRate ?? '0')) * 100 + 15) * 0.4))))}分
                       </div>
                     </div>
                   </div>
                   <div className="mt-4 p-4 bg-white rounded-lg">
                     <p className="text-sm text-gray-700">
                       📌 <strong>说明：</strong>根据您的评测结果和学习计划，预计完成所有阶段学习后，您的{subject}成绩将提升约
-                      <span className="font-bold text-blue-600"> {Math.round((parseFloat(assessment?.correctRate || '0') * 100 + 15) * 0.4)}分</span>。
-                      这个预期基于：当前正确率{Math.round(parseFloat(assessment?.correctRate || '0') * 100)}%、薄弱知识点{assessment?.weakCategories.length}个、学习时长{studyPlan?.totalStages * 14}天。
+                      <span className="font-bold text-blue-600"> {Math.round((parseFloat(String(assessment?.correctRate ?? '0')) * 100 + 15) * 0.4)}分</span>。
+                      这个预期基于：当前正确率{Math.round(parseFloat(String(assessment?.correctRate ?? '0')) * 100)}%、薄弱知识点{assessment?.weakCategories.length}个、学习时长{studyPlan?.totalStages * 14}天。
                       实际效果因人而异，建议坚持学习并定期测评。
                     </p>
                   </div>
