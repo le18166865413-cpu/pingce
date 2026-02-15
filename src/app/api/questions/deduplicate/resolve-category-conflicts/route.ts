@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
             '写作',
           ];
         } else {
-          categories = [...new Set(group.questions.map((q: any) => q.category))];
+          categories = [...new Set(group.questions.map((q: any) => q.category))] as string[];
         }
 
         const prompt = `
