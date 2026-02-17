@@ -76,11 +76,11 @@ async function importQuestions(questionsData: ImportQuestion[]): Promise<ImportR
       // 生成新的ID
       const newId = randomUUID();
 
-      // 插入题目
+      // 插入题目（支持图片）
       await db.execute(
         sql`INSERT INTO questions (
           id, question_number, content, options, difficulty, category, subject, score,
-          correct_answer, question_type, question_tag, created_at
+          correct_answer, question_type, question_tag, image_url, created_at
         ) VALUES (
           ${newId},
           ${question.questionNumber},
@@ -93,11 +93,13 @@ async function importQuestions(questionsData: ImportQuestion[]): Promise<ImportR
           ${question.correctAnswer},
           ${question.questionType},
           ${question.questionTag},
+          ${question.imageUrl || null},
           ${new Date().toISOString()}
         )`
       );
 
-      console.log(`成功导入题目: ${question.questionNumber} - ${question.content.substring(0, 30)}...`);
+      const imageMsg = question.imageUrl ? ` [含图片: ${question.imageUrl}]` : '';
+      console.log(`成功导入题目: ${question.questionNumber} - ${question.content.substring(0, 30)}...${imageMsg}`);
       result.insertedCount++;
 
     } catch (error) {
