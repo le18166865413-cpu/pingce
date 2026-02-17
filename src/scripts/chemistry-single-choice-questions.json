@@ -1,0 +1,362 @@
+[
+  {
+    "id": "chem-001",
+    "questionNumber": 1,
+    "content": "有同学在化学学习中自己总结了以下四个结论，你认为不正确的是( )",
+    "options": {
+      "A": "化学反应中原子团可重新组合、也可以破裂，爆炸过程中一定伴随着化学反应",
+      "B": "要降低温室气体排放量的关健之一就是能源问题，大办推广氢能、核能、风能、生物质能、太阳能等都可有利于实行低碳",
+      "C": "氮的固定过程中必定发生氧化还原反应。合成氨、化石燃料燃烧等都是氮固定的重要途径，都会影响自然界中的氮循环平衡",
+      "D": "化学家合成和分离了超过4500万种物质基础。化学合成和分离技术为信息技术、生物技术、航空航天技术等奠定了物质基础"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.82",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-002",
+    "questionNumber": 2,
+    "content": "2011年为国际化学年，主题为化学-我们的生活，我们的未来。下列说法错误的是( )",
+    "options": {
+      "A": "化学是一门以实验为基础的自然科学",
+      "B": "化学是在原子、分子水平上研究物质的科学",
+      "C": "绿色化学的核心是应用化学原理对环境污染进行治理",
+      "D": "化学是生命科学、材料科学、能源科学等的重要基础"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.31",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-003",
+    "questionNumber": 3,
+    "content": "1998年诺贝尔化学奖授予科恩(美)和波普尔(英)以表彰他们在理论化学领域作出的重大贡献。他们的工作使实验和理论能够共同协力探讨分子体系的性质，引起整个化学领域正在经历一场革命的变化。下列说法正确的是( )",
+    "options": {
+      "A": "化学不再是纯实验科学",
+      "B": "化学不再需要实验",
+      "C": "化学不做实验，就什么都不知道",
+      "D": "未来化学的方向还是经验化"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.17",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-004",
+    "questionNumber": 4,
+    "content": "2011年被第63届联合国大会定为国际化学年。联合国教科文组织以化学，我们的生活，我们的未来为主题庆祝化学取得的成就和化学为人类文明进步所作出的重要贡献。下列说法不正确的是( )",
+    "options": {
+      "A": "古代的陶瓷、砖瓦，现代的玻璃、水泥等，都是硅酸盐产品",
+      "B": "哈伯发明的高压合成氨技术大大缓解了人类所面临的粮食危机问题",
+      "C": "利用二氧化碳等原料合成的聚碳酸酯类可降解塑料有利于减少白色污染",
+      "D": "贝采利乌斯首次人工合成尿素，彻底动摇了生命力论，使有机化学得到迅猛发展"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.6",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-005",
+    "questionNumber": 5,
+    "content": "下列叙述不能体现化学让生活更美好这一主旨的是( )",
+    "options": {
+      "A": "风力发电，让能源更清洁",
+      "B": "合成塑料，让材料更丰富",
+      "C": "合成药物，让人类更健康",
+      "D": "环保涂料，让环境更宜居"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.6",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-006",
+    "questionNumber": 6,
+    "content": "著名化学家、诺贝尔奖获得者西博格博士1979年在美国化学会成立100周年大会上的讲话中指出化学是人类进步的关键。下列对化学的认识不正确的是( )",
+    "options": {
+      "A": "英国科学家道尔顿1661年提出化学元素的概念，标志着近代化学的诞生",
+      "B": "化学是在原子、分子水平上认识物质的组成、结构、性质、变化、制备和应用的自然科学",
+      "C": "化学既是一门具有创造性的科学，还是一门具有实用性的科学",
+      "D": "现代化学还将在能源与资源、材料科学、环境科学、医药与健康等领域产生广泛的影响"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.26",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-007",
+    "questionNumber": 7,
+    "content": "化学是一门以( )为基础的自然科学。",
+    "options": {
+      "A": "科学方法",
+      "B": "讲授",
+      "C": "实验",
+      "D": "模仿"
+    },
+    "correctAnswer": "D",
+    "difficulty": "0.66",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-008",
+    "questionNumber": 8,
+    "content": "下列事实中，不能说明化学是具有实用性的科学的是( )",
+    "options": {
+      "A": "制造化学肥料，提高粮食产量",
+      "B": "研制药物，治疗疾病",
+      "C": "合成食品添加剂",
+      "D": "提出更完善的化学理论"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.45",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-009",
+    "questionNumber": 9,
+    "content": "化学反应有多方面的应用。下列有关叙述中正确的是( )<br>①生产自然界中不存在的新物质 ②获得热能或电能 ③消除环境污染 ④检验蔬菜上农药残留 ⑤提取或合成医药，提高人类的生存质量。",
+    "options": {
+      "A": "①②③④⑤",
+      "B": "只有①②",
+      "C": "只有②③④⑤",
+      "D": "只有③④⑤"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.43",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-010",
+    "questionNumber": 10,
+    "content": "2008年12月31日 第63届联大通过决议，将2011年定为国际化学年以纪念化学学科所取得的成就以及对人类文明的贡献。下面是人们对于化学科学的各种常见认识，其中错误的是( )",
+    "options": {
+      "A": "化学是一门以实验为基础的自然科学",
+      "B": "化学是一门具有较强实用性的科学",
+      "C": "化学支持高新技术的快速发展，但面对伪科学和人体健康等问题却显得无能为力",
+      "D": "化学将为解决能源问题、环境问题、资源问题等提供有效途径和方法"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.57",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-011",
+    "questionNumber": 11,
+    "content": "化学与工业、农业和科技发展密不可分。下列说法不正确的是( )",
+    "options": {
+      "A": "人类社会是在化学的平台上构筑起现代物质文明，所以所有物质变化一定是化学变化",
+      "B": "将神舟八号送上太空的火箭所用的燃料是液态氢，这说明化学能转可以转化为巨大的动能",
+      "C": "太阳能的利用能缓解与化石燃料伴生的能源危机和环境污染问题",
+      "D": "化肥对提高农作物产量做出巨大贡献，因为化肥中含有农作物生长需要的营养元素"
+    },
+    "correctAnswer": "D",
+    "difficulty": "0.64",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-012",
+    "questionNumber": 12,
+    "content": "2011年为国际化学年，其主题是化学 我们的生活我们的未来。下列对化学学科的认识错误的是( )",
+    "options": {
+      "A": "化学学科的发展对人类物质文明的进步有着重要作用",
+      "B": "化学学科主要是在微观层面上研究物质的一门以实验为基础的自然科学",
+      "C": "化学学科肩负着开发和研究新材料、新能源等领域的重要责任",
+      "D": "我们应该珍爱生命，化学学科是研究、接触有毒有害物质，我们应该远离化学"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.95",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-013",
+    "questionNumber": 13,
+    "content": "化学科学的特征是( )",
+    "options": {
+      "A": "研究物质的变化",
+      "B": "制造新物质",
+      "C": "认识分子和制造分子",
+      "D": "进行化学实验"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.41",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-014",
+    "questionNumber": 14,
+    "content": "著名化学家、诺贝尔奖获得者西博格博士1979年在美国化学会成立100周年大会上的讲话中指出化学是人类进步的关键。下列对化学的认识不正确的是( )",
+    "options": {
+      "A": "英国科学家道尔顿1661年提出化学元素的概念，标志着近代化学的诞生",
+      "B": "化学是在原子、分子水平上认识物质的组成、结构、性质、变化、制备和应用的自然科学",
+      "C": "化学既是一门具有创造性的科学，还是一门具有实用性的科学",
+      "D": "现代化学还将在能源与资源、材料科学、环境科学、医药与健康等领域产生广泛的影响"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.35",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-015",
+    "questionNumber": 15,
+    "content": "下列说法中，不正确的是( )",
+    "options": {
+      "A": "21世纪，化学科学还将继续推动材料科学的发展，使各种新型功能材料的生产成为可能",
+      "B": "化学家可以在微观层面上操纵分子和原子，组装分子材料、分子器件和分子机器",
+      "C": "放射性元素的发现和现代量子化学理论的建立，都是进入20世纪后现代化学的重大成就",
+      "D": "化学研究会造成严重的环境污染，最终人类将毁灭在化学物质中"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.52",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-016",
+    "questionNumber": 16,
+    "content": "下列叙述不能体现化学让生活更美好这一主旨的是( )",
+    "options": {
+      "A": "风力发电，让能源更清洁",
+      "B": "合成塑料，让材料更丰富",
+      "C": "合成药物，让人类更健康",
+      "D": "环保涂料，让环境更宜居"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.64",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-017",
+    "questionNumber": 17,
+    "content": "化学是一门以( )为基础的自然科学。",
+    "options": {
+      "A": "科学方法",
+      "B": "讲授",
+      "C": "实验",
+      "D": "模仿"
+    },
+    "correctAnswer": "C",
+    "difficulty": "0.6",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-018",
+    "questionNumber": 18,
+    "content": "下面是人们对于化学科学的各种常见认识，其中错误的是( )",
+    "options": {
+      "A": "化学是一门具有极强实用性的科学",
+      "B": "化学是一门以实验为基础的自然科学",
+      "C": "化学面对现代日益严重的环境问题显得无能为力",
+      "D": "化学将在能源、资源的合理开发和安全应用方面大显身手"
+    },
+    "correctAnswer": "D",
+    "difficulty": "0.48",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-019",
+    "questionNumber": 19,
+    "content": "化学是一门从分子、原子或离子等层次上来研究物质的组成、结构、性质、相互变化以及变化过程中能量关系的自然学科。关于化学研究的意义，下列说法中正确的是( )<br>①保证人类的生存：诸如在解决人类粮食、能源、合理使用自然资源以及保护环境方面所作的努力和贡献；<br>②提高人类的生活质量：诸如合成新的材料，物质的净化和纯化等，均使人类衣、食、住、行的条件有大幅度的改善和提高；<br>③延长人类的寿命：诸如探明生命过程中的化学奥秘，合成新的药物等。",
+    "options": {
+      "A": "只有①②",
+      "B": "只有①③",
+      "C": "只有②③",
+      "D": "①②③"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.42",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  },
+  {
+    "id": "chem-020",
+    "questionNumber": 20,
+    "content": "化学与工业、农业和科技发展密不可分。下列说法不正确的是( )",
+    "options": {
+      "A": "人类社会是在化学的平台上构筑起现代物质文明，所以所有物质变化一定是化学变化",
+      "B": "将神舟八号送上太空的火箭所用的燃料是液态氢，这说明化学能转可以转化为巨大的动能",
+      "C": "太阳能的利用能缓解与化石燃料伴生的能源危机和环境污染问题",
+      "D": "化肥对提高农作物产量做出巨大贡献，因为化肥中含有农作物生长需要的营养元素"
+    },
+    "correctAnswer": "A",
+    "difficulty": "0.45",
+    "category": "第一章 从实验学化学",
+    "subject": "化学",
+    "score": "5.0",
+    "questionType": "single_choice",
+    "questionTag": "practice"
+  }
+]
